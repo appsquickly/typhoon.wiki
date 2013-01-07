@@ -108,6 +108,7 @@ Sometimes you have a component, such as one from a 3rd party library that produc
     </initializer>
 </component>
 ```
+<br/>
 
 ### Singleton vs Prototype Scope
 
@@ -118,3 +119,4 @@ Generally the container is designed to return shared instances (without the draw
     <property name="quest" ref="quest"/>      
 </component>
 ```
+<br/>
