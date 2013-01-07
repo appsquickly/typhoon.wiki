@@ -1,3 +1,5 @@
+[[Assembling Components]] | **Using assembled components** | [[Incorporating]] 
+
 ```objective-c
 SpringComponentFactory componentFactory = [[SpringXmlComponentFactory alloc] 
     initWithConfigFileName:@"MiddleAgesAssembly.xml"];
