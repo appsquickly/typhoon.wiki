@@ -25,10 +25,28 @@ The container will look up the component matching the required key. This feature
 have multiple implementations of a protocol. 
 
 ```xml
+
 <component class="Knight" key="knight">
     <property name="quest" ref="quest"/>      
 </component>
+
 ``` 
+
+### Properties injected by value: 
+
+Properties can be injected by value with scalar types. The container will look up the required class or primitive type. It's easy to register your own additional converters.
+
+This makes it possible to have components configured for eg "Test" vs. "Production" scenarios and provides a 
+good compromise between pure unit testing and integration testing. 
+
+```xml
+
+<component class="Knight" key="knight">
+    <property name="damselsRescued" value="12"/>
+    <property name="imageUrl" value="http://www.appsquick.ly/theQuest.jpg"/>
+</component>
+
+```
 
 
 
