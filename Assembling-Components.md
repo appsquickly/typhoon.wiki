@@ -68,7 +68,7 @@ not nil, before injecting child view controllers.
 Besides property injection, initializer injection is supported. 
 
 Note that for initializer injection, if you want to supply values you must supply the required class, unless
-the type is a primitive (because the objective-C runtime doesn't supply type introspection on method parameters)/
+the type is a primitive (because the objective-C runtime doesn't supply type introspection on method parameters)
 
 
 ```xml
