@@ -25,12 +25,12 @@ The container will look up the component matching the required key. This feature
 have multiple implementations of a protocol. 
 
 ```xml
-
+<assembly>
 <component class="Knight" key="knight">
     <property name="quest" ref="quest"/>      
 </component>
-
-``` 
+</assembly>
+```
 
 ### Properties injected by value: 
 
