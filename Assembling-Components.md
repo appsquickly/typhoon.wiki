@@ -2,7 +2,7 @@
 
 <br/>
 
-## Code Completion
+### Code Completion
 
 Basic code-completion is provided, initially with an XML schema. This works in AppCode, but the Xcode XML editor doesn't resolve schemas, it seems.
 
@@ -94,3 +94,17 @@ Initializer injection can be used for both alloc'd and auto-release style method
 </component>
 ```
 <br/>
+
+### Factory Component Injection
+
+Sometimes you have a component, such as one from a 3rd party library that produces a configurable instance that you'd like to inject as a dependency in other components. You can do this using a factory component: 
+
+```xml
+<component class="SwordFactory" key="swordFactory"/>
+
+<component class="Sword" key="blueSword" factory-component="swordFactory">
+    <initializer selector="swordWithSpecification:">
+        <argument parameterName="specification" value="blue" required-class="NSString"/>
+    </initializer>
+</component>
+```
