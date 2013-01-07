@@ -1,7 +1,5 @@
 # Assembling Components
 
-<br/>
-
 ## Code Completion
 
 Basic code-completion is provided, initially with an XML schema. This works in AppCode, but the Xcode XML editor doesn't resolve schemas, it seems.
