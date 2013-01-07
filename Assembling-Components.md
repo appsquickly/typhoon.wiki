@@ -63,7 +63,7 @@ not nil, before injecting child view controllers.
 
   
   
-## Initializer Injection
+### Initializer Injection
 
 Besides property injection, initializer injection is supported. 
 
@@ -78,6 +78,19 @@ the type is a primitive (because the objective-C runtime doesn't supply type int
         <argument parameterName="hasHorseWillTravel" value="12"/>
         <argument parameterName="imageUrl" value="http://www.appsquick.ly" required-class="NSURL" />
     </initializer>    
+</component>
+```
+<br/>
+
+### Class Method Injection
+
+Initializer injection can be used for both alloc'd and auto-release style methods. As long as the method follows normal naming conventions, the container will guess weather it's a class method or alloc init'd method. This can be over-ridden with an attribute, if necessary. 
+
+```xml
+<component class="NSURL" key="serviceUrl">
+    <initializer selector="URLWithString:" is-class-method="yes">
+        <argument parameterName="string" value="http://dev.foobar.com/service/" required-class="NSString"/>
+    </initializer>
 </component>
 ```
 <br/>
