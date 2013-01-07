@@ -6,7 +6,7 @@
 
 Spring-Objective-C can be used with OSX and iOS. It has not been tested with GnuStep. It was built with ARC, but should also work with garbage collection and 32 bit environments. 
 
-
+***
 ## Isn't Objective-C a dynamic language? 
 
 Yes, and I love categories, method swizzling, duck-typing, class clusters, accociative references in categories, and all that cool stuff. None of these are replacements for DI. DI is just a design pattern, and the thing about design patterns is that they're often relevant in more than one language. 
@@ -16,8 +16,8 @@ Besides, around three years ago, people said that <a href="http://stackoverflow.
 You can even do dependency injection without a container. (It's simple, after all). Having a container helps though. 
 
 
-
-### Why XML? 
+***
+## Why XML? 
 
 I'm not saying XML is the ultimate destination. ___But I think it's already an improvement if you want:___
 
