@@ -1,5 +1,7 @@
 # Assembling Components
 
+<br/>
+
 ## Code Completion
 
 Basic code-completion is provided, initially with an XML schema. This works in AppCode, but the Xcode XML editor doesn't resolve schemas, it seems.
@@ -26,11 +28,9 @@ have multiple implementations of a protocol.
 <component class="Knight" key="knight">
     <property name="quest" ref="quest">      
 </component>
-```    
+``` 
 
 
-  
-  
 ### Properties injected by value: 
 
 Properties can be injected by value with scalar types. The container will look up the required class or primitive type. It's easy to register your own additional converters.
@@ -40,16 +40,12 @@ good compromise between pure unit testing and integration testing.
 
 ```xml
 <component class="Knight" key="knight">
-   <!-- Type NSUInteger -->
     <property name="damselsRescued" value="12"/>
-    <!-- Type NSURL -->
     <property name="imageUrl" value="http://www.appsquick.ly/theQuest.jpg">
 </component>
 ```
 
 
-  
-  
 ### Property injection call-backs: 
 
 With an objective-c initializer we can perform some work after the arguments have been supplied. However, 
