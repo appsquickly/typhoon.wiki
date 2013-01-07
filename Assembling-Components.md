@@ -1,105 +1,56 @@
 # Assembling Components
 
+## Code Completion
+
+Basic code-completion is provided, initially with an XML schema. This works in AppCode, but the Xcode XML editor doesn't resolve schemas, it seems.
+
+Components can be declared in any order (the order best for humans), and the container will work out how to 
+resolve them. 
+
 ```xml
 <assembly xmlns="http://jasperblues.github.com/spring-objective-c/schema/assembly"
           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
           xsi:schemaLocation="http://jasperblues.github.com/spring-objective-c/schema/assembly
           http://www.appsquick.ly/schema/assembly.xsd">
-
-    <description>
-        This is the application assembly. The schema declaration above gives code-completion in supported IDEs
-        (works in AppCode, but the Xcode XML editor doesn't resolve schemas, it seems).
-        Dependencies can be resolved by reference (ie a name), by matching the required type or protocol or by value.
-        Dependencies can be declared in any order - Spring Objective-C will work out how to resolve them.
-    </description>
-
-    <component class="Knight" key="knight">
-        <property name="quest" ref="quest">
-            <description>
-                Properties can be injected by reference.
-            </description>
-        </property>
-        <property name="damselsRescued" value="12">
-            <description>
-                Property arguments can also be injected by value. The container will look up the required
-                class or primitive type. It's easy to register your own additional converters.
-            </description>
-        </property>
-    </component>
-
-
-    <component class="CampaignQuest" key="quest" scope="prototype" after-property-injection="questAfterPropertyInjection">
-        <description>
-            Knight has a dependency on any class conforming to the Quest protocol. In this case it's a
-            [CampaignQuest class].
-
-            Note the 'after-property-injection' attribute. This is a custom method that can be called after all
-            properties have been injected.
-        </description>
-
-        <property name="imageUrl" value="http://www.appsquick.ly/theQuest.jpg">
-            <description>
-                This is a property of type NSURL. The container will convert the supplied string value
-                and inject it for us.
-
-                Besides the primitive types (int, BOOL, etc), a handful of useful object conversion types
-                are included. You can also easily register your own additional converters.
-            </description>
-        </property>
-    </component>
-
-    <component class="CavalryMan" key="anotherKnight">
-        <description>
-            This time, we're using initializer injection. As shown below, you can also mix initializer
-            injection with property injection.
-        </description>
-        <initializer selector="initWithQuest:">
-            <argument parameterName="quest" ref="quest"/>
-        </initializer>
-        <property name="hasHorseWillTravel" value="yes">
-            <description>
-                This is a primitive property of type BOOL.
-            </description>
-        </property>
-    </component>
-
-
-    <component class="NSURL" key="serviceUrl">
-        <description>
-            This is an example of a component instantiated from a class method. (In fact, you could inject
-            an NSURL instance directly by value, but anyway. . . ).
-
-            Note the "is-class-method" attribute: Spring Objective-C will normally guess this, so if the method
-            follows objective-c naming conventions, this wouldn't be needed. That is to say, if the method name
-            starts with "init" it will be treated as an instance method, otherwise it will be resolved as a
-            class method. . . supplying this attribute will override Spring Objective-C's guess.
-        </description>
-        <initializer selector="URLWithString:" is-class-method="yes">
-            <description>
-                Unlike property injection, initializer arguments require type to be set explicitly, unless the
-                type is a primitive - BOOL, int, etc. . . (This is because the Objective-C runtime doesn't
-                include detailed type information for selectors - only whether the type is an object or
-                primitive type. (The container will remind you to set this attribute if you forget).
-            </description>
-            <argument parameterName="string" value="http://dev.foobar.com/service/" required-class="NSString"/>
-        </initializer>
-    </component>
-
-    <component class="SwordFactory" key="swordFactory">
-        <description>
-            This is a factory component.
-        </description>
-    </component>
-
-    <component class="Sword" key="blueSword" factory-component="swordFactory">
-        <description>
-            This is a component that has been manufactured from a factory component.
-        </description>
-        <initializer selector="swordWithSpecification:">
-            <argument parameterName="specification" value="blue" required-class="NSString"/>
-        </initializer>
-    </component>
-
-
 </assembly>
 ```
+
+### Properties injected by reference: 
+
+The container will look up the component matching the required key. This feature is useful when you want to 
+have multiple implementations of a protocol. 
+
+```xml
+<component class="Knight" key="knight">
+    <property name="quest" ref="quest">      
+</component>
+```    
+
+### Properties injected by value: 
+
+Properties can be injected by value with scalar types. The container will look up the required class or primitive type. It's easy to register your own additional converters.
+
+This makes it possible to have components configured for eg "Test" vs. "Production" scenarios and provides a 
+good compromise between pure unit testing and integration testing. 
+
+```xml
+<component class="Knight" key="knight">
+   <!-- Type NSUInteger -->
+    <property name="damselsRescued" value="12"/>
+    <!-- Type NSURL -->
+    <property name="imageUrl" value="http://www.appsquick.ly/theQuest.jpg">
+</component>
+```
+
+### Property injection call-backs: 
+
+With an objective-c initializer we can perform some work after the arguments have been supplied. However, 
+with property setters, this is not possible. Therefore the container provides a way to invoke a method before
+or after property injection. For example, in the case of a RootViewController, you can assert that the view is
+not nil, before injecting child view controllers. 
+
+```xml
+<component class="CampaignQuest" before-property-injection="questBeforePropertyInjection"
+           after-property-injection="questAfterPropertyInjection"/>
+```
+
