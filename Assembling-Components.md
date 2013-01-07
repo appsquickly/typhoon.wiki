@@ -26,7 +26,7 @@ have multiple implementations of a protocol.
 
 ```xml
 <component class="Knight" key="knight">
-    <property name="quest" ref="quest">      
+    <property name="quest" ref="quest"/>      
 </component>
 ``` 
 
