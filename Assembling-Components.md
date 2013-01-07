@@ -16,6 +16,7 @@ resolve them.
           http://www.appsquick.ly/schema/assembly.xsd">
 </assembly>
 ```
+<br/>
 
 ### Properties injected by reference: 
 
@@ -27,7 +28,7 @@ have multiple implementations of a protocol.
     <property name="quest" ref="quest">      
 </component>
 ```    
-
+<br/>
 ### Properties injected by value: 
 
 Properties can be injected by value with scalar types. The container will look up the required class or primitive type. It's easy to register your own additional converters.
@@ -43,6 +44,7 @@ good compromise between pure unit testing and integration testing.
     <property name="imageUrl" value="http://www.appsquick.ly/theQuest.jpg">
 </component>
 ```
+<br/>
 
 ### Property injection call-backs: 
 
@@ -55,4 +57,4 @@ not nil, before injecting child view controllers.
 <component class="CampaignQuest" before-property-injection="questBeforePropertyInjection"
            after-property-injection="questAfterPropertyInjection"/>
 ```
-
+<br/>
