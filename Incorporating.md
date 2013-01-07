@@ -1,4 +1,4 @@
-**Assembling Components**
+[[Assembling Components]] | [[Using-assembled-components]] | **Incorporating**
 
 There's a Spring Objective-C installer and IDE plugin for Xcode coming soon. Meanwhile, to integrate Spring Objective-C into your project do the following: 
 
