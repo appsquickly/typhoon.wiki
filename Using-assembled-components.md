@@ -16,8 +16,7 @@ The container allows retrieving an instance with its type (either class or a con
 multiple objects can match a given protocol and/or class.  
 
 ```objective-c
-SpringComponentFactory componentFactory = [[SpringXmlComponentFactory alloc] 
-    initWithConfigFileName:@"MiddleAgesAssembly.xml"];
+SpringComponentFactory componentFactory = [[SpringXmlComponentFactory alloc] initWithConfigFileName:@"MiddleAgesAssembly.xml"];
 
 Knight* knight = [componentFactory componentForType:[Knight class];
 id<Quest> quest = [componentFactory componentForType:@protocol(Quest)];
