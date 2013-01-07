@@ -1,19 +1,20 @@
 [[Assembling Components]] | **Using assembled components** | [[Incorporating]] 
 
+### Resolving by key
+
 ```objective-c
 SpringComponentFactory componentFactory = [[SpringXmlComponentFactory alloc] 
     initWithConfigFileName:@"MiddleAgesAssembly.xml"];
-Knight* knight = [_componentFactory objectForKey:@"knight"];
+Knight* knight = [componentFactory objectForKey:@"knight"];
+```
 
-//This has been injected by reference
-id<Quest> quest = knight.quest; 
+### Resolving by type
 
-//This has been injected by value. The container takes care of type conversion. 
-NSUInteger damselsRescued = knight.damselsRescued
+```objective-c
+SpringComponentFactory componentFactory = [[SpringXmlComponentFactory alloc] 
+    initWithConfigFileName:@"MiddleAgesAssembly.xml"];
 
-//This class conforms to <SpringPropertyInjectionDelegate> which has callbacks that get triggered before 
-//and after properties are injected.
-Knight* anotherKnight = [_componentFactory objectForKey:@"anotherKnight"];
-
-
+Knight* knight = [componentFactory componentForType:[Knight class];
+id<Quest> quest = [componentFactory componentForType:@protocol(Quest)];
+NSArray* quests = [componentFactory allComponentsForType:@protocol(Quest)];
 ```
