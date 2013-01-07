@@ -1,4 +1,4 @@
-[[Using-Assembled-Components]] | [[Incorporating]] | **Assembling Components**
+**Assembling Components** | [[Using-Assembled-Components]] | [[Incorporating]] 
 
 <br/>
 
