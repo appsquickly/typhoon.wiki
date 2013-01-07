@@ -39,10 +39,12 @@ This makes it possible to have components configured for eg "Test" vs. "Producti
 good compromise between pure unit testing and integration testing. 
 
 ```xml
+
 <component class="Knight" key="knight">
     <property name="damselsRescued" value="12"/>
-    <property name="imageUrl" value="http://www.appsquick.ly/theQuest.jpg">
+    <property name="imageUrl" value="http://www.appsquick.ly/theQuest.jpg"/>
 </component>
+
 ```
 
 
