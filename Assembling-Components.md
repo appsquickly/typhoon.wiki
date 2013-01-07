@@ -84,7 +84,7 @@ the type is a primitive (because the objective-C runtime doesn't supply type int
 
 ### Class Method Injection
 
-Initializer injection can be used for both alloc'd and auto-release style methods. As long as the method follows normal naming conventions, the container will guess weather it's a class method or alloc init'd method. This can be over-ridden with an attribute, if necessary. 
+Initializer injection can be used for both alloc'd and auto-release style methods. As long as the method follows normal naming conventions, the container will guess weather it's a class method or alloc init'd method. This can be over-ridden with the 'is-class-method' attribute. The default value is 'guess'. Acceptable values are: {'guess', 'yes/true', 'no/false'}.
 
 ```xml
 <component class="NSURL" key="serviceUrl">
@@ -106,5 +106,15 @@ Sometimes you have a component, such as one from a 3rd party library that produc
     <initializer selector="swordWithSpecification:">
         <argument parameterName="specification" value="blue" required-class="NSString"/>
     </initializer>
+</component>
+```
+
+### Singleton vs Prototype Scope
+
+Generally the container is designed to return shared instances (without the drawbacks of the traditional singleton pattern), so the default scope is "singleton". It's also possible to have the container emit mutable, unique instance - with the prototype scope. 
+
+```xml
+<component class="Knight" key="knight" scope="prototype">
+    <property name="quest" ref="quest"/>      
 </component>
 ```
