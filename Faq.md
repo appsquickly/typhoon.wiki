@@ -21,5 +21,5 @@ If by elsewhere you mean from _everywhere_ to _one place_, and (in the case of s
 
 ## Is this ___all___ of Spring in Objective-C?
 
-No, its just a light-weight, Spring-style DI container. I personally think that Spring is an excellent DI container, and it's huge popularity and availability in several languages says so. With regards to other Spring Portfolio products, some I like, and some I don't. . I can say that I don't think it was a good exercise in branding to have a "Spring Everything But the Kitchen Sink".
+No, its just a light-weight, Spring-style DI container. I personally think that Spring is an excellent DI container, and it's huge popularity and availability in several languages says so. With regards to other Spring Portfolio products: some I like, and some I don't. 
 
