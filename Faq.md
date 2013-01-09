@@ -11,7 +11,7 @@ Spring-Objective-C can be used with OSX and iOS. It has not been tested with Gnu
 
 Yes, and I love categories, method swizzling, duck-typing, class clusters, associative references in categories, and all that cool stuff. None of these are replacements for DI. They were certainly required in order to implement the kind of DI container I wanted (look at the code). 
 
-And to quote Barry Wark, of <a href="http://physionconsulting.com/web/Home.html">Physion Consulting</a> -- _"After re-reading Brad Cox's paper, I agree... he is a hero. But a system that allows late binding is not the same as DI"_ 
+And to quote Barry Wark, of <a href="http://physionconsulting.com/web/Home.html">Physion Consulting</a> -- _"After re-reading Brad Cox's paper, I agree... he is a hero. But a system that allows late binding is not the same as DI"._ 
 
 ***
 
