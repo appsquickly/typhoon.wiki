@@ -19,3 +19,7 @@ And to quote Barry Wark, of <a href="http://physionconsulting.com/web/Home.html"
 
 If by elsewhere you mean from _everywhere_ to _one place_, and (in the case of statically compiled languages) from compile-time to runtime . . .  then yes! That is <a href="http://en.wikipedia.org/wiki/Dependency_injection">the purpose of dependency injection</a>.
 
+## Is this ___all___ of Spring in Objective-C?
+
+No, its just a light-weight, Spring-style DI container. I personally think that Spring is an excellent DI container, and it's huge popularity and availability in several languages says so. With regards to other Spring Portfolio products, some I like, and some I don't. . I can say that I don't think it was a good exercise in branding to have a "Spring Everything But the Kitchen Sink".
+
