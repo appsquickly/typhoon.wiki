@@ -8,10 +8,9 @@
 
 *Next: (coming weeks)*
 
-* A IDE plugin to: a) Install the framework b) provide some tool support. (GUI component assembly & environment 
-configuration!)
+* AppCode IDE integration! Code completion of selector names, property names, argument names. Validation.
 * "Annotations" and a test framework, with auto-wiring in test cases.
 
 *Later:*
 
-* AOP support. 
+* AOP support? Your input here.
