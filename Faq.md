@@ -15,5 +15,5 @@ Yes, and I love categories, method swizzling, duck-typing, class clusters, assoc
 
 ## Doesn't Dependency Injection Just Shift Coupling Elsewhere? 
 
-If by elsewhere you mean from _everywhere_ to _one place_, and (in the case of statically compiled languages from compile-time to runtime) then yes! That is <a href="http://en.wikipedia.org/wiki/Dependency_injection">the purpose of dependency injection</a>.
+If by elsewhere you mean from _everywhere_ to _one place_, and (in the case of statically compiled languages) from compile-time to runtime . . .  then yes! That is <a href="http://en.wikipedia.org/wiki/Dependency_injection">the purpose of dependency injection</a>.
 
