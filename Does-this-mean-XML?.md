@@ -1,5 +1,7 @@
 <br/>
 
+Let's consider the:
+
 ## Design Goals / Features
 
 * Dependencies declared in any order. (The order that makes sense to humans).
