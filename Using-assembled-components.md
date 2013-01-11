@@ -22,3 +22,20 @@ Knight* knight = [componentFactory componentForType:[Knight class];
 id<Quest> quest = [componentFactory componentForType:@protocol(Quest)];
 NSArray* quests = [componentFactory allComponentsForType:@protocol(Quest)];
 ```
+
+### Making a component factory the default
+
+You can set a component factory as the default factory, so that you can retrieve it for use later. For example, this can be useful when transitioning from one view to another. 
+
+```objective-c
+SpringComponentFactory componentFactory = [[SpringXmlComponentFactory alloc] initWithConfigFileName:@"MiddleAgesAssembly.xml"];
+
+[componentFactory makeDefault];
+```
+
+Later use: 
+
+```objective-c
+UIViewController* controller = [[SpringComponentFactory defaultFactory] componentForType:[MyNextController class]];
+//Do something with the controller. Eg push it to a navigation controller, transition with view, etc. 
+```
