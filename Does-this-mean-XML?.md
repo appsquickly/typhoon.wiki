@@ -30,7 +30,7 @@ and GUI tool-support.
 
 <br/>
 
-# So does this means XML?
+# Does this mean XML?
 
 When I say Spring-like, I mean that it supports the above design goals and features. It does not necessarily mean XML 
 at all! (Spring for Java doesn't imply XML either). ___To give the above benefits, requires that the component 
