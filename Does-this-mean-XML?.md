@@ -1,5 +1,35 @@
 <br/>
 
+## Design Goals / Features
+
+* Dependencies declared in any order. (The order that makes sense to humans).
+
+* Allows both dependency injection (injection of classes defined in the DI context) as well as configuration 
+ management (values that get converted to the required type at runtime). Because this allows. . . 
+ 
+* . . . ability to configure components for use in eg ___Test___ vs ___Production___ scenarios. This faciliates a 
+good compromise between integration testing and pure unit testing. (Biggest testing bang-for-your-buck). 
+ 
+* Application assembly - the wiring of dependencies and configuration management - is all encapsulated in a 
+convenient document. Now you know where to look if you need to change something. 
+
+* Non-invasive.
+
+* Encourages polymorphism and makes it easy to have multiple implementations of the same base-class or protocol. 
+Supports both auto-wiring by type and wiring-by-reference. 
+
+* Supports both initializer and property injection. In the case of the latter, it has customizable call-backs to 
+ensure that the class is in the required state before and after properties are set. 
+
+* Flexibility. Supports different approaches of dependency injection for different scenarios, including "annotations"
+and GUI tool-support. 
+
+* Lean. It has a very low footprint, so is appropriate for CPU and memory constrained devices. 
+
+<br/>
+
+# So does it?
+
 When I say Spring-like, I mean that it supports the above design goals and features. It does not necessarily mean XML 
 at all! (Spring for Java doesn't imply XML either). ___To give the above benefits, requires that the component 
 definitions be interpreted at runtime.___ Otherwise you run into problems with the order of declarations, transitive 
