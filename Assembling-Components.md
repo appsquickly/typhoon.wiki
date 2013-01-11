@@ -47,10 +47,9 @@ good compromise between pure unit testing and integration testing.
 
 ### Property injection call-backs: 
 
-With an objective-c initializer we can perform some work after the arguments have been supplied. However, 
-with property setters, this is not possible. Therefore the container provides a way to invoke a method before
-or after property injection. For example, in the case of a RootViewController, you can assert that the view is
-not nil, before injecting child view controllers. 
+The container provides a way to invoke a method before or after property injection, to ensure that the instance is in the required state before receiving collaborating classes. 
+
+For example, in the case of a RootViewController, you can assert that root controller's view is not nil, before injecting child view controllers. 
 
 ```xml
 <component class="CampaignQuest" before-property-injection="questBeforePropertyInjection"
@@ -65,7 +64,7 @@ not nil, before injecting child view controllers.
 Besides property injection, initializer injection is supported. 
 
 Note that for initializer injection, if you want to supply values you must supply the required class, unless
-the type is a primitive (because the objective-C runtime doesn't supply type introspection on method parameters)
+the type is a primitive (because the objective-C runtime doesn't supply type introspection on method parameters).
 
 
 ```xml
@@ -81,7 +80,7 @@ the type is a primitive (because the objective-C runtime doesn't supply type int
 
 ### Class Method Injection
 
-Initializer injection can be used for both alloc'd and auto-release style methods. As long as the method follows normal naming conventions, the container will guess weather it's a class method or alloc init'd method. This can be over-ridden with the 'is-class-method' attribute. The default value is 'guess'. Acceptable values are: {'guess', 'yes/true', 'no/false'}.
+Initializer injection can be used for both alloc'd and auto-release/class style methods. As long as the method follows normal naming conventions, the container will guess weather it's a class method or alloc init'd method. This can be over-ridden with the 'is-class-method' attribute. The default value is 'guess'. Acceptable values are: {'guess', 'yes/true', 'no/false'}.
 
 ```xml
 <component class="NSURL" key="serviceUrl">
