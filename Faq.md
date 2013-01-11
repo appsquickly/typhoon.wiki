@@ -26,3 +26,7 @@ If by elsewhere you mean from _everywhere_ to _one place_, and (in the case of s
 
 No, its just a light-weight, Spring-style DI container. I personally think that Spring is an excellent DI container, and it's huge popularity and availability in several languages says so. With regards to other Spring Portfolio products: some I like, and some I don't. 
 
+## Doesn't XML Suck? 
+
+No, not really. It gets the job done. Please read <a href="https://github.com/jasperblues/spring-objective-c/wiki/Does-this-mean-XML%3F">this</a>.
+
