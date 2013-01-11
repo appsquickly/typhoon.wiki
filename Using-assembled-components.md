@@ -37,5 +37,6 @@ Later use:
 
 ```objective-c
 UIViewController* controller = [[SpringComponentFactory defaultFactory] componentForType:[MyNextController class]];
-//Do something with the controller. Eg push it to a navigation controller, transition with view, etc. 
+//The controller has all of it's collaborators injected, according to it's definition. 
+//Now do something with the controller. Eg push it to a navigation controller, transition with view, etc. 
 ```
