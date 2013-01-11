@@ -4,10 +4,7 @@
 
 ### Code Completion
 
-Basic code-completion is provided, initially with an XML schema. This works in AppCode, but the Xcode XML editor doesn't resolve schemas, it seems.
-
-Components can be declared in any order (the order best for humans), and the container will work out how to 
-resolve them. 
+Basic code-completion is provided, initially with an XML schema. This works in AppCode, but the Xcode XML editor doesn't resolve schemas, it seems. To get the code completion, declare the XML-schema, like so: 
 
 ```xml
 <assembly xmlns="http://jasperblues.github.com/spring-objective-c/schema/assembly"
