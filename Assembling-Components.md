@@ -18,7 +18,7 @@ Basic code-completion is provided, initially with an XML schema. This works in A
 
 ### Properties injected by reference: 
 
-The container will look up the component matching the required key. This feature is useful when you want to 
+You can declare a component that has another component injected in via a property setter. The container will look up the component matching the required key. This feature is useful when you want to 
 have multiple implementations of a protocol. 
 
 ```xml
