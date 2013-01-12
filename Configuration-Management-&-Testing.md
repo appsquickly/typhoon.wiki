@@ -12,6 +12,7 @@ One way to achieve this is to use a SpringPropertyPlaceholderConfigurer. Declare
 ```    
 
 <br/>
+
 ####Create a properties file with the values, as follows: 
 
 ```xml
@@ -33,3 +34,4 @@ Knight* knight = [[SpringXmlComponentFactory defaultFactory] componentForKey:@"k
 //This now contains the value from the properties file. 
 NSUInteger damselsRescued = knight.damselsRescued
 ```
+
