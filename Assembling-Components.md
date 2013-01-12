@@ -1,4 +1,4 @@
-**Assembling Components** | [[Using-Assembled-Components]] | [[Incorporating]] 
+**Assembling Components** | [[Using-Assembled-Components]] | [[Incorporating]] | [[Configuration-Management-&-Testing]] 
 
 <br/>
 
