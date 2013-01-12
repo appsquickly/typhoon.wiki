@@ -13,9 +13,10 @@ One way to achieve this is to use a SpringPropertyPlaceholderConfigurer. Declare
 
 <br/>
 ####Create a properties file with the values, as follows: 
-```javascript
-damsels.rescued=12
-hasHorseWillTravel=no
+
+```
+ damsels.rescued=12
+ hasHorseWillTravel=no
 ```
 
 
@@ -31,3 +32,4 @@ SpringPropertyPlaceholderConfigurer* configurer = [SpringPropertyPlaceholderConf
 Knight* knight = [[SpringXmlComponentFactory defaultFactory] componentForKey:@"knight"];
 //This now contains the value from the properties file. 
 NSUInteger damselsRescued = knight.damselsRescued
+```
