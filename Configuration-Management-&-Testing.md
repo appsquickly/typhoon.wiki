@@ -21,9 +21,6 @@ damsels.rescued=12
 hasHorseWillTravel=no
 ```
 
-
-
-
 <br/>
 ####And then attach it as follows: 
 
