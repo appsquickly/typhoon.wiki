@@ -13,6 +13,11 @@ One way to achieve this is to use a SpringPropertyPlaceholderConfigurer. Declare
 
 <br/>
 ####Create a properties file with the values, as follows: 
+```javascript
+damsels.rescued=12
+hasHorseWillTravel=no
+```
+
 
 <br/>
 ####And then attach it as follows: 
