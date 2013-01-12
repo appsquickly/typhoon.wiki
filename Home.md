@@ -1,5 +1,5 @@
 Welcome to the spring-objective-c wiki!
 
-* [[Assembling-Components]]
+* [[Assembling-Components]] 
 * [[Using-Assembled-Components]]
-* [[Incorporating]]
+* [Incorporating the Project into Yours [Incorporating]]
