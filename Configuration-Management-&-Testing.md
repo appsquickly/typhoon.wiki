@@ -33,7 +33,7 @@ Knight* knight = [[SpringXmlComponentFactory defaultFactory] componentForKey:@"k
 //This now contains the value from the properties file. 
 NSUInteger damselsRescued = knight.damselsRescued
 ```
-
+<br/>
 ## Asynchronous Integration Testing
 
 It's very common for iOS & OSX applications to have components that collaborate with the main thread via background threads. One example is making a network request on a background thread, and then updating the user interface with new data when it completes. 
