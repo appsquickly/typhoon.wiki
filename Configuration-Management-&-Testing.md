@@ -9,15 +9,17 @@ One way to achieve this is to use a SpringPropertyPlaceholderConfigurer. Declare
 <component class="Knight" key="knight">        
     <property name="damselsRescued" value="${damsels.rescued}"/>
 </component>
-```    
+```
 
-<br/>
 
 ####Create a properties file with the values, as follows: 
 
-```xml
-<foobar/>
+```yaml
+damsels.rescued=12
+hasHorseWillTravel=no
 ```
+
+
 
 
 <br/>
