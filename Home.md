@@ -8,3 +8,5 @@ Welcome to the spring-objective-c wiki!
 
 
 #Faq
+
+* [[Faq]]
