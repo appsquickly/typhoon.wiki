@@ -14,7 +14,7 @@ One way to achieve this is to use a SpringPropertyPlaceholderConfigurer. Declare
 <br/>
 ####Create a properties file with the values, as follows: 
 
-```
+```xml
  damsels.rescued=12
  hasHorseWillTravel=no
 ```
