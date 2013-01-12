@@ -6,7 +6,7 @@
 <br/>
 The container allows properties to be injected by value - these get converted to the required type at run-time. But sometimes its necessary to have different configuration values for eg Test-time vs Production. 
 
-One way to achieve this is to use a SpringPropertyPlaceholderConfigurer. Declare place-holders, as follows: 
+One way to achieve this is to use a <a href="http://jasperblues.github.com/spring-objective-c/api/Classes/SpringPropertyPlaceholderConfigurer.html">SpringPropertyPlaceholderConfigurer</a>. Declare place-holders, as follows: 
 
 ```xml
 <component class="Knight" key="knight">        
