@@ -1,6 +1,6 @@
 Welcome to the spring-objective-c wiki!
 
-* [Guide: Assembling Components](AssemblingComponents)
-* [Guide: Using Assembled Components](UsingAssembledComponents)
-* [Guide: Incorporating the framework into your project](Incorporating)]
+* [Guide: Assembling Components](Assembling-Components)
+* [Guide: Using Assembled Components](Using-Assembled-Components)
+* [Guide: Incorporating the framework into your project](Incorporating)
 
