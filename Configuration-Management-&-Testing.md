@@ -1,4 +1,3 @@
-
 ### Advanced Component Configuration
 
 The container allows properties to be injected by value - these get converted to the required type at run-time. But sometimes its necessary to have different configuration values for eg Test-time vs Production. 
