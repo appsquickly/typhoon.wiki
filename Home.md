@@ -1,4 +1,4 @@
-Welcome to the spring-objective-c wiki!
+Welcome to the ___spring-objective-c___ wiki!
 
 #User Guide
 
