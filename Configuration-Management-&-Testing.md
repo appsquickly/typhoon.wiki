@@ -7,13 +7,13 @@ One way to achieve this is to use a SpringPropertyPlaceholderConfigurer. Declare
 
 ```xml
 <component class="Knight" key="knight">        
-    <property name="damselsRescued" value="${damsels.rescued}">
+    <property name="damselsRescued" value="${damsels.rescued}"/>
 </component>
 ```    
 
 <br/>
 ####Create a properties file with the values, as follows: 
-```properties
+```
 damsels.rescued=12
 hasHorseWillTravel=no
 ```
