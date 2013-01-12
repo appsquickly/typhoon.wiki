@@ -34,3 +34,19 @@ Knight* knight = [[SpringXmlComponentFactory defaultFactory] componentForKey:@"k
 NSUInteger damselsRescued = knight.damselsRescued
 ```
 
+## Integration Testing
+
+It's very common for iOS & OSX applications to have components that collaborate with the main thread via background threads. One example is making a network request on a background thread, and then updating the user interface with new data when it completes. 
+
+This can be achieved as follows: 
+
+```objective-c
+- (void)test_should_retrieve_a_weather_report_given_a_valid_city
+{
+    [weatherClient loadWeatherReportFor:@"Manila" delegate:delegate];
+    assertWillHappen(delegate.weatherReport != nil);
+    NSLog(@"################### Result: %@", delegate.weatherReport);
+}
+```
+
+. . more integration testing features are in the back-log. 
