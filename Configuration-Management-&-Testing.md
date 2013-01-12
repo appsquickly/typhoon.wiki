@@ -9,3 +9,16 @@ This simplifies the process of integration testing. One way to achieve this is t
     <property name="damselsRescued" value="${damsels.rescued}">
 </component>
 ```    
+
+And then attach it as follows: 
+
+```objective-c
+SpringComponentFactory factory = [[SpringXmlComponentFactory alloc] initWithConfigFileName:@"MiddleAgesAssembly.xml"];
+SpringPropertyPlaceholderConfigurer* configurer = [SpringPropertyPlaceholderConfigurer configurer];
+[configurer usePropertyStyleResource:[SpringBundleResource withName:@"SomeProperties.properties"]];
+[factory attachMutator:configurer];
+
+
+Knight* knight = [[SpringXmlComponentFactory defaultFactory] componentForKey:@"knight"];
+//This now contains the value from the properties file. 
+NSUInteger damselsRescued = knight.damselsRescued
