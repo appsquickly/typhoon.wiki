@@ -13,7 +13,7 @@ Yes, and I love categories, method swizzling, duck-typing, class clusters, assoc
 
 And to quote Barry Wark, of <a href="http://physionconsulting.com/web/Home.html">Physion Consulting</a> -- _"After re-reading Brad Cox's paper, I agree... he is a hero. But a system that allows late binding is not the same as DI"._ 
 
-I don't know of an expert arguing that you Dependency Injection is not required, although in the case of the
+I don't know of an expert arguing that Dependency Injection is not required, although in the case of the
 Ruby programming language the current consensus is that you don't need a library to do it. 
 
 ***
