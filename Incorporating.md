@@ -9,4 +9,4 @@
 
 #CocoaPods
 
-Spring Objective-C is also available through <a href="http://cocoapods.org/?q=spring-objective-c">CocoaPods</a>
+Spring Objective-C is also available through <a href="http://cocoapods.org?q=spring-objective-c">CocoaPods</a>
