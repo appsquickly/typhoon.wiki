@@ -46,7 +46,7 @@ Creating an integration test for this can be achieved as follows:
 {
     [weatherClient loadWeatherReportFor:@"Manila" delegate:delegate];
     assertWillHappen(delegate.weatherReport != nil);
-    NSLog(@"################### Result: %@", delegate.weatherReport);
+    NSLog(@"Result: %@", delegate.weatherReport);
 }
 ```
 
