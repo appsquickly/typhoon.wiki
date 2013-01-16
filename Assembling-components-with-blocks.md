@@ -19,9 +19,10 @@ AppCode allows you to highlight an inline NSString, and extract a constant for i
 ```objective-c
 static NSString * const DEFAULT_QUEST = @"quest";
 ```
-Here's an example of wiring an initializer parameter by reference.
 
 <br/>
+Here's an example of wiring an initializer parameter by reference.
+
 ###Initializer dependencies, wired by reference
 ```objective-c
 [_componentFactory register:[SpringComponentDefinition definitionWithClass:[Knight class]
