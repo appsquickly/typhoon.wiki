@@ -1,4 +1,4 @@
-**Assembling Components in XML** | [[Using-Assembled-Components]] | [[Incorporating]] | [[Configuration-Management-&-Testing]] 
+**Assembling Components in XML** | [[Assembling-Components-with-Blocks]] |[[Using-Assembled-Components]] | [[Incorporating]] | [[Configuration-Management-&-Testing]] 
 
 <br/>
 
