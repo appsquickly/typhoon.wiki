@@ -13,16 +13,24 @@ SpringComponentFactory _componentFactory = [[SpringComponentFactory alloc] init]
 ```
 <br/>
 
+###Define keys as you go
+AppCode allows you to highlight an inline NSString, and extract a constant for it (with my keyboard mapping it is Ctrl+Alt+C). 
+
+```objective-c
+static NSString * const DEFAULT_QUEST = @"quest";
+```
+Here's an example of wiring an initializer parameter by reference.
+
 ###Initializer dependencies, wired by reference
 ```objective-c
 [_componentFactory register:[SpringComponentDefinition definitionWithClass:[Knight class]
         initializer:^(SpringComponentInitializer* initializer)
         {
             initializer.selector = @selector(initWithQuest:);
-            [initializer injectParameterAtIndex:0 withReference:@"quest"];
+            [initializer injectParameterAtIndex:0 withReference:DEFAULT_QUEST];
         }]];
 
-[_componentFactory register:[SpringComponentDefinition definitionWithClass:[CampaignQuest class] key:@"quest"]];
+[_componentFactory register:[SpringComponentDefinition definitionWithClass:[CampaignQuest class] key:DEFAULT_QUEST]];
 
 Knight* knight = [_componentFactory componentForType:[Knight class]]; //Has quest injected
 ```
