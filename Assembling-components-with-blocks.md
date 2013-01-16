@@ -1,4 +1,5 @@
 <br/>
+(More examples will be added to this section over the coming days)
 
 If you prefer a block-based assembly. Using this approach still allows components to be defined in any order, as well as configuration with a SpringPropertyPlaceHolderConfigurer, so it is a matter of preference.
 
