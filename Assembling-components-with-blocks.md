@@ -36,3 +36,19 @@ Here's an example of wiring an initializer parameter by reference.
 
 Knight* knight = [_componentFactory componentForType:[Knight class]]; //Has quest injected
 ```
+
+###Initializer dependencies, wired by value
+
+Works, docs coming soon.
+
+###Property dependencies, wired by type
+
+Works, docs coming soon. 
+
+###Property dependencies, wired by reference
+
+Works, docs coming soon.
+
+###Property dependencies, wired by value
+
+Works, docs coming soon. 
