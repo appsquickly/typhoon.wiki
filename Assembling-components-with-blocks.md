@@ -2,6 +2,17 @@
 
 If you prefer a block-based assembly. Using this approach still allows components to be defined in any order, as well as configuration with a SpringPropertyPlaceHolderConfigurer, so it is a matter of preference.
 
+<br/>
+###Creating a component factory
+
+First, create a component factory as follows. 
+
+```objective-c
+SpringComponentFactory _componentFactory = [[SpringComponentFactory alloc] init];
+```
+<br/>
+
+###Initializer dependencies, wired by reference
 ```objective-c
 [_componentFactory register:[SpringComponentDefinition definitionWithClass:[Knight class]
         initializer:^(SpringComponentInitializer* initializer)
