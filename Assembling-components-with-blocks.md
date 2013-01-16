@@ -1,5 +1,5 @@
 <br/>
-(More examples will be added to this section over the coming days)
+___(More examples will be added to this section over the coming days)___
 
 If you prefer a block-based assembly. Using this approach still allows components to be defined in any order, as well as configuration with a SpringPropertyPlaceHolderConfigurer, so it is a matter of preference.
 
@@ -21,6 +21,7 @@ static NSString * const DEFAULT_QUEST = @"quest";
 ```
 Here's an example of wiring an initializer parameter by reference.
 
+<br/>
 ###Initializer dependencies, wired by reference
 ```objective-c
 [_componentFactory register:[SpringComponentDefinition definitionWithClass:[Knight class]
