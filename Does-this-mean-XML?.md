@@ -1,6 +1,6 @@
 <br/>
 
-Let's consider the:
+Let's consider again, the:
 
 ## Design Goals / Features
 
