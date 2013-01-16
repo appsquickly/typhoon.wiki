@@ -39,16 +39,16 @@ Knight* knight = [_componentFactory componentForType:[Knight class]]; //Has ques
 
 ###Initializer dependencies, wired by value
 
-Works, docs coming soon.
+Works, docs coming in next 48 hours.
 
 ###Property dependencies, wired by type
 
-Works, docs coming soon. 
+Works, docs coming in next 48 hours.
 
 ###Property dependencies, wired by reference
 
-Works, docs coming soon.
+Works, docs coming in next 48 hours.
 
 ###Property dependencies, wired by value
 
-Works, docs coming soon. 
+Works, docs coming in next 48 hours.
