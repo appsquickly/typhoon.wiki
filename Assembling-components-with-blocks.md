@@ -1,4 +1,4 @@
-#### Pure Objective-C API
+<br/>
 
 If you prefer a block-based assembly. Using this approach still allows components to be defined in any order, as well as configuration with a SpringPropertyPlaceHolderConfigurer, so it is a matter of preference.
 
