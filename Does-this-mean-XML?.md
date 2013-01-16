@@ -42,12 +42,20 @@ ___So what, then, are the options for runtime interpretation of component recipe
 
 #### Pure Objective-C API
 
-This is 
-<a href="https://github.com/jasperblues/spring-objective-c/blob/master/Tests/Factory/SpringComponentFactoryTests.m">already supported</a>, 
-however I find it too verbose to be of practical use. It certainly gets you a couple of steps ahead, by allowing you to 
-define components in any order, as well as inject by type, reference and value. And with properties or initializers. Its 
-the foundation of what is built on top. 
+If you prefer a block-based assembly, this is already supported. It certainly gets you a couple of steps ahead, by allowing you to define components in any order, as well as inject by type, reference and value. And with properties or initializers. Its the foundation of what is built on top. 
 
+```objective-c
+[_componentFactory register:[SpringComponentDefinition definitionWithClass:[Knight class]
+        initializer:^(SpringComponentInitializer* initializer)
+        {
+            initializer.selector = @selector(initWithQuest:);
+            [initializer injectParameterAtIndex:0 withReference:@"quest"];
+        }]];
+
+[_componentFactory register:[SpringComponentDefinition definitionWithClass:[CampaignQuest class] key:@"quest"]];
+
+Knight* knight = [_componentFactory componentForType:[Knight class]]; //Has quest injected
+```
 #### Annotations
 
 "Annotations" (aka faking them with Macros in Objective-C) have their place, but they don't really provide the 
