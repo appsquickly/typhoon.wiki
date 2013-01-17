@@ -30,4 +30,6 @@ No, its just a light-weight, Spring-style DI container. I personally think that 
 
 No, not really. It gets the job done. Please read <a href="https://github.com/jasperblues/spring-objective-c/wiki/Does-this-mean-XML%3F">this</a>. If you don't like it you can use the block-based assembly or macros (coming soon). 
 
+## How much resources does the container use on my device at start-up. 
 
+Profiling results coming soon. In the meantime - not much. Certainly less than parsing a web page with a UIWebView. About the same as parsing a JSON response from a network request. . . Afterwards, the the resulting efficiencies with memory management and prototype-scoped view controllers will pay off. 
