@@ -28,5 +28,6 @@ No, its just a light-weight, Spring-style DI container. I personally think that 
 
 ## Doesn't XML Suck? 
 
-No, not really. It gets the job done. Please read <a href="https://github.com/jasperblues/spring-objective-c/wiki/Does-this-mean-XML%3F">this</a>.
+No, not really. It gets the job done. Please read <a href="https://github.com/jasperblues/spring-objective-c/wiki/Does-this-mean-XML%3F">this</a>. If you don't like it you can use the block-based assembly or macros (coming soon). 
+
 
