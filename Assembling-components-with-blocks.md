@@ -6,8 +6,8 @@ If you're familiar with the popular Spring dependency injection container, avail
 Using this approach allows:
 
 * Components to be defined in any order. 
-* Configuration management using a property place holder configurer. 
-* Multiple flavors of the same class or protocol. 
+* Configuration management by injecting values from a configuration file at run-time. Values are converted to the required type for the class.  
+* Multiple flavors of the same class or protocol. (Some other DI containers for Objective-C struggle with this). 
 * Code-completion. 
 * No strings. 
 
