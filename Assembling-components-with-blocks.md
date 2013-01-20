@@ -19,6 +19,11 @@ First, create a sub-class of TyphoonAssembly as follows:
 
 ```objective-c
 @interface MiddleAgesAssembly : TyphoonAssembly
+
+- (TyphoonComponentDefinition*)basicKnight;
+
+- (TyphoonComponentDefinition*)defaultQuest;
+
 @end
 ```
 
