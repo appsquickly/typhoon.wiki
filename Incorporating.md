@@ -1,4 +1,4 @@
-[[Assembling Components]] | [[Using-assembled-components]] | **Incorporating** | [[Configuration-Management-&-Testing]] 
+[[Assembling Components-in-XML]] | [[Using-assembled-components]] | **Incorporating** | [[Configuration-Management-&-Testing]] 
 
 #Manual
 
