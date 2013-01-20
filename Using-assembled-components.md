@@ -10,7 +10,8 @@ TyphoonComponentFactory componentFactory = [[TyphoonXmlComponentFactory alloc]
 ```objective-c
 TyphoonComponentFactory* factory = [[TyphoonBlockComponentFactory alloc] 
     initWithAssembly:[MiddleAgesAssembly assembly]];
-``
+```
+
 
 ### Resolving by key
 
