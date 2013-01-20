@@ -52,14 +52,13 @@ Now simply define the components as follows.
 ```
 <br/>
 
-Now instantiate a component factory: 
+Instantiate a component factory: 
 
 ```objective-c
 TyphoonComponentFactory* factory = [[TyphoonNanoComponentFactory alloc] initWithAssembly:[MiddleAgesAssembly assembly]];
-
-
 ```
 
+The container will introspect on the definitions declared in the assembly and use the information to assemble singleton or prototype instances when asked. 
 <br/>
 
 ###Components can be resolved by type, or by using the selector name from the assembly. 
