@@ -20,7 +20,7 @@ The container allows retrieving an instance with its key (if it has one).
 ```objective-c
 Knight* knight = [componentFactory objectForKey:@"knight"];
 ```
-
+<br/>
 ### Resolving by type
 
 The container allows retrieving an instance with its type (either class or a conforming protocol). Note that 
@@ -31,7 +31,7 @@ Knight* knight = [componentFactory componentForType:[Knight class];
 id<Quest> quest = [componentFactory componentForType:@protocol(Quest)];
 NSArray* quests = [componentFactory allComponentsForType:@protocol(Quest)];
 ```
-
+</br/>
 ### Making a component factory the default
 
 You can set a component factory as the default factory, so that you can retrieve it for use later. For example, this can be useful when transitioning from one view to another. 
@@ -40,7 +40,7 @@ You can set a component factory as the default factory, so that you can retrieve
 [componentFactory makeDefault];
 ```
 
-Later use: 
+**Later use:**
 
 ```objective-c
 UIViewController* controller = [[TyphoonComponentFactory defaultFactory] componentForType:[MyNextController class]];
