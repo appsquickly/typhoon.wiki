@@ -52,7 +52,7 @@ Now simply define the components as follows.
 ```
 <br/>
 
-Instantiate a component factory: 
+####Instantiate a component factory: 
 
 ```objective-c
 TyphoonComponentFactory* factory = [[TyphoonNanoComponentFactory alloc] initWithAssembly:[MiddleAgesAssembly assembly]];
