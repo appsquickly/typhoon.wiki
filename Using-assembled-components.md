@@ -2,12 +2,14 @@
 
 ### Xml Factory
 ```objective-c
-TyphoonComponentFactory componentFactory = [[TyphoonXmlComponentFactory alloc] initWithConfigFileName:@"MiddleAgesAssembly.xml"];
+TyphoonComponentFactory componentFactory = [[TyphoonXmlComponentFactory alloc]
+    initWithConfigFileName:@"MiddleAgesAssembly.xml"];
 ```
 
 ### Block Factory
 ```objective-c
-TyphoonComponentFactory* factory = [[TyphoonBlockComponentFactory alloc] initWithAssembly:[MiddleAgesAssembly assembly]];
+TyphoonComponentFactory* factory = [[TyphoonBlockComponentFactory alloc] 
+    initWithAssembly:[MiddleAgesAssembly assembly]];
 ``
 
 ### Resolving by key
