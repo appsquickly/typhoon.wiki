@@ -1,4 +1,4 @@
-[[Assembling-Components-in-XML]] | [[Using-Assembled-Components]] | [[Incorporating]] | **Configuration-Management-&-Testing**
+[Xml Assembly](Assembling-Components-in-XML) | [Block Assembly](Assembling-Components-with-Blocks) | [[Using-assembled-components]] | [[Incorporating]] | **Configuration-Management-&-Testing** 
 <br/>
 
 ##Advanced Component Configuration
