@@ -10,6 +10,7 @@ Using this approach allows:
 * Multiple flavors of the same class or protocol. (Some other DI containers for Objective-C struggle with this). 
 * Code-completion. 
 * No strings. 
+* Use categories to group related components together. 
 
 <br/>
 ###Creating a component factory
