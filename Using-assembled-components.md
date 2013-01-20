@@ -1,5 +1,5 @@
-[[Assembling-Components-in-XML]] | **Using assembled components** | [[Incorporating]] | [[Configuration-Management-&-Testing]] 
-[[Assembling-Components-with-Blocks]]
+* [[Assembling-Components-in-XML]] | **Using assembled components** | [[Incorporating]] | [[Configuration-Management-&-Testing]] 
+* [[Assembling-Components-with-Blocks]]
 
 ### Resolving by key
 
