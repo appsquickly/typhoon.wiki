@@ -67,7 +67,7 @@ Using the selector name in the assembly file:
 ```objective-c
 Knight* knight = [factory componentForKey:@"basicKnight"];
 ```
-
+<br/>
 By matching a single type or protocol:
 ```objective-c
 Knight* knight = [factory componentForType:[Knight class]];
