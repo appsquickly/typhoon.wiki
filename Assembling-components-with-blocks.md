@@ -42,7 +42,21 @@ Now instantiate a component factory:
 ```objective-c
 TyphoonComponentFactory* factory = [[TyphoonNanoComponentFactory alloc] initWithAssembly:[MiddleAgesAssembly assembly]];
 
-Knight* knight = [_factory componentForKey:@"basicKnight"];
+
 ```
 
 <br/>
+
+###Components can be resolved by type, or by using the selector name from the assembly. 
+
+By selectorName:
+
+```objective-c
+Knight* knight = [factory componentForKey:@"basicKnight"];
+```
+
+By Type:
+```objective-c
+Knight* knight = [factory componentForType:[Knight class]];
+```
+
