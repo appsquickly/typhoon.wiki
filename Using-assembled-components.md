@@ -1,4 +1,4 @@
-* [Xml Assembly](Assembling-Components-in-XML) | * [Block Assembly](Assembling-Components-with-Blocks) | **Using assembled components** | [[Incorporating]] | [[Configuration-Management-&-Testing]] 
+* [Xml Assembly](Assembling-Components-in-XML) | [Block Assembly](Assembling-Components-with-Blocks) | **Using assembled components** | [[Incorporating]] | [[Configuration-Management-&-Testing]] 
 
 ### Resolving by key
 
