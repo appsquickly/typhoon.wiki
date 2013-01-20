@@ -28,6 +28,9 @@ If you wish to use categories to group related components, add the method names 
 @end
 ```
 
+
+Now simply define the components as follows. 
+
 ```objective-c
 @implementation MiddleAgesAssembly
 
