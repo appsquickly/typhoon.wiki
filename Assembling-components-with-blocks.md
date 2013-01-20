@@ -60,7 +60,7 @@ Now simply define the components as follows.
 TyphoonComponentFactory* factory = [[TyphoonBlockComponentFactory alloc] initWithAssembly:[MiddleAgesAssembly assembly]];
 ```
 
-The container will introspect on the definitions declared in the assembly and use the information to assemble singleton or prototype instances when asked. 
+The container will introspect on the definitions declared in the assembly and use the information to assemble singleton or prototype instances when required. 
 <br/>
 
 ###Components can be resolved by type, or by using the selector name from the assembly. 
