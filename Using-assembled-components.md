@@ -1,12 +1,20 @@
 [Xml Assembly](Assembling-Components-in-XML) | [Block Assembly](Assembling-Components-with-Blocks) | **Using assembled components** | [[Incorporating]] | [[Configuration-Management-&-Testing]] 
 
+### Xml Factory
+```objective-c
+TyphoonComponentFactory componentFactory = [[TyphoonXmlComponentFactory alloc] initWithConfigFileName:@"MiddleAgesAssembly.xml"];
+```
+
+### Block Factory
+```objective-c
+TyphoonComponentFactory* factory = [[TyphoonBlockComponentFactory alloc] initWithAssembly:[MiddleAgesAssembly assembly]];
+``
+
 ### Resolving by key
 
 The container allows retrieving an instance with its key (if it has one). 
 
 ```objective-c
-TyphoonComponentFactory componentFactory = [[TyphoonXmlComponentFactory alloc] initWithConfigFileName:@"MiddleAgesAssembly.xml"];
-
 Knight* knight = [componentFactory objectForKey:@"knight"];
 ```
 
@@ -16,8 +24,6 @@ The container allows retrieving an instance with its type (either class or a con
 multiple objects can match a given protocol and/or class.  
 
 ```objective-c
-TyphoonComponentFactory componentFactory = [[TyphoonXmlComponentFactory alloc] initWithConfigFileName:@"MiddleAgesAssembly.xml"];
-
 Knight* knight = [componentFactory componentForType:[Knight class];
 id<Quest> quest = [componentFactory componentForType:@protocol(Quest)];
 NSArray* quests = [componentFactory allComponentsForType:@protocol(Quest)];
@@ -28,8 +34,6 @@ NSArray* quests = [componentFactory allComponentsForType:@protocol(Quest)];
 You can set a component factory as the default factory, so that you can retrieve it for use later. For example, this can be useful when transitioning from one view to another. 
 
 ```objective-c
-TyphoonComponentFactory componentFactory = [[TyphoonXmlComponentFactory alloc] initWithConfigFileName:@"MiddleAgesAssembly.xml"];
-
 [componentFactory makeDefault];
 ```
 
