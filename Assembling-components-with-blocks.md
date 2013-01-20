@@ -49,12 +49,12 @@ TyphoonComponentFactory* factory = [[TyphoonNanoComponentFactory alloc] initWith
 
 ###Components can be resolved by type, or by using the selector name from the assembly. 
 
-By selectorName:
+Using the selector name in the assembly file:
 ```objective-c
 Knight* knight = [factory componentForKey:@"basicKnight"];
 ```
 
-By Type:
+By matching a single type or protocol:
 ```objective-c
 Knight* knight = [factory componentForType:[Knight class]];
 ```
