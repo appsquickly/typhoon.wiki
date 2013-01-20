@@ -57,7 +57,7 @@ Now simply define the components as follows.
 ####Instantiate a component factory: 
 
 ```objective-c
-TyphoonComponentFactory* factory = [[TyphoonNanoComponentFactory alloc] initWithAssembly:[MiddleAgesAssembly assembly]];
+TyphoonComponentFactory* factory = [[TyphoonBlockComponentFactory alloc] initWithAssembly:[MiddleAgesAssembly assembly]];
 ```
 
 The container will introspect on the definitions declared in the assembly and use the information to assemble singleton or prototype instances when asked. 
