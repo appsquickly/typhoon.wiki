@@ -9,7 +9,7 @@ Using this approach allows:
 * Configuration management by injecting values from a configuration file at run-time. Values are converted to the required type for the class.  
 * Multiple flavors of the same class or protocol. (Some other DI containers for Objective-C struggle with this). 
 * Code-completion. 
-* No strings. 
+* No need for string identifiers, so you get compile-time safety on component injections.  
 * Use categories to group related components together. 
 
 <br/>
