@@ -66,7 +66,7 @@ The container will introspect on the definitions declared in the assembly and us
 ###Components can be resolved by type, or by using the selector name from the assembly. 
 
 <br/>
-**Using the selector name in the assembly file:**
+**Using the selector name in the assembly file: (Unless you specify another key explicitly)**
 ```objective-c
 Knight* knight = [factory componentForKey:@"basicKnight"];
 ```
