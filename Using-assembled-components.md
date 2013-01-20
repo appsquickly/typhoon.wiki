@@ -12,7 +12,7 @@ TyphoonComponentFactory* factory = [[TyphoonBlockComponentFactory alloc]
     initWithAssembly:[MiddleAgesAssembly assembly]];
 ```
 
-
+<br/>
 ### Resolving by key
 
 The container allows retrieving an instance with its key (if it has one). 
