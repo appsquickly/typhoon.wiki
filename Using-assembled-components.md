@@ -28,7 +28,7 @@ NSArray* quests = [componentFactory allComponentsForType:@protocol(Quest)];
 You can set a component factory as the default factory, so that you can retrieve it for use later. For example, this can be useful when transitioning from one view to another. 
 
 ```objective-c
-SpringComponentFactory componentFactory = [[SpringXmlComponentFactory alloc] initWithConfigFileName:@"MiddleAgesAssembly.xml"];
+TyphoonComponentFactory componentFactory = [[TyphoonXmlComponentFactory alloc] initWithConfigFileName:@"MiddleAgesAssembly.xml"];
 
 [componentFactory makeDefault];
 ```
@@ -36,7 +36,7 @@ SpringComponentFactory componentFactory = [[SpringXmlComponentFactory alloc] ini
 Later use: 
 
 ```objective-c
-UIViewController* controller = [[SpringComponentFactory defaultFactory] componentForType:[MyNextController class]];
+UIViewController* controller = [[TyphoonComponentFactory defaultFactory] componentForType:[MyNextController class]];
 //The controller has all of it's collaborators injected, according to it's definition. 
 //Now do something with the controller. Eg push it to a navigation controller, transition with view, etc. 
 ```
