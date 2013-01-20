@@ -6,7 +6,7 @@
 <br/>
 The container allows properties to be injected by value - these get converted to the required type at run-time. But sometimes its necessary to have different configuration values for eg Test-time vs Production. 
 
-One way to achieve this is to use a <a href="http://jasperblues.github.com/spring-objective-c/api/Classes/SpringPropertyPlaceholderConfigurer.html">SpringPropertyPlaceholderConfigurer</a>. Declare place-holders, as follows: 
+One way to achieve this is to use a <a href="http://jasperblues.github.com/Typhoon/api/Classes/TyphoonPropertyPlaceholderConfigurer.html">TyphoonPropertyPlaceholderConfigurer</a>. Declare place-holders, as follows: 
 
 ```xml
 <component class="Knight" key="knight">        
@@ -25,12 +25,12 @@ hasHorseWillTravel=no
 ####And then attach it as follows: 
 
 ```objective-c
-SpringComponentFactory factory = [[SpringXmlComponentFactory alloc] initWithConfigFileName:@"MiddleAgesAssembly.xml"];
-SpringPropertyPlaceholderConfigurer* configurer = [SpringPropertyPlaceholderConfigurer configurer];
-[configurer usePropertyStyleResource:[SpringBundleResource withName:@"SomeProperties.properties"]];
+TyphoonComponentFactory factory = [[TyphoonXmlComponentFactory alloc] initWithConfigFileName:@"MiddleAgesAssembly.xml"];
+TyphoonPropertyPlaceholderConfigurer* configurer = [TyphoonPropertyPlaceholderConfigurer configurer];
+[configurer usePropertyStyleResource:[TyphoonBundleResource withName:@"SomeProperties.properties"]];
 [factory attachMutator:configurer];
 
-Knight* knight = [[SpringXmlComponentFactory defaultFactory] componentForKey:@"knight"];
+Knight* knight = [[TyphoonXmlComponentFactory defaultFactory] componentForKey:@"knight"];
 //This now contains the value from the properties file. 
 NSUInteger damselsRescued = knight.damselsRescued
 ```
