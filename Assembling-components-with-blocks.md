@@ -75,7 +75,7 @@ Knight* knight = [factory componentForKey:@"basicKnight"];
 ```objective-c
 Knight* knight = [factory componentForType:[Knight class]];
 ```
-**Coming soon!!!!!!!!!** (as-in next weekend). 
+**Coming soon!!!!!!!!!** (as-in next day or two). 
 ```objective-c
 MiddleAgesAssembly* assembly = (MiddleAgesAssembly*) factory; 
 Knight* knight = [assembly basicKnight];
