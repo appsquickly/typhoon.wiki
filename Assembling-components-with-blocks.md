@@ -82,7 +82,7 @@ TyphoonComponentFactory* factory = [[TyphoonBlockComponentFactory alloc] initWit
 The container will introspect on the definitions declared in the assembly and use the information to assemble singleton or prototype instances when required. 
 <br/>
 
-##Components can be resolved in the following ways:
+###Components can now be resolved in the following ways:
 
 <br/>
 
@@ -104,4 +104,4 @@ Knight* knight = [factory componentForType:[Knight class]];
 Knight* knight = [factory componentForKey:@"basicKnight"];
 ```
 
-
+See: [[Configuration-Management-&-Testing]] for examples of injecting values from a configuration file. 
