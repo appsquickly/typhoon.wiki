@@ -24,7 +24,8 @@ As well as the following:
 
 First, create a sub-class of TyphoonAssembly as follows:
 
-If you wish to use categories to group related components, add the method names in the header. This will allow IDE code-completion, when injecting by reference. 
+Add the method names in the header. This will allow IDE code-completion, when injecting by reference or resolving components from the container. 
+ 
 ```objective-c
 @interface MiddleAgesAssembly : TyphoonAssembly
 
