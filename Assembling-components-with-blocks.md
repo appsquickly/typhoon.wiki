@@ -68,8 +68,22 @@ Now simply define the components as follows.
     }];
 }
 ```
-
 <br/>
+
+###Additional configuration (eg scope) can be added in the properties block:
+```objective-c
+- (id)basicKnight
+{
+    return [TyphoonDefinition withClass:[Knight class] initialization:^(TyphoonInitializer* initializer)
+    {
+        initializer.selector = @selector(initWithQuest:);
+        [initializer injectWithDefinition:[self defaultQuest]];
+    } properties:^(TyphoonDefinition* definition)
+    {
+        [definition setLifecycle:TyphoonComponentLifeCyclePrototype];
+    }];
+}
+```
 
 Having defined components. . . 
 
