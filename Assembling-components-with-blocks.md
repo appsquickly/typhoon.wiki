@@ -3,7 +3,7 @@
 <br/>
 ___(More examples will be added to this section over the coming days)___
 
-If you're familiar with the popular Spring dependency injection container, available in Java, .Net and ActionScript, then you may want to <a href="https://github.com/jasperblues/Typhoon/wiki/Assembling-Components-in-XML">assemble components with XML</a>. On the other hand, if you like to be closer to the bare metal, then perhaps you prefer a block-based assembly with pure-code. 
+If you're familiar with the popular Spring dependency injection container, available in Java, .Net and ActionScript, then you may want to <a href="https://github.com/jasperblues/Typhoon/wiki/Assembling-Components-in-XML">assemble components with XML</a>. On the other hand, if you with to take advantage of some of the nice late-binding features of Objective-C, then perhaps you prefer a block-based assembly with pure-code. 
 
 ####Using this approach allows:
 
