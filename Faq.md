@@ -28,7 +28,7 @@ No, its just a light-weight, Spring-style DI container. I personally think that 
 
 ## Doesn't XML Suck? 
 
-No, not really. It gets the job done. Please read <a href="https://github.com/jasperblues/spring-objective-c/wiki/Does-this-mean-XML%3F">this</a>. If you don't like it you can use the <a href="https://github.com/jasperblues/spring-objective-c/wiki/Assembling-components-with-blocks">block-based assembly</a> or macros (coming soon). 
+No, not really. It gets the job done. Please read <a href="https://github.com/jasperblues/Typhoon/wiki/Does-this-mean-XML%3F">this</a>. If you don't like it you can use the <a href="https://github.com/jasperblues/Typhoon/wiki/Assembling-components-with-blocks">block-based assembly</a> or macros (coming soon). 
 
 ## How much resources does the container use on my device at start-up. 
 
