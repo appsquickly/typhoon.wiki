@@ -24,7 +24,7 @@ All of the features provided with the XML-style assembly. This includes.
 
 First, create a sub-class of TyphoonAssembly as follows:
 
-Add the method names in the header. This will allow compile-time checking and IDE code-completion, when injecting by reference or resolving components from the container. 
+_Add the method names in the header. This will allow compile-time checking and IDE code-completion, when injecting by reference or resolving components from the container._ 
  
 ```objective-c
 @interface MiddleAgesAssembly : TyphoonAssembly
@@ -39,7 +39,7 @@ Add the method names in the header. This will allow compile-time checking and ID
 ```
 
 
-Now simply define the components as follows. 
+_Now simply define the components as follows._ 
 
 ###Injection can be done via an initializer
 
