@@ -63,7 +63,8 @@ Now simply define the components as follows.
     return [TyphoonDefinition withClass:[CavalryMan class] properties:^(TyphoonDefinition* definition)
     {
         [definition injectProperty:@"quest" withDefinition:[self defaultQuest]];
-        [definition injectProperty:@"damselsRescued" withValueAsText:@"12"];
+        //Inject by value, or use a property configurer to look this up from a config file. 
+        [definition injectProperty:@"damselsRescued" withValueAsText:@"${damsels.rescued}"]; 
     }];
 }
 ```
