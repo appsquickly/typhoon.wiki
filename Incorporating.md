@@ -9,4 +9,4 @@
 
 #CocoaPods
 
-Spring Objective-C is also available through <a href="http://cocoapods.org?q=spring-objective-c">CocoaPods</a>
+Typhoon is also available through <a href="http://cocoapods.org?q=Typhoon">CocoaPods</a>
