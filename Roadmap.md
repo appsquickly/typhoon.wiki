@@ -3,7 +3,6 @@
 * API documentation
 * ~100% test coverage. (Currently at 84%)
 * More type converters
-* PropertyPlaceholderConfigurer
 
 *Next: (coming weeks)*
 
@@ -13,4 +12,3 @@
 *Later/backlog:*
 
 * AOP support? Your input here.
-* compile time checker for Xcodebuild
