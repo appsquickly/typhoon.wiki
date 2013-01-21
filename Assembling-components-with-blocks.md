@@ -19,7 +19,7 @@ If you're familiar with the popular Spring dependency injection container, avail
 
 First, create a sub-class of TyphoonAssembly as follows:
 
-If you wish to use categories to group related components, add the method names in the header. 
+If you wish to use categories to group related components, add the method names in the header. This will allow IDE code-completion, when injecting by reference. 
 ```objective-c
 @interface MiddleAgesAssembly : TyphoonAssembly
 
