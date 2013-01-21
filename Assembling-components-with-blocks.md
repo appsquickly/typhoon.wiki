@@ -39,7 +39,8 @@ Now simply define the components as follows.
     return [TyphoonDefinition withClass:[Knight class] initialization:^(TyphoonInitializer* initializer)
     {
         initializer.selector = @selector(initWithQuest:);
-        [initializer injectParameterAtIndex:0 withDefinition:[self defaultQuest]];
+        //For more control, you can use injectParameterAtIndex or withName, but probably just. . . 
+        [initializer injectWithDefinition:[self defaultQuest]];
     }];
 }
 
