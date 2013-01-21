@@ -63,7 +63,7 @@ TyphoonComponentFactory* factory = [[TyphoonBlockComponentFactory alloc] initWit
 The container will introspect on the definitions declared in the assembly and use the information to assemble singleton or prototype instances when required. 
 <br/>
 
-###Components can be resolved by using the selector name from the assembly, by type or by name.
+##Components can be resolved in the following ways:
 
 <br/>
 
