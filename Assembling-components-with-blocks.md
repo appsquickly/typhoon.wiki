@@ -106,7 +106,7 @@ The container will introspect on the definitions declared in the assembly and us
 
 **By using the interface from the assembly** 
 
-You can use the interface from the assembly that was defined above to give compile-time checking on component resolution. 
+You can use the interface from the assembly that was defined above to give compile-time checking on component names. For example, if you refactor the name of a component in the assembly, your IDE will also rename the use of the method during resolution. 
 
 ```objective-c
 Knight* knight = [(MiddleAgesAssembly*) factory basicKnight];
