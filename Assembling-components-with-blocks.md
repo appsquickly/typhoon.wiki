@@ -23,9 +23,9 @@ If you wish to use categories to group related components, add the method names 
 ```objective-c
 @interface MiddleAgesAssembly : TyphoonAssembly
 
-- (TyphoonComponentDefinition*)basicKnight;
+- (id)basicKnight;
 
-- (TyphoonComponentDefinition*)defaultQuest;
+- (id)defaultQuest;
 
 @end
 ```
@@ -36,7 +36,7 @@ Now simply define the components as follows.
 ```objective-c
 @implementation MiddleAgesAssembly
 
-- (TyphoonComponentDefinition*)basicKnight
+- (id)basicKnight
 {
     return [TyphoonComponentDefinition withClass:[Knight class] initialization:^(TyphoonComponentInitializer* initializer)
     {
@@ -45,7 +45,7 @@ Now simply define the components as follows.
     }];
 }
 
-- (TyphoonComponentDefinition*)defaultQuest
+- (id)defaultQuest
 {
     return [TyphoonComponentDefinition withClass:[CampaignQuest class]];
 }
