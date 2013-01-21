@@ -13,8 +13,11 @@ All of the features provided with the XML-style assembly. This includes.
 * Configuration management by injecting values from a configuration file at run-time. Values are converted to the required type for the class.  
 * Multiple flavors of the same class or protocol. (Some other DI containers for Objective-C struggle with this). 
 * Code-completion. 
-* No need for string identifiers, so you get compile-time safety on component injections.  
+
+As well as the following: 
+
 * Use categories to group related components together. 
+* No need for string identifiers, so you get compile-time safety on component injections.  
 
 <br/>
 ###Creating a component factory
