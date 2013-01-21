@@ -25,6 +25,8 @@ If you wish to use categories to group related components, add the method names 
 
 - (id)basicKnight;
 
+- (id)cavalryMan;
+
 - (id)defaultQuest;
 
 @end
@@ -32,6 +34,8 @@ If you wish to use categories to group related components, add the method names 
 
 
 Now simply define the components as follows. 
+
+###Injection can be done via an initializer
 
 ```objective-c
 - (id)basicKnight
@@ -49,6 +53,19 @@ Now simply define the components as follows.
     return [TyphoonDefinition withClass:[CampaignQuest class]];
 }
 ```
+
+###Injection can be done via a property setter or method: 
+```objective-c
+- (id)cavalryMan
+{
+    return [TyphoonDefinition withClass:[CavalryMan class] properties:^(TyphoonDefinition* definition)
+    {
+        [definition injectProperty:@"quest" withDefinition:[self defaultQuest]];
+        [definition injectProperty:@"damselsRescued" withValueAsText:@"12"];
+    }];
+}
+```
+
 <br/>
 
 ####Instantiate a component factory: 
