@@ -113,7 +113,7 @@ You can use the interface from the assembly that was defined above to give compi
 ```objective-c
 Knight* knight = [(MiddleAgesAssembly*) factory basicKnight];
 ```
-Of course the MiddleAgesAssembly interface returns a TyphoonDefinition, but after passing the assembly to the container returns an instance of the class defined by definition.type.  
+Of course the MiddleAgesAssembly interface returns a <a href="http://jasperblues.github.com/Typhoon/api/Classes/TyphoonDefinition.html">TyphoonDefinition</a>, but after passing the assembly to the container returns an instance of the class defined by definition.type.  
 
 <br/>
 **By matching a single type or protocol:**
