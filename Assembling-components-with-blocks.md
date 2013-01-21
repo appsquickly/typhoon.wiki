@@ -103,5 +103,5 @@ Knight* knight = [factory componentForType:[Knight class]];
 ```objective-c
 Knight* knight = [factory componentForKey:@"basicKnight"];
 ```
-
+<br/>
 See: [[Configuration-Management-&-Testing]] for examples of injecting values from a configuration file. 
