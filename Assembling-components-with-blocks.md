@@ -71,7 +71,9 @@ Now simply define the components as follows.
 
 <br/>
 
-####Instantiate a component factory: 
+Having defined components. . . 
+
+##Instantiate a component factory: 
 
 ```objective-c
 TyphoonComponentFactory* factory = [[TyphoonBlockComponentFactory alloc] initWithAssembly:[MiddleAgesAssembly assembly]];
