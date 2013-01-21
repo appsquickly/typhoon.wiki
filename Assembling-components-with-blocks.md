@@ -51,6 +51,7 @@ Now simply define the components as follows.
         initializer.selector = @selector(initWithQuest:);
         //For more control, you can use injectParameterAtIndex or withName, but probably just. . . 
         [initializer injectWithDefinition:[self defaultQuest]];
+        //. . . which means the order will follow that of the parameters in the selector. 
     }];
 }
 
