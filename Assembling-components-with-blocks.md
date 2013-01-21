@@ -72,8 +72,7 @@ The container will introspect on the definitions declared in the assembly and us
 You can use the interface from the assembly that was defined above to give compile-time checking on component resolution. 
 
 ```objective-c
-MiddleAgesAssembly* assembly = (MiddleAgesAssembly*) factory; 
-Knight* knight = [assembly basicKnight];
+Knight* knight = [(MiddleAgesAssembly*) factory basicKnight];
 ```
 <br/>
 **By matching a single type or protocol:**
