@@ -24,7 +24,7 @@ As well as the following:
 
 First, create a sub-class of TyphoonAssembly as follows:
 
-Add the method names in the header. This will allow IDE code-completion, when injecting by reference or resolving components from the container. 
+Add the method names in the header. This will allow compile-time checking and IDE code-completion, when injecting by reference or resolving components from the container. 
  
 ```objective-c
 @interface MiddleAgesAssembly : TyphoonAssembly
