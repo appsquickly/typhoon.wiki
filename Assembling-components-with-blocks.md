@@ -63,24 +63,27 @@ TyphoonComponentFactory* factory = [[TyphoonBlockComponentFactory alloc] initWit
 The container will introspect on the definitions declared in the assembly and use the information to assemble singleton or prototype instances when required. 
 <br/>
 
-###Components can be resolved by type, or by using the selector name from the assembly. 
+###Components can be resolved by using the selector name from the assembly, by type or by name.
 
 <br/>
-**Using the selector name in the assembly file: (Unless you specify another key explicitly)**
+
+**By using the interface from the assembly** 
+
+You can use the interface from the assembly that was defined above to give compile-time checking on component resolution. 
+
 ```objective-c
-Knight* knight = [factory componentForKey:@"basicKnight"];
+MiddleAgesAssembly* assembly = (MiddleAgesAssembly*) factory; 
+Knight* knight = [assembly basicKnight];
 ```
 <br/>
 **By matching a single type or protocol:**
 ```objective-c
 Knight* knight = [factory componentForType:[Knight class]];
 ```
-
 <br/>
-**Coming soon!!!!!!!!!** (as-in next day or two). 
-
-You can use the interface from the assembly that was defined above to give compile-time checking on component resolution. ie - resolve components using the selectors on the assembly. 
+**Using the name in the assembly file: (Unless you specify another key explicitly)**
 ```objective-c
-MiddleAgesAssembly* assembly = (MiddleAgesAssembly*) factory; 
-Knight* knight = [assembly basicKnight];
+Knight* knight = [factory componentForKey:@"basicKnight"];
 ```
+
+
