@@ -7,6 +7,8 @@ If you're familiar with the popular Spring dependency injection container, avail
 
 ####Using this approach allows:
 
+All of the features provided with the XML-style assembly. This includes. 
+
 * Components to be defined in any order. 
 * Configuration management by injecting values from a configuration file at run-time. Values are converted to the required type for the class.  
 * Multiple flavors of the same class or protocol. (Some other DI containers for Objective-C struggle with this). 
