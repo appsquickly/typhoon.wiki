@@ -75,6 +75,8 @@ Knight* knight = [factory componentForKey:@"basicKnight"];
 ```objective-c
 Knight* knight = [factory componentForType:[Knight class]];
 ```
+
+<br/>
 **Coming soon!!!!!!!!!** (as-in next day or two). 
 
 You can use the interface from the assembly that was defined above to give compile-time checking on component resolution. ie - resolve components using the selectors on the assembly. 
