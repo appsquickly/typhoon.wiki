@@ -55,7 +55,7 @@ Now simply define the components as follows.
     return [TyphoonDefinition withClass:[CampaignQuest class]];
 }
 ```
-
+<br/>
 ###Injection can be done via a property setter or method: 
 ```objective-c
 - (id)cavalryMan
@@ -85,6 +85,7 @@ Now simply define the components as follows.
 }
 ```
 
+<br/><br/>
 Having defined components. . . 
 
 ##Instantiate a component factory: 
