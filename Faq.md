@@ -33,3 +33,5 @@ No, not really. It gets the job done. Please read <a href="https://github.com/ja
 ## How much resources does the container use on my device at start-up. 
 
 Profiling results coming soon. In the meantime - not much. Certainly less than parsing a web page with a UIWebView. About the same as parsing a JSON response from a network request. . . Afterwards, the the resulting efficiencies with memory management and prototype-scoped view controllers will pay off. 
+
+[![githalytics.com alpha](https://cruel-carlota.pagodabox.com/0e47e2f2028b2badfc88e13f95914938 "githalytics.com")](http://githalytics.com/jasperblues/Typhoon)
