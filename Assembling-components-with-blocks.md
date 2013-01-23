@@ -128,3 +128,6 @@ Knight* knight = [factory componentForKey:@"basicKnight"];
 ```
 <br/>
 See: [[Configuration-Management-&-Testing]] for examples of injecting values from a configuration file. 
+
+
+[![githalytics.com alpha](https://cruel-carlota.pagodabox.com/0e47e2f2028b2badfc88e13f95914938 "githalytics.com")](http://githalytics.com/jasperblues/Typhoon)
