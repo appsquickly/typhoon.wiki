@@ -51,3 +51,5 @@ Creating an integration test for this can be achieved as follows:
 ```
 
 . . more integration testing features are in the back-log. 
+
+[![githalytics.com alpha](https://cruel-carlota.pagodabox.com/0e47e2f2028b2badfc88e13f95914938 "githalytics.com")](http://githalytics.com/jasperblues/Typhoon)
