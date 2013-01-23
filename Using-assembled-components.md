@@ -47,3 +47,5 @@ UIViewController* controller = [[TyphoonComponentFactory defaultFactory] compone
 //The controller has all of it's collaborators injected, according to it's definition. 
 //Now do something with the controller. Eg push it to a navigation controller, transition with view, etc. 
 ```
+
+[![githalytics.com alpha](https://cruel-carlota.pagodabox.com/0e47e2f2028b2badfc88e13f95914938 "githalytics.com")](http://githalytics.com/jasperblues/Typhoon)
