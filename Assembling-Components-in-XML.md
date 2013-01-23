@@ -116,3 +116,5 @@ For core classes the container is designed to return shared instances (without t
 </component>
 ```
 <br/>
+
+[![githalytics.com alpha](https://cruel-carlota.pagodabox.com/0e47e2f2028b2badfc88e13f95914938 "githalytics.com")](http://githalytics.com/jasperblues/Typhoon)
