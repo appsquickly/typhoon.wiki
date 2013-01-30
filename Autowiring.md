@@ -1,3 +1,8 @@
+**Block Assembly** | [Xml Assembly](Assembling-Components-in-XML) | **Autowiring** | [[Using-assembled-components]] | [[Incorporating]] | [[Configuration-Management-&-Testing]] 
+
+<br/>
+
+
 In simple cases you may wish to use auto-wiring by type:
 
 
