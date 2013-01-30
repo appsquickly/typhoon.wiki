@@ -1,4 +1,4 @@
-**Block Assembly** | [Xml Assembly](Assembling-Components-in-XML) | [[Using-assembled-components]] | [[Incorporating]] | [[Configuration-Management-&-Testing]] 
+**Block Assembly** | [Xml Assembly](Assembling-Components-in-XML) | [[Autowiring]] | [[Using-assembled-components]] | [[Incorporating]] | [[Configuration-Management-&-Testing]] 
 
 <br/>
 ___(More examples will be added to this section over the coming days)___
