@@ -1,4 +1,4 @@
-[Block Assembly](Assembling-Components-with-Blocks) | [Xml Assembly](Assembling-Components-in-XML) | **Using assembled components** | [[Incorporating]] | [[Configuration-Management-&-Testing]] 
+[Block Assembly](Assembling-Components-with-Blocks) | [Xml Assembly](Assembling-Components-in-XML) | [[Autowiring]] **Using assembled components** | [[Incorporating]] | [[Configuration-Management-&-Testing]] 
 
 ### Xml Factory
 ```objective-c
