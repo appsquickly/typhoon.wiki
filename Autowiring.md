@@ -19,7 +19,7 @@ This will allow 'autoWire' as a shorthand to 'typhoon_autoWire'.
 
 ```objective-c
 @implementation AutoWiringKnight
-autoWire(@selector(quest)) //Comma separated list of property names. 
+autoWire(@selector(quest), @selector(horse)) //Comma separated list of property names. 
 
 //Main implementation body here
 
