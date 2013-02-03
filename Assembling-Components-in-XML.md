@@ -108,10 +108,10 @@ Sometimes you have a component, such as one from a 3rd party library that produc
 
 ### Singleton vs Prototype Scope
 
-For core classes the container is designed to return shared instances (without the drawbacks of the traditional singleton pattern), so the default scope is "singleton". It's also possible to have the container emit mutable, unique instance - with the prototype scope. An example of this is in the use of per-configured view controllers, that will go away after transitioning to a new view. 
+By default, the container emit unique instance - with the prototype scope. This is an instance that has been assembled according the the recipe, and will go away after its been used (it's not retained by the container). For core classes the container can return shared instances (without the drawbacks of the traditional singleton pattern), by setting the scope to 'singleton'.
 
 ```xml
-<component class="Knight" key="knight" scope="prototype">
+<component class="Knight" key="knight" scope="singleton">
     <property name="quest" ref="quest"/>      
 </component>
 ```
