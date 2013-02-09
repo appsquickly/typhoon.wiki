@@ -119,9 +119,6 @@ With default factory set:
 MiddleAgesAssembly* assembly = [TyphoonComponentFactory defaultFactory];
 Knight* knight = [assembly basicKnight];
 ```
-
-Of course the MiddleAgesAssembly interface returns a <a href="http://jasperblues.github.com/Typhoon/api/Classes/TyphoonDefinition.html">TyphoonDefinition</a>, but after passing the assembly to the container returns an instance of the class defined by <a href="http://jasperblues.github.com/Typhoon/api/Classes/TyphoonDefinition.html#//api/name/type">[TyphoonDefinition -type]</a>.  
-
 <br/>
 **By matching a single type or protocol:**
 ```objective-c
