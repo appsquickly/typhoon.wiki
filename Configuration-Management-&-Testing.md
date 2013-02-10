@@ -47,7 +47,7 @@ Create a class that conforms to the following:
 
 . . . And then register it with the container as follows:
 ```objective-c
-[[TyphoonTypeConverterRegistry shared] register:[YourConverterClass alloc] init] forClassOrProtocol:[YourClass class];
+[[TyphoonTypeConverterRegistry shared] register:[[YourConverterClass alloc] init] forClassOrProtocol:[YourClass class];
 ```
 
 <br/>
