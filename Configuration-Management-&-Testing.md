@@ -14,22 +14,6 @@ One way to achieve this is to use a <a href="http://jasperblues.github.com/Typho
 </component>
 ```
 
-###Registering Additional Type Converters
-
-Create a class that conforms to the following: 
-```objective-c
-@protocol TyphoonTypeConverter <NSObject>
-
-- (id)convert:(NSString*)stringValue;
-
-@end
-```
-
-. . . And then register it with the container as follows:
-```objective-c
-[[TyphoonTypeConverterRegistry shared] register:[YourConverterClass alloc] init] forClassOrProtocol:[YourClass class];
-```
-
 ####Create a properties file with the values, as follows: 
 
 ```yaml
@@ -50,6 +34,25 @@ Knight* knight = [[TyphoonXmlComponentFactory defaultFactory] componentForKey:@"
 NSUInteger damselsRescued = knight.damselsRescued
 ```
 <br/>
+##Registering Additional Type Converters
+
+Create a class that conforms to the following: 
+```objective-c
+@protocol TyphoonTypeConverter <NSObject>
+
+- (id)convert:(NSString*)stringValue;
+
+@end
+```
+
+. . . And then register it with the container as follows:
+```objective-c
+[[TyphoonTypeConverterRegistry shared] register:[YourConverterClass alloc] init] forClassOrProtocol:[YourClass class];
+```
+
+<br/>
+
+
 ## Asynchronous Integration Testing
 
 It's very common for iOS & OSX applications to have components that collaborate with the main thread via background threads. One example is making a network request on a background thread, and then updating the user interface with new data when it completes. 
