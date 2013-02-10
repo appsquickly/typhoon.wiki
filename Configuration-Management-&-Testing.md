@@ -14,6 +14,21 @@ One way to achieve this is to use a <a href="http://jasperblues.github.com/Typho
 </component>
 ```
 
+###Registering Additional Type Converters
+
+Create a class that conforms to the following: 
+```objective-c
+@protocol TyphoonTypeConverter <NSObject>
+
+- (id)convert:(NSString*)stringValue;
+
+@end
+```
+
+. . . And then register it with the container as follows:
+```objective-c
+[[TyphoonTypeConverterRegistry shared] register:[YourConverterClass alloc] init] forClassOrProtocol:[YourClass class];
+```
 
 ####Create a properties file with the values, as follows: 
 
