@@ -42,7 +42,7 @@ ___So what, then, are the options for runtime interpretation of component recipe
 
 #### Pure Objective-C API
 
-If you prefer a block-based assembly, then this is <a href="https://github.com/jasperblues/Typhoon/wiki/Assembling-components-with-blocks">already supported</a>.
+If you prefer a block-based assembly, then this is <a href="https://github.com/jasperblues/Typhoon/wiki/Assembling-components-with-blocks">already supported</a>, and recommended.
 
 #### Annotations
 
