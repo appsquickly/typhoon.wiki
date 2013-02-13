@@ -47,7 +47,7 @@ If you prefer a block-based assembly, then this is <a href="https://github.com/j
 #### Annotations
 
 "Annotations" (aka faking them with Macros in Objective-C) have their place, but they don't really provide the 
-modularization or configuration management options that I'm after. (I will be supporting them, and I do 
+modularization or configuration management options that I'm after. I support them, and I do 
 like them for test cases).
 
 What else?
