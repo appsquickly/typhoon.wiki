@@ -114,7 +114,7 @@ You can use the interface from the assembly that was defined above to give compi
 ```objective-c
 Knight* knight = [(MiddleAgesAssembly*) factory basicKnight];
 ```
-With default factory set:
+Default factory returns type id, so there's no need to cast here:
 ```objective-c
 MiddleAgesAssembly* assembly = [TyphoonComponentFactory defaultFactory];
 Knight* knight = [assembly basicKnight];
