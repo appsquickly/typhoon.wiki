@@ -2,8 +2,6 @@
 
 <br/>
 
-![Typhoon-appcode](http://www.appsquick.ly/Typhoon-appcode.png)
-
 ___(More examples will be added to this section over the coming days)___
 
 If you're familiar with the popular Spring dependency injection container, available in Java, .Net and ActionScript, then you may want to <a href="https://github.com/jasperblues/Typhoon/wiki/Assembling-Components-in-XML">assemble components with XML</a>. On the other hand, if you're keen to take advantage of some of the nice late-binding features of Objective-C, then perhaps you prefer a block-based assembly with pure-code. 
@@ -21,6 +19,10 @@ All of the features provided with the XML-style assembly. This includes.
 
 * Use categories to group related components together. (Well, XML allows the use of multiple files, but I had to mention this somewhere while the docs are in progress).
 * No need for string identifiers, so you get compile-time safety on component injections.  
+
+
+<br/>
+![Typhoon-appcode](http://www.appsquick.ly/Typhoon-appcode.png)
 
 <br/>
 ###Creating a component factory
