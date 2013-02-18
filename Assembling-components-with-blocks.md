@@ -17,6 +17,7 @@ All of the features provided with the XML-style assembly. This includes.
 
 * Use categories to group related components together. (Well, XML allows the use of multiple files, but I had to mention this somewhere while the docs are in progress).
 * No need for string identifiers, so you get compile-time safety on component injections.  
+* IDE support from the get-go. . No plugin required. 
 
 
 <br/>
