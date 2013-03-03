@@ -92,6 +92,28 @@ _Now simply define the components as follows._
     }];
 }
 ```
+<br/><br/>
+###Creating a component that instantiates other components
+
+```objective-c
+- (id)swordFactory
+{
+    return [TyphoonDefinition withClass:[SwordFactory class]];
+}
+
+- (id)blueSword
+{
+    return [TyphoonDefinition withClass:[Sword class] initialization:^(TyphoonInitializer* initializer)
+    {
+        initializer.selector = @selector(swordWithSpecification:);
+        [initializer injectParameterNamed:@"specification" withValueAsText:@"blue" requiredTypeOrNil:[NSString class]];
+    } properties:^(TyphoonDefinition* definition)
+    {
+        definition.factory = [self swordFactory];
+    }];
+}
+```
+
 
 <br/><br/>
 Having defined components. . . 
