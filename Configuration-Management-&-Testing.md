@@ -79,6 +79,7 @@ Creating an integration test for this can be achieved as follows:
 If the condition does not occur before the time-out (default is seven seconds, checked very 1 second), then an
 exception will be raised, and the test will fail. 
 
+<br/>
 ####Performing additional asynchronous assertions: 
 
 Once the initial condition has been set, you can perform extra assertions or logging as follows:
@@ -101,7 +102,7 @@ Once the initial condition has been set, you can perform extra assertions or log
     }];
 }
 ```
-
+<br/>
 ####Overriding default time-out. 
 
 You can override the default time-out (of seven seconds) using the following: 
