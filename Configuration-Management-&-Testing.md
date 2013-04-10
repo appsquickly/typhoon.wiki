@@ -138,7 +138,7 @@ If you use AppCode you can create a quick keyboard shortcut to define an integra
 ```objective-c
 [TyphoonTestUtils wait:7 secondsForCondition:^BOOL
 {
-    typhoon_asynch_condition($condition$)
+    typhoon_asynch_condition($condition$);
 } andPerformTests:^
 {
     $tests$
