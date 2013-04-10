@@ -63,11 +63,52 @@ Creating an integration test for this can be achieved as follows:
 - (void)test_should_retrieve_a_weather_report_given_a_valid_city
 {
     [weatherClient loadWeatherReportFor:@"Manila" delegate:delegate];
-    assertWillHappen(delegate.weatherReport != nil);
-    NSLog(@"Result: %@", delegate.weatherReport);
+    
+    [TyphoonTestUtils waitForCondition:^BOOL
+    {
+        typhoon_asynch_condition(transferCompleted == YES);
+    }];
 }
 ```
 
-. . more integration testing features are in the back-log. 
+If the condition does not occur before the time-out (default is seven seconds, checked very 1 second), then an
+exception will be raised, and the test will fail. 
+
+####Performing additional asynchronous assertions: 
+
+Once the initial condition has been set, you can perform extra assertions or logging as follows:
+
+```objective-c
+- (void)test_should_retrieve_a_weather_report_given_a_valid_city
+{
+    [weatherClient loadWeatherReportFor:@"Manila" delegate:delegate];
+    
+    [TyphoonTestUtils waitForCondition:^BOOL
+    {
+        typhoon_asynch_condition(transferCompleted == YES);
+    } andPerformTests^
+    {
+        //Use any kind of matchers that you like here - standard OCUnit, OCHamcreset, Kiwi, Expecta, etc. 
+    }];
+}
+```
+
+####Overriding default time-out. 
+
+You can override the default time-out (of seven seconds) using the following: 
+
+- (void)test_should_retrieve_a_weather_report_given_a_valid_city
+{
+    [weatherClient loadWeatherReportFor:@"Manila" delegate:delegate];
+    
+    [TyphoonTestUtils wait:2 secondsForCondition:^BOOL
+    {
+        typhoon_asynch_condition(transferCompleted == YES);
+    } andPerformTests^
+    {
+        //Tests 
+    }];
+}
+```
 
 [![githalytics.com alpha](https://cruel-carlota.pagodabox.com/0e47e2f2028b2badfc88e13f95914938 "githalytics.com")](http://githalytics.com/jasperblues/Typhoon)
