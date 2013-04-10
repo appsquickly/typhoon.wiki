@@ -126,4 +126,23 @@ You can override the default time-out (of seven seconds) using the following:
 }
 ```
 
+<br/>
+
+####AppCode LiveTemplate
+
+If you use AppCode you can create a quick keyboard shortcut to define an integration template using Live Templates. 
+
+* Open Preferences/Live Templates
+* Define a template with the keyboard shortcut 'itest', as follows: 
+
+```objective-c
+[TyphoonTestUtils wait:7 secondsForCondition:^BOOL
+{
+    typhoon_asynch_condition($condition$)
+} andPerformTests:^
+{
+    $tests$
+}];
+```
+
 [![githalytics.com alpha](https://cruel-carlota.pagodabox.com/0e47e2f2028b2badfc88e13f95914938 "githalytics.com")](http://githalytics.com/jasperblues/Typhoon)
