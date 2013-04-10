@@ -62,11 +62,16 @@ Creating an integration test for this can be achieved as follows:
 ```objective-c
 - (void)test_should_retrieve_a_weather_report_given_a_valid_city
 {
-    [weatherClient loadWeatherReportFor:@"Manila" delegate:delegate];
+    __block WeatherReport* receivedReport;
+    [weatherClient loadWeatherReportFor:@"Manila" onSuccess:^(WeatherReport* report)
+    {
+        receivedReport = report;
+    }];
+
     
     [TyphoonTestUtils waitForCondition:^BOOL
     {
-        typhoon_asynch_condition(transferCompleted == YES);
+        typhoon_asynch_condition(receivedReport != nil);
     }];
 }
 ```
@@ -81,11 +86,15 @@ Once the initial condition has been set, you can perform extra assertions or log
 ```objective-c
 - (void)test_should_retrieve_a_weather_report_given_a_valid_city
 {
-    [weatherClient loadWeatherReportFor:@"Manila" delegate:delegate];
+    __block WeatherReport* receivedReport;
+    [weatherClient loadWeatherReportFor:@"Manila" onSuccess:^(WeatherReport* report)
+    {
+        receivedReport = report;
+    }];
     
     [TyphoonTestUtils waitForCondition:^BOOL
     {
-        typhoon_asynch_condition(transferCompleted == YES);
+        typhoon_asynch_condition(receivedReport != nil);
     } andPerformTests^
     {
         //Use any kind of matchers that you like here - standard OCUnit, OCHamcreset, Kiwi, Expecta, etc. 
@@ -97,13 +106,18 @@ Once the initial condition has been set, you can perform extra assertions or log
 
 You can override the default time-out (of seven seconds) using the following: 
 
+```objective-c
 - (void)test_should_retrieve_a_weather_report_given_a_valid_city
 {
-    [weatherClient loadWeatherReportFor:@"Manila" delegate:delegate];
+    __block WeatherReport* receivedReport;
+    [weatherClient loadWeatherReportFor:@"Manila" onSuccess:^(WeatherReport* report)
+    {
+        receivedReport = report;
+    }];
     
     [TyphoonTestUtils wait:2 secondsForCondition:^BOOL
     {
-        typhoon_asynch_condition(transferCompleted == YES);
+        typhoon_asynch_condition(receivedReport != nil);
     } andPerformTests^
     {
         //Tests 
