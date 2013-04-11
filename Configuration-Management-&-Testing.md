@@ -98,7 +98,7 @@ Once the initial condition has been set, you can perform extra assertions or log
         typhoon_asynch_condition(receivedReport != nil);
     } andPerformTests^
     {
-        //Use any kind of matchers that you like here - standard OCUnit, OCHamcreset, Kiwi, Expecta, etc. 
+        //Use any kind of matchers that you like here - standard OCUnit, OCHamcrest, Kiwi, Expecta, etc. 
     }];
 }
 ```
