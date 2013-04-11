@@ -130,7 +130,7 @@ You can override the default time-out (of seven seconds) using the following:
 
 ####AppCode LiveTemplate
 
-If you use AppCode you can create a quick keyboard shortcut to define an integration template using Live Templates. 
+If you use AppCode you can create a quick keyboard shortcut to define an integration test template using Live Templates. 
 
 * Open Preferences/Live Templates
 * Define a template with the keyboard shortcut 'itest', as follows: 
