@@ -34,18 +34,10 @@ NSArray* quests = [componentFactory allComponentsForType:@protocol(Quest)];
 </br/>
 ### Making a component factory the default
 
-You can set a component factory as the default factory, so that you can retrieve it for use later. For example, this can be useful when transitioning from one view to another. 
-
-##Using the Assembly Interface (block-style only)
+You can set a component factory as the default factory, so that you can retrieve it for use later. For example, this can be useful when transitioning from one view to another (similar to StoryBoards). 
 
 ```objective-c
-Knight* knight = [(MiddleAgesAssembly*) factory basicKnight];
-
-MiddleAgesAssembly* assembly = [TyphoonAssembly defaultAssembly];
-Knight* knight = [assembly basicKnight];
-
-```objective-c
-[componentFactory makeDefault];
+    [componentFactory makeDefault];
 ```
 
 **Later use:**
@@ -55,5 +47,13 @@ UIViewController* controller = [[TyphoonComponentFactory defaultFactory] compone
 //The controller has all of it's collaborators injected, according to it's definition. 
 //Now do something with the controller. Eg push it to a navigation controller, transition with view, etc. 
 ```
+
+###Using the Assembly Interface (block-style only)
+
+```objective-c
+Knight* knight = [(MiddleAgesAssembly*) factory basicKnight];
+
+MiddleAgesAssembly* assembly = [TyphoonAssembly defaultAssembly];
+Knight* knight = [assembly basicKnight];
 
 [![githalytics.com alpha](https://cruel-carlota.pagodabox.com/0e47e2f2028b2badfc88e13f95914938 "githalytics.com")](http://githalytics.com/jasperblues/Typhoon)
