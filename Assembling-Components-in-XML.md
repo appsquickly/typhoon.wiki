@@ -7,11 +7,10 @@
 Basic code-completion is provided, initially with an XML schema. This works in AppCode, but the Xcode XML editor doesn't resolve schemas, it seems. To get the code completion, declare the XML-schema, like so: 
 
 ```xml
-<assembly xmlns="http://jasperblues.github.com/spring-objective-c/schema/assembly"
+<assembly xmlns="http://www.typhoonframework.org/schema/assembly"
           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-          xsi:schemaLocation="http://jasperblues.github.com/spring-objective-c/schema/assembly
-          http://www.appsquick.ly/schema/assembly.xsd">
-</assembly>
+          xsi:schemaLocation="http://www.typhoonframework.org/schema/assembly
+          http://www.typhoonframework.org/schema/assembly.xsd">
 ```
 <br/>  
   
