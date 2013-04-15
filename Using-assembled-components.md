@@ -31,7 +31,8 @@ Knight* knight = [componentFactory componentForType:[Knight class];
 id<Quest> quest = [componentFactory componentForType:@protocol(Quest)];
 NSArray* quests = [componentFactory allComponentsForType:@protocol(Quest)];
 ```
-</br/>
+<br/>
+<br/>
 ### Making a component factory the default
 
 You can set a component factory as the default factory, so that you can retrieve it for use later. For example, this can be useful when transitioning from one view to another (similar to StoryBoards). 
