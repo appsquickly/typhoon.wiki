@@ -36,6 +36,14 @@ NSArray* quests = [componentFactory allComponentsForType:@protocol(Quest)];
 
 You can set a component factory as the default factory, so that you can retrieve it for use later. For example, this can be useful when transitioning from one view to another. 
 
+##Using the Assembly Interface (block-style only)
+
+```objective-c
+Knight* knight = [(MiddleAgesAssembly*) factory basicKnight];
+
+MiddleAgesAssembly* assembly = [TyphoonAssembly defaultAssembly];
+Knight* knight = [assembly basicKnight];
+
 ```objective-c
 [componentFactory makeDefault];
 ```
