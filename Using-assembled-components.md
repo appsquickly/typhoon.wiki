@@ -48,6 +48,7 @@ UIViewController* controller = [[TyphoonComponentFactory defaultFactory] compone
 //Now do something with the controller. Eg push it to a navigation controller, transition with view, etc. 
 ```
 
+<br/>
 ###Using the Assembly Interface (block-style only)
 
 ```objective-c
