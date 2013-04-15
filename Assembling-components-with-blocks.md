@@ -64,7 +64,7 @@ _Now simply define the components as follows._
 }
 ```
 <br/>
-###Injection can be done via a property setter or method: 
+###Injection can be done via a property setter: 
 ```objective-c
 - (id)cavalryMan
 {
