@@ -145,32 +145,31 @@ TyphoonComponentFactory* factory = [[TyphoonBlockComponentFactory alloc]
 The container will introspect on the definitions declared in the assembly and use the information to assemble singleton or prototype instances when required. 
 <br/>
 
-###Components can now be resolved in the following ways:
+##Components can now be resolved in the following ways:
 
 <br/>
 
-**By using the interface from the assembly** 
+###By using the interface from the assembly!!!
+
+The following two approaches are specific to the block-based assembly. 
 
 You can use the interface from the assembly that was defined above to give compile-time checking on component names. For example, if you refactor the name of a component in the assembly, your IDE will also rename the use of the method during resolution. 
 
 ```objective-c
-Knight* knight = [(MiddleAgesAssembly*) factory basicKnight];
-```
-Default factory returns type id, so there's no need to cast here:
-```objective-c
-MiddleAgesAssembly* assembly = [TyphoonComponentFactory defaultFactory];
+MiddleAgesAssembly* assembly = [TyphoonAssembly defaultAssembly];
 Knight* knight = [assembly basicKnight];
 ```
-<br/>
-**By matching a single type or protocol:**
+
+Or you can cast a component factory to type assembly too. Method invocations that you send to it will be resolved as requests for components from the container. 
+
 ```objective-c
-Knight* knight = [factory componentForType:[Knight class]];
+TyphoonComponentFactory* factory;
+MiddleAgesAssembly* assembly = (MiddleAgesAssembly*) factory;
+Knight* knight = [assembly basicKnight];
 ```
-<br/>
-**Using the name in the assembly file: (Unless you specify another key explicitly)**
-```objective-c
-Knight* knight = [factory componentForKey:@"basicKnight"];
-```
+
+Some additional ways to resolve components are described here: [[Using-assembled-components]]
+
 <br/>
 See: [[Configuration-Management-&-Testing]] for examples of injecting values from a configuration file. 
 
