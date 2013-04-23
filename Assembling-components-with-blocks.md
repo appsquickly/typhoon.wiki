@@ -29,9 +29,7 @@ All of the features provided with the XML-style assembly. This includes.
 
 * First, create a sub-class of TyphoonAssembly as follows:
 
-Add the method names in the header. This will allow compile-time checking and IDE code-completion, when injecting by reference or resolving components from the container.
- 
-```objective-c
+ ```objective-c
 @interface MiddleAgesAssembly : TyphoonAssembly
 
 - (id)basicKnight;
@@ -43,8 +41,9 @@ Add the method names in the header. This will allow compile-time checking and ID
 @end
 ```
 
+Add the method names in the header. This will allow compile-time checking and IDE code-completion, when injecting by reference or resolving components from the container.
 
-* Now simply define the components as follows.
+. . . Now simply define the components: 
 <br/>
 <br/>
 
@@ -88,6 +87,7 @@ Notice how you get code-completion on the selector name, and components to be in
 ```
 
 * Properties can be injected by value. The container will look up the required class or primitive type. It's easy to register your own additional converters.This makes it possible to have components configured for eg "Test" vs. "Production" scenarios and provides a good compromise between pure unit testing and integration testing.
+
 
 
 <br/>
