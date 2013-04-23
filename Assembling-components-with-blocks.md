@@ -11,6 +11,8 @@ Setting up a Dependency Injection container couldn't be more easy. As the diagra
 
 ![Typhoon-appcode](http://www.appsquick.ly/Typhoon-appcode.png)
 
+##Let's get started
+
 First, create a sub-class of TyphoonAssembly as follows:
 
 
