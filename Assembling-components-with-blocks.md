@@ -7,7 +7,7 @@
 First, create a sub-class of TyphoonAssembly as follows:
 
 
- ```objective-c
+```objective-c
 @interface MiddleAgesAssembly : TyphoonAssembly
 
 - (id)basicKnight;
