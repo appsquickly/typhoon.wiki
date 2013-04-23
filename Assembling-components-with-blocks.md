@@ -165,10 +165,8 @@ Knight* knight = [assembly basicKnight];
 Using the interface from the assembly that was defined above gives compile-time checking on component names. For example, if you refactor the name of a component in the assembly, your IDE will also rename the use of the method during resolution. 
 
 
-Some additional ways to resolve components are described in: [[Using-assembled-components]]
-
-<br/>
-See: [[Configuration-Management-&-Testing]] for examples of injecting values from a configuration file. 
+* Some additional ways to resolve components are described in: [[Using-assembled-components]]
+* See: [[Configuration-Management-&-Testing]] for examples of injecting values from a configuration file. 
 
 
 [![githalytics.com alpha](https://cruel-carlota.pagodabox.com/0e47e2f2028b2badfc88e13f95914938 "githalytics.com")](http://githalytics.com/jasperblues/Typhoon)
