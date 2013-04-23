@@ -48,6 +48,8 @@ _Now simply define the components as follows._
 
 ###Injection can be done via an initializer
 
+Notice how you get code-completion on the selector name, and components to be injected. So if you rename a class or method, those updates will show-up here too.  
+
 ```objective-c
 - (id)basicKnight
 {
