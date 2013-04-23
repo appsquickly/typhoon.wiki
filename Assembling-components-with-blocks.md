@@ -23,3 +23,29 @@ Add the method names in the header. This will allow compile-time checking and ID
 
 . . . Now simply define the components: 
 
+##Injection can be done via an initializer
+
+Notice how you get code-completion on the selector name, and components to be injected. So if you rename a class or method, those updates will show-up here too.  
+
+```objective-c
+
+- (id)basicKnight
+{
+    return [TyphoonDefinition withClass:[Knight class] initialization:^(TyphoonInitializer* initializer)
+    {
+        initializer.selector = @selector(initWithQuest:);
+        //For more control, you can use injectParameterAtIndex or withName, but probably just. . . 
+        [initializer injectWithDefinition:[self defaultQuest]];
+        //. . . which means the order will follow that of the parameters in the selector. 
+    }];
+}
+
+- (id)defaultQuest
+{
+    return [TyphoonDefinition withClass:[CampaignQuest class]];
+}
+
+```
+
+
+
