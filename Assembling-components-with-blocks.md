@@ -27,7 +27,8 @@ All of the features provided with the XML-style assembly. This includes.
 <br/>
 ###Setting up a Dependency Injection Container
 
-* First, create a sub-class of TyphoonAssembly as follows:
+First, create a sub-class of TyphoonAssembly as follows:
+
 
  ```objective-c
 @interface MiddleAgesAssembly : TyphoonAssembly
