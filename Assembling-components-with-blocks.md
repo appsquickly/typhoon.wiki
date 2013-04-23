@@ -96,6 +96,24 @@ Notice how you get code-completion on the selector name, and components to be in
 ```
 <br/><br/>
 
+##Inject by reference, by matching the required-type or by providing a value
+
+In the above examples, you saw some different styles of dependency injection. 
+
+### By Type
+
+Injection can be done by matching the required-type. (Guice-style). For these simple cases auto-wiring is also a good option. 
+
+### By Reference
+
+Injection can be done by reference. This is useful in the common requirement you have multiple components matching the same class or protocol. Unlike older-style DI containers, the injection is done by referencing a method in the assembly. This allows you to easily change the name of components as your design evolves, without anything breaking. 
+
+### By Value
+
+Injection can be done by value. The container will look up the required class or primitive type and do a type conversion from the string-value at run-time. It's easy to register your own additional converters.This makes it possible to have components configured for eg "Test" vs. "Production" scenarios and provides a good compromise between pure unit testing and integration testing. You can also define properties files for different environments, as discussed in: [[Configuration-Management-&-Testing]]
+
+
+
 ###Creating a component that instantiates other components
 
 ```objective-c
@@ -118,23 +136,6 @@ Notice how you get code-completion on the selector name, and components to be in
 ```
 
 <br/><br/>
-
-##Inject by reference, by matching the required-type or by providing a value
-
-In the above examples, you saw some different styles of dependency injection. 
-
-### By Type
-
-Injection can be done by matching the required-type. (Guice-style). For these simple cases auto-wiring is also a good option. 
-
-### By Reference
-
-Injection can be done by reference. This is useful in the common requirement you have multiple components matching the same class or protocol. Unlike older-style DI containers, the injection is done by referencing a method in the assembly. This allows you to easily change the name of components as your design evolves, without anything breaking. 
-
-### By Value
-
-Injection can be done by value. The container will look up the required class or primitive type and do a type conversion from the string-value at run-time. It's easy to register your own additional converters.This makes it possible to have components configured for eg "Test" vs. "Production" scenarios and provides a good compromise between pure unit testing and integration testing.
-
 
 <br/><br/>
 Having defined components. . . 
