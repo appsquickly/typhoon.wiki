@@ -154,7 +154,7 @@ MiddleAgesAssembly* assembly = [TyphoonAssembly defaultAssembly];
 Knight* knight = [assembly basicKnight];
 ```
 
-Or you can cast a TyphoonBlockComponentFactory factory to type TyphoonAssembly too. 
+Or, if you're using more than one DI container, you can cast a TyphoonBlockComponentFactory factory to type TyphoonAssembly too. 
 
 ```objective-c
 TyphoonBlockComponentFactory* factory;
