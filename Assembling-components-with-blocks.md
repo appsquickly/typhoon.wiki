@@ -138,7 +138,7 @@ Sometimes its necessary to have a component that creates other components. For e
 #Using the Dependency Injection Container
 
 ```objective-c
-TyphoonComponentFactory* factory = [yphoonBlockComponentFactory factoryWithAssembly:
+TyphoonComponentFactory* factory = [TyphoonBlockComponentFactory factoryWithAssembly:
     [MiddleAgesAssembly assembly]];
 ```
 
