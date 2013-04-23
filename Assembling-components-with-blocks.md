@@ -111,6 +111,8 @@ Injection can be done by value. The container will look up the required class or
 
 ##Creating a component that instantiates other components
 
+Sometimes its necessary to have a component that creates other components. For example a legacy singleton that produces objects you'd like to inject into other classes in your app. 
+
 ```objective-c
 - (id)swordFactory
 {
