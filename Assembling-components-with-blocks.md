@@ -168,6 +168,14 @@ Using the interface from the assembly that was defined above gives compile-time 
 <br/>
 <br/>
 
+#Summary
+
+* Block-style assembly is a great way of providing powerful dependency injection features at the same time as taking advantage of all of your IDEs code-completion, validation and refactoring tools. 
+* Guice (and Spring)-style auto-wiring is support, for simple cases. For more complex cases this style of assembly gets straight-to-the-point without getting to "meta" and defining qualifiers and so forth. 
+
+<br/>
+<br/>
+
 #Where to now?
 
 * Some additional ways to resolve components are described in: [[Using-assembled-components]]
