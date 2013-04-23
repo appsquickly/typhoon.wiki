@@ -172,6 +172,7 @@ Using the interface from the assembly that was defined above gives compile-time 
 
 * Some additional ways to resolve components are described in: [[Using-assembled-components]]
 * See: [[Configuration-Management-&-Testing]] for examples of injecting values from a configuration file. 
+* Check out [[Autowiring]]
 * Try the <a href="https://github.com/jasperblues/Typhoon-example">sample application</a>.
 
 
