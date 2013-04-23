@@ -34,7 +34,7 @@ Add the method names in the header. This will allow compile-time checking and ID
 
 <br/>
 
-##Injection can be done via an initializer
+###Injection can be done via an initializer
 
 Notice how you get code-completion on the selector name, and components to be injected. So if you rename a class or method, those updates will show-up here too.  
 
@@ -114,7 +114,7 @@ Injection can be done by value. The container will look up the required class or
 
 
 
-###Creating a component that instantiates other components
+##Creating a component that instantiates other components
 
 ```objective-c
 - (id)swordFactory
