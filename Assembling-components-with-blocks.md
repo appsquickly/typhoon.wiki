@@ -25,7 +25,7 @@ All of the features provided with the XML-style assembly. This includes.
 ![Typhoon-appcode](http://www.appsquick.ly/Typhoon-appcode.png)
 
 <br/>
-###Creating a component factory
+###Setting up a Dependency Injection Container
 
 First, create a sub-class of TyphoonAssembly as follows:
 
