@@ -17,6 +17,8 @@ All of the features provided with the XML-style assembly. This includes.
 
 * Use categories to group related components together. 
 * No need for string identifiers, so you get compile-time safety on component injections.  
+* All of the code-completion provided by your IDE. 
+* You can use the interface that you defined to declare components in order to resolve them at run-time. 
 
 
 <br/>
