@@ -26,6 +26,8 @@ autoWire(@selector(quest), @selector(horse)) //Comma separated list of property 
 @end
 ```
 
+<br/>
+
 #Now use your component
 
 ```objective-c
