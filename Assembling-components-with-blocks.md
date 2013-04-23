@@ -2,6 +2,13 @@
 
 #Setting up a Dependency Injection Container
 
+Setting up a Dependency Injection container couldn't be more easy. As the diagram below shows you get: 
+
+* The code-completion provided by your IDE.
+* The refactoring tools provided by your IDE.
+* The validation provided by your IDE. 
+
+
 ![Typhoon-appcode](http://www.appsquick.ly/Typhoon-appcode.png)
 
 First, create a sub-class of TyphoonAssembly as follows:
