@@ -27,9 +27,9 @@ All of the features provided with the XML-style assembly. This includes.
 <br/>
 ###Setting up a Dependency Injection Container
 
-First, create a sub-class of TyphoonAssembly as follows:
+* First, create a sub-class of TyphoonAssembly as follows:
 
-_Add the method names in the header. This will allow compile-time checking and IDE code-completion, when injecting by reference or resolving components from the container._ 
+Add the method names in the header. This will allow compile-time checking and IDE code-completion, when injecting by reference or resolving components from the container.
  
 ```objective-c
 @interface MiddleAgesAssembly : TyphoonAssembly
@@ -44,7 +44,7 @@ _Add the method names in the header. This will allow compile-time checking and I
 ```
 
 
-_Now simply define the components as follows._ 
+* Now simply define the components as follows.
 
 ###Injection can be done via an initializer
 
@@ -68,7 +68,11 @@ Notice how you get code-completion on the selector name, and components to be in
 }
 ```
 <br/>
+
 ###Injection can be done via a property setter: 
+
+
+
 ```objective-c
 - (id)cavalryMan
 {
