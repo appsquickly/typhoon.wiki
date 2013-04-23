@@ -23,10 +23,11 @@ First, create a sub-class of TyphoonAssembly as follows:
 Add the method names in the header. This will allow compile-time checking and IDE code-completion, when injecting by reference or resolving components from the container.
 
 . . . Now simply define the components: 
+
 <br/>
 <br/>
 
-###Injection can be done via an initializer
+##Injection can be done via an initializer
 
 Notice how you get code-completion on the selector name, and components to be injected. So if you rename a class or method, those updates will show-up here too.  
 
@@ -47,7 +48,7 @@ Notice how you get code-completion on the selector name, and components to be in
     return [TyphoonDefinition withClass:[CampaignQuest class]];
 }
 ```
-<br/>
+
 
 ###Injection can be done via a property setter: 
 
