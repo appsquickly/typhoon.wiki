@@ -147,12 +147,14 @@ The container will introspect on the definitions declared in the assembly and us
 
 ##Components can now be resolved by using the interface from the assembly
 
+Method invocations that you send to it will be resolved as requests for components from the container. 
+
 ```objective-c
 MiddleAgesAssembly* assembly = [TyphoonAssembly defaultAssembly];
 Knight* knight = [assembly basicKnight];
 ```
 
-Or you can cast a component factory to type TyphoonAssembly too. Method invocations that you send to it will be resolved as requests for components from the container. 
+Or you can cast a component factory to type TyphoonAssembly too. 
 
 ```objective-c
 TyphoonComponentFactory* factory;
