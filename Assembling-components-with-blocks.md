@@ -45,6 +45,7 @@ Add the method names in the header. This will allow compile-time checking and ID
 
 
 * Now simply define the components as follows.
+<br/>
 
 ###Injection can be done via an initializer
 
@@ -71,7 +72,7 @@ Notice how you get code-completion on the selector name, and components to be in
 
 ###Injection can be done via a property setter: 
 
-
+* Properties can be injected by explicit reference, or by matching the required type. 
 
 ```objective-c
 - (id)cavalryMan
@@ -84,6 +85,10 @@ Notice how you get code-completion on the selector name, and components to be in
     }];
 }
 ```
+
+* Properties can be injected by value. The container will look up the required class or primitive type. It's easy to register your own additional converters.This makes it possible to have components configured for eg "Test" vs. "Production" scenarios and provides a good compromise between pure unit testing and integration testing.
+
+
 <br/>
 
 ###Additional configuration (eg scope) can be added in the properties block:
