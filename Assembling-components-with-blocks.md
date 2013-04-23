@@ -145,15 +145,7 @@ TyphoonComponentFactory* factory = [[TyphoonBlockComponentFactory alloc]
 The container will introspect on the definitions declared in the assembly and use the information to assemble singleton or prototype instances when required. 
 <br/>
 
-##Components can now be resolved in the following ways:
-
-<br/>
-
-###By using the interface from the assembly!!!
-
-The following two approaches are specific to the block-based assembly. 
-
-You can use the interface from the assembly that was defined above to give compile-time checking on component names. For example, if you refactor the name of a component in the assembly, your IDE will also rename the use of the method during resolution. 
+##Components can now be resolved by using the interface from the assembly
 
 ```objective-c
 MiddleAgesAssembly* assembly = [TyphoonAssembly defaultAssembly];
@@ -168,7 +160,10 @@ MiddleAgesAssembly* assembly = (MiddleAgesAssembly*) factory;
 Knight* knight = [assembly basicKnight];
 ```
 
-Some additional ways to resolve components are described here: [[Using-assembled-components]]
+Using the interface from the assembly that was defined above gives compile-time checking on component names. For example, if you refactor the name of a component in the assembly, your IDE will also rename the use of the method during resolution. 
+
+
+Some additional ways to resolve components are described in: [[Using-assembled-components]]
 
 <br/>
 See: [[Configuration-Management-&-Testing]] for examples of injecting values from a configuration file. 
