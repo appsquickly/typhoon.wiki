@@ -154,10 +154,10 @@ MiddleAgesAssembly* assembly = [TyphoonAssembly defaultAssembly];
 Knight* knight = [assembly basicKnight];
 ```
 
-Or you can cast a component factory to type TyphoonAssembly too. 
+Or you can cast a TyphoonBlockComponentFactory factory to type TyphoonAssembly too. 
 
 ```objective-c
-TyphoonComponentFactory* factory;
+TyphoonBlockComponentFactory* factory;
 MiddleAgesAssembly* assembly = (MiddleAgesAssembly*) factory;
 Knight* knight = [assembly basicKnight];
 ```
