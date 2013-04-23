@@ -31,10 +31,18 @@ autoWire(@selector(quest), @selector(horse)) //Comma separated list of property 
 #Now use your component
 
 ```objective-c
-
 TyphoonComponentFactory* factory = [[TyphoonComponentFactory alloc] init];
 Knight* knight = [factory componentForType:[Knight class]];
 ```
+
+You can mix-and-match auto-wiring with other assembly styles: 
+
+```objective-c
+TyphoonComponentFactory* factory = [TyphoonComponentFactory defaultFactory];
+Knight* knight = [factory componentForType:[Knight class]];
+```
+
+
 
 <br/>
 
