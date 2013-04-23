@@ -102,7 +102,7 @@ In the above examples, you saw some different styles of dependency injection.
 
 ### By Type
 
-Injection can be done by matching the required-type. (Guice-style). For these simple cases auto-wiring is also a good option. 
+Injection can be done by matching the required-type. (Guice-style). For these simple cases auto-wiring is also a good option: [[Autowiring]]
 
 ### By Reference
 
