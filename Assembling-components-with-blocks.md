@@ -1,31 +1,8 @@
 **Block Assembly** | [Xml Assembly](Assembling-Components-in-XML) | [[Autowiring]] | [[Using-assembled-components]] | [[Incorporating]] | [[Configuration-Management-&-Testing]] 
 
-<br/>
+#Setting up a Dependency Injection Container
 
-If you're familiar with the popular Spring dependency injection container, available in Java, .Net and ActionScript, then you may want to <a href="https://github.com/jasperblues/Typhoon/wiki/Assembling-Components-in-XML">assemble components with XML</a>. On the other hand, if you're keen to take advantage of some of the nice late-binding features of Objective-C, then perhaps you prefer a block-based assembly with pure-code. 
-
-####Using this approach allows:
-
-All of the features provided with the XML-style assembly. This includes. 
-
-* Components to be defined in any order. 
-* Configuration management by injecting values from a configuration file at run-time. Values are converted to the required type for the class.  
-* Multiple flavors of the same class or protocol. (Some other DI containers for Objective-C struggle with this). 
-* Code-completion. 
-
-**As well as the following:**
-
-* Use categories to group related components together. 
-* No need for string identifiers, so you get compile-time safety on component injections.  
-* All of the code-completion provided by your IDE. 
-* You can use the interface that you defined to declare components in order to resolve them at run-time. 
-
-
-<br/>
 ![Typhoon-appcode](http://www.appsquick.ly/Typhoon-appcode.png)
-
-<br/>
-###Setting up a Dependency Injection Container
 
 First, create a sub-class of TyphoonAssembly as follows:
 
