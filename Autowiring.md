@@ -3,7 +3,7 @@
 <br/>
 
 
-In simple cases you may wish to use (Guice-style) auto-wiring by type:
+In simple cases you may wish to use auto-wiring by type:
 
 
 ### Shorthand Namespace
