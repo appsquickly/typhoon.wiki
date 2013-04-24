@@ -64,7 +64,8 @@ Typhoon works with whatever test runners, matching libraries, and mocking librar
 
 - (void)setUp
 {
-    ApplicationAssembly* factory = (ApplicationAssembly*) [TyphoonBlockComponentFactory factoryWithAssembly:[ApplicationAssembly assembly]];
+    ApplicationAssembly* factory = (ApplicationAssembly*) 
+        [TyphoonBlockComponentFactory factoryWithAssembly:[ApplicationAssembly assembly]];
     _loyaltyCardDao = [factory loyaltyCardDao];
 }
 
