@@ -2,9 +2,8 @@
 
 <br/>
 
-If you're familiar with the Spring Framework - the popular Dependency Injection Framework for Java, .NET and ActionScript then you may wish to use the XML style of configuration. 
-
-As yet, the XML style of assembly doesn't provide as deep IDE integration as the block-style, which is why the block-style remains the recommended approach. 
+## About XML Style Assembly
+If you're familiar with the Spring Framework - the popular Dependency Injection Framework for Java, .NET and ActionScript then the XML style of assembly will feel very familiar. As yet, the XML style of assembly doesn't provide as deep IDE integration as the block-style, which is why the block-style remains the recommended approach. 
 
 ### Code Completion
 
