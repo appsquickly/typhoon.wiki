@@ -124,6 +124,7 @@ Sometimes its necessary to have a component that creates other components. For e
     return [TyphoonDefinition withClass:[Sword class] initialization:^(TyphoonInitializer* initializer)
     {
         initializer.selector = @selector(swordWithSpecification:);
+        //We're injecting by value here. Since this is an initializer we need to specify the type for non-primitives. 
         [initializer injectParameterNamed:@"specification" withValueAsText:@"blue" requiredTypeOrNil:[NSString class]];
     } properties:^(TyphoonDefinition* definition)
     {
