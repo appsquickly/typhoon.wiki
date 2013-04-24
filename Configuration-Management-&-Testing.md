@@ -52,12 +52,37 @@ Create a class that conforms to the following:
 
 <br/>
 
+## Test Cases
+
+Typhoon works with whatever test runners, matching libraries, and mocking libraries that you like to use. Here's an example of using Typhoon with OCUnit: 
+
+```objective-c
+@implementation LoyaltyCardDaoTests
+{
+    id <LoyaltyCardDao> _loyaltyCardDao;
+}
+
+- (void)setUp
+{
+    ApplicationAssembly* factory = (ApplicationAssembly*) [TyphoonBlockComponentFactory factoryWithAssembly:[ApplicationAssembly assembly]];
+    _loyaltyCardDao = [factory loyaltyCardDao];
+}
+
+- (void)test_should_allow_finding_loyalty_card_by_id
+{
+    
+}
+
+@end
+```
+
+<br/><br/>
 
 ## Asynchronous Integration Testing
 
 It's very common for iOS & OSX applications to have components that collaborate with the main thread via background threads. One example is making a network request on a background thread, and then updating the user interface with new data when it completes. 
 
-Creating an integration test for this can be achieved as follows: 
+Many test libraries now support asynchronous testing. Or, if you like,  you can use Typhoon's simple and easy approach as follows: 
 
 ```objective-c
 - (void)test_should_retrieve_a_weather_report_given_a_valid_city
