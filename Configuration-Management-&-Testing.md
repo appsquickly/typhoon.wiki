@@ -54,7 +54,7 @@ Create a class that conforms to the following:
 
 ## Test Cases
 
-Typhoon works with whatever test runners, matching libraries, and mocking libraries that you like to use. Here's an example of using Typhoon with OCUnit: 
+Typhoon works with whatever test runners, matching libraries, and mocking libraries you like to use. Here's an example of using Typhoon with OCUnit: 
 
 ```objective-c
 @implementation LoyaltyCardDaoTests
