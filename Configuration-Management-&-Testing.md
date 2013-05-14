@@ -21,7 +21,7 @@ damsels.rescued=12
 hasHorseWillTravel=no
 ```
 
-####And then attach it as follows: 
+####And then attach it to the container as a definition mutator: 
 
 ```objective-c
 TyphoonComponentFactory factory = [[TyphoonXmlComponentFactory alloc] initWithConfigFileName:@"MiddleAgesAssembly.xml"];
