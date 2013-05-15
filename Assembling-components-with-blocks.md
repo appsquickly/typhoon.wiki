@@ -91,7 +91,7 @@ Notice how you get code-completion on the selector name, and components to be in
 ```
 <br/><br/>
 
-##Inject by reference, by matching the required-type or by providing a value
+##Injection Styles
 
 In the above examples, you saw some different styles of dependency injection. 
 
