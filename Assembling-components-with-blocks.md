@@ -101,7 +101,7 @@ Injection can be done by matching the required-type. (Guice-style). For these si
 
 ### By Reference
 
-Injection can be done by reference. This is useful in the common requirement you have multiple components matching the same class or protocol. Unlike older-style DI containers, the injection is done by referencing a method in the assembly. This allows you to easily change the name of components as your design evolves, without anything breaking. 
+Injection can be done by reference. This is useful in the common requirement you have multiple components matching the same class or protocol. The injection is done by referencing a method in the assembly. This allows you to easily change the name of components as your design evolves, without anything breaking. 
 
 ### By Value
 
