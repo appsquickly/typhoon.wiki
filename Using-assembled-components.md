@@ -33,6 +33,18 @@ NSArray* quests = [componentFactory allComponentsForType:@protocol(Quest)];
 ```
 <br/>
 <br/>
+
+### Injecting properties on pre-allocated objects
+
+The container allows injecting properties on a pre-allocated object. This is useful when an object is created by external library code.
+
+```objective-c
+Knight* knight = ...
+[componentFactory injectProperties:knight];
+```
+<br/>
+<br/>
+
 ### Making a component factory the default
 
 You can set a component factory as the default factory, so that you can retrieve it for use later. For example, this can be useful when transitioning from one view to another (similar to StoryBoards). 
