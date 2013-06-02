@@ -63,6 +63,7 @@ A property of type NSSet or NSArray can be populated as follows:
 </property>
 ```
 
+<br/>
 ### Property injection call-backs: 
 
 The container provides a way to invoke a method before or after property injection, to ensure that the instance is in the required state before receiving collaborating classes. 
