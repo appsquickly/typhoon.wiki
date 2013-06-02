@@ -56,7 +56,7 @@ A property of type NSSet or NSArray can be populated as follows:
         <!-- Populate the property with components matching the 'ref' name -->
         <ref>menuItemMyTrips</ref>
         <ref>menuItemContact</ref>
-        <-- Use Typhoon's type converter system to convert the string representation -->
+        <!-- Use Typhoon's type converter system to convert the string representation -->
         <value requiredType="NSString">mary</value>
         <value requiredType="NSNumber">12</value>
     </collection>
