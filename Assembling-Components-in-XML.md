@@ -44,6 +44,7 @@ good compromise between pure unit testing and integration testing.
 </component>
 
 ```
+
 <br/>
 
 ### Collections
@@ -83,7 +84,12 @@ As an alternative to declaring the property injection methods in the assembly, i
 ```
   
 <br/>
-<br/>
+
+### Circular Dependencies
+
+Sometimes you wish to define components that depend on each other. For example a ViewController that is injected with a view, and a View that is injected with the ViewController as a delegate. 
+
+This is possible using property-style injection, but not for initializer injection. 
 
 ### Initializer Injection
 
