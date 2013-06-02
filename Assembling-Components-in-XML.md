@@ -59,7 +59,11 @@ For example, in the case of a RootViewController, you can assert that root contr
 ```
 <br/>
 
-  
+As an alternative to declaring the property injection methods in the assembly, if you're not worried about your class having a direct dependency on Typhoon, you can also implement the following protocol: 
+
+```objective-c
+@protocol TyphoonPropertyInjectionDelegate <NSObject>
+```
   
 ### Initializer Injection
 
