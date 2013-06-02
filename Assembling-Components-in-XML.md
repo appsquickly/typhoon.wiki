@@ -46,6 +46,21 @@ good compromise between pure unit testing and integration testing.
 ```
 <br/>
 
+### Collections
+
+A property of type NSSet or NSArray can be populated as follows:
+
+<property name="menuItems">
+    <collection>
+        <!-- Populate the property with components matching the 'ref' name -->
+        <ref>menuItemMyTrips</ref>
+        <ref>menuItemContact</ref>
+        <-- Use Typhoon's type converter system to convert the string representation -->
+        <value requiredType="NSString">mary</value>
+        <value requiredType="NSNumber">12</value>
+    </collection>
+</property>
+
 
 ### Property injection call-backs: 
 
