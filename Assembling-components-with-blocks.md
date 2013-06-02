@@ -75,6 +75,27 @@ Notice how you get code-completion on the selector name, and components to be in
 ```
 <br/>
 
+### Collections
+
+A property of type NSSet or NSArray can be populated as follows:
+
+```objective-c
+definition injectProperty:@selector(favoriteDamsels) asCollection:^(TyphoonPropertyInjectedAsCollection* collection)
+        {
+            [collection addItemWithText:@"Mary" requiredType:[NSString class]];
+            [collection addItemWithText:@"Mary" requiredType:[NSString class]];
+        }];
+```
+
+<br/>
+
+### Circular Dependencies
+
+Sometimes you wish to define components that depend on each other. For example a ViewController that is injected with a view, and a View that is injected with the ViewController as a delegate. 
+
+This is possible using property-style injection, but not for initializer injection. 
+
+
 ###Additional configuration (eg scope) can be added in the properties block:
 ```objective-c
 - (id)basicKnight
