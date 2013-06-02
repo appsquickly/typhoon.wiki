@@ -103,7 +103,7 @@ the type is a primitive (because the objective-C runtime doesn't supply type int
 ```
 <br/>
 
-### Class Method Injection
+### Class Methods vs Init Methods
 
 Initializer injection can be used for both alloc'd and auto-release/class style methods. As long as the method follows normal naming conventions, the container will guess weather it's a class method or alloc init'd method. This can be over-ridden with the 'is-class-method' attribute. The default value is 'guess'. Acceptable values are: {'guess', 'yes/true', 'no/false'}.
 
