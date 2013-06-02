@@ -50,6 +50,7 @@ good compromise between pure unit testing and integration testing.
 
 A property of type NSSet or NSArray can be populated as follows:
 
+```xml
 <property name="menuItems">
     <collection>
         <!-- Populate the property with components matching the 'ref' name -->
@@ -60,7 +61,7 @@ A property of type NSSet or NSArray can be populated as follows:
         <value requiredType="NSNumber">12</value>
     </collection>
 </property>
-
+```
 
 ### Property injection call-backs: 
 
