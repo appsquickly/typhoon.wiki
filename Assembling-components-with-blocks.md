@@ -82,8 +82,11 @@ A property of type NSSet or NSArray can be populated as follows:
 ```objective-c
 definition injectProperty:@selector(favoriteDamsels) asCollection:^(TyphoonPropertyInjectedAsCollection* collection)
         {
+            //Uses Typhoon's type converter system
             [collection addItemWithText:@"Mary" requiredType:[NSString class]];
             [collection addItemWithText:@"Mary" requiredType:[NSString class]];
+            //Injects with a reference to another component
+            [collection addItemWithDefinition:[self anotherKnight]];
         }];
 ```
 
@@ -95,8 +98,15 @@ Sometimes you wish to define components that depend on each other. For example a
 
 This is possible using property-style injection, but not for initializer injection. 
 
+<br/>
+<br/>
 
-###Additional configuration (eg scope) can be added in the properties block:
+###Additional configuration can be added in the properties block:
+
+####Setting the scope:
+
+Default scope is 'prototype' (ie a new instance). . A shared instance can be created as follows: 
+
 ```objective-c
 - (id)basicKnight
 {
@@ -106,10 +116,31 @@ This is possible using property-style injection, but not for initializer injecti
         [initializer injectWithDefinition:[self defaultQuest]];
     } properties:^(TyphoonDefinition* definition)
     {
-        [definition setLifecycle:TyphoonComponentLifeCyclePrototype];
+        [definition setLifecycle:TyphoonComponentScopeSingleton];
     }];
 }
 ```
+
+### Property injection call-backs: 
+
+The container provides a way to invoke a method before or after property injection, to ensure that the instance is in the required state before receiving collaborating classes. 
+
+For example, in the case of a RootViewController, you can assert that root controller's view is not nil, before injecting child view controllers. 
+
+```xml
+[definition setAfterPropertyInjection:@selector(configureBeforeUse)];
+```
+<br/>
+
+
+As an alternative to declaring the property injection methods in the assembly, if you're not worried about your class having a direct dependency on Typhoon, you can also implement the following protocol: 
+
+```objective-c
+@protocol TyphoonPropertyInjectionDelegate <NSObject>
+```
+  
+<br/>
+
 <br/><br/>
 
 ##Injection Styles
