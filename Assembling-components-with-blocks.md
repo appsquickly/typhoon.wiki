@@ -98,6 +98,8 @@ Sometimes you wish to define components that depend on each other. For example a
 
 This is possible using property-style injection, but not for initializer injection. 
 
+![Circular Dependencies](http://www.appsquick.ly/circular-deps.png)
+
 <br/>
 <br/>
 
