@@ -94,8 +94,6 @@ definition injectProperty:@selector(favoriteDamsels) asCollection:^(TyphoonPrope
 
 ### Circular Dependencies
 
-***NB: Work in progress: Circular dependencies are currently only support with singleton scope ***
-
 Sometimes you wish to define components that depend on each other. For example a ViewController that is injected with a view, and a View that is injected with the ViewController as a delegate. 
 
 This is possible using property-style injection, but not for initializer injection. 
