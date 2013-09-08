@@ -27,7 +27,7 @@ hasHorseWillTravel=no
 TyphoonComponentFactory factory = [[TyphoonXmlComponentFactory alloc] initWithConfigFileName:@"MiddleAgesAssembly.xml"];
 TyphoonPropertyPlaceholderConfigurer* configurer = [TyphoonPropertyPlaceholderConfigurer configurer];
 [configurer usePropertyStyleResource:[TyphoonBundleResource withName:@"SomeProperties.properties"]];
-[factory attachMutator:configurer];
+[factory attachPostProcessor:configurer];
 
 Knight* knight = [[TyphoonXmlComponentFactory defaultFactory] componentForKey:@"knight"];
 //This now contains the value from the properties file. 
