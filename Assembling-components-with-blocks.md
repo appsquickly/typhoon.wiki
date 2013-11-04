@@ -227,6 +227,13 @@ Using the interface from the assembly that was defined above gives compile-time 
 <br/>
 <br/>
 
+#Modularization
+
+You can create categories on your assembly class to group related definitions together. 
+
+<br/>
+<br/>
+
 #Summary
 
 * Block-style assembly is a great way of providing powerful dependency injection features at the same time as taking advantage of all of your IDEs code-completion, validation and refactoring tools. 
