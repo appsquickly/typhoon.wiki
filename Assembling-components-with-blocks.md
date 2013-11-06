@@ -219,7 +219,7 @@ Or, if you're using more than one DI container, you can cast a TyphoonBlockCompo
 ```objective-c
 TyphoonBlockComponentFactory* factory;
 MiddleAgesAssembly* assembly = (MiddleAgesAssembly*) factory;
-Knight* knight = [assembly basicKnight];
+Knight* knight = [assembly basicKnight]; //Built by Typhoon according to the recipe provided!
 ```
 
 Using the interface from the assembly that was defined above gives compile-time checking on component names. For example, if you refactor the name of a component in the assembly, your IDE will also rename the use of the method during resolution. 
