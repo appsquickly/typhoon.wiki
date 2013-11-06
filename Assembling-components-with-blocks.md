@@ -192,7 +192,9 @@ Sometimes its necessary to have a component that creates other components. For e
 <br/><br/>
 
 
-#Using the Dependency Injection Container
+#Resolving Components from the DI Container
+
+Typhoon is different from other DI containers, in that it allows you to use the assembly interface that you defined above to resolve components. This means you can use your IDE tools to rename methods, provide code-completion and all of the features you would normally expect!
 
 ```objective-c
 TyphoonComponentFactory* factory = [TyphoonBlockComponentFactory factoryWithAssembly:
