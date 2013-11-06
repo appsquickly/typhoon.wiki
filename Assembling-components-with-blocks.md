@@ -205,7 +205,7 @@ TyphoonComponentFactory* factory = [TyphoonBlockComponentFactory factoryWithAsse
 The container will introspect on the definitions declared in the assembly and use the information to assemble singleton or prototype instances when required. 
 <br/>
 
-##Components can now be resolved by using the interface from the assembly
+##So now just use a component as follows
 
 . . . method invocations that you send to it will be resolved as requests for components from the container. 
 
