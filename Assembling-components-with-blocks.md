@@ -211,7 +211,7 @@ The container will introspect on the definitions declared in the assembly and us
 
 ```objective-c
 MiddleAgesAssembly* assembly = [TyphoonAssembly defaultAssembly];
-Knight* knight = [assembly basicKnight];
+Knight* knight = [assembly basicKnight]; //Built by Typhoon according to the recipe provided!
 ```
 
 Or, if you're using more than one DI container, you can cast a TyphoonBlockComponentFactory factory to type TyphoonAssembly too. 
