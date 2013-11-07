@@ -52,11 +52,6 @@ Create a class that conforms to the following:
 
 <br/>
 
-[factory attachPostProcessor:patcher];
-
-Knight* knight = [factory componentForKey:@"knight"];
-```
-
 ## Test Cases
 
 Typhoon works with whatever test runners, matching libraries, and mocking libraries you like to use. Here's an example of using Typhoon with OCUnit: 
@@ -81,6 +76,8 @@ Typhoon works with whatever test runners, matching libraries, and mocking librar
 
 @end
 ```
+<br/>
+<br/>
 
 ## Patching Out A Component
 
@@ -102,6 +99,10 @@ TyphoonPatcher* patcher = [[TyphoonPatcher alloc] init];
     return mockKnight;
 }];
 
+[factory attachPostProcessor:patcher];
+
+Knight* knight = [factory componentForKey:@"knight"];
+```
 
 
 <br/><br/>
