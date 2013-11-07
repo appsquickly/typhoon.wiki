@@ -52,6 +52,11 @@ Create a class that conforms to the following:
 
 <br/>
 
+[factory attachPostProcessor:patcher];
+
+Knight* knight = [factory componentForKey:@"knight"];
+```
+
 ## Test Cases
 
 Typhoon works with whatever test runners, matching libraries, and mocking libraries you like to use. Here's an example of using Typhoon with OCUnit: 
@@ -76,6 +81,28 @@ Typhoon works with whatever test runners, matching libraries, and mocking librar
 
 @end
 ```
+
+## Patching Out A Component
+
+You can patch out a component as follows: 
+
+```objective-c
+MiddleAgesAssembly* assembly = [MiddleAgesAssembly assembly];
+TyphoonComponentFactory* factory = [TyphoonBlockComponentFactory factoryWithAssembly:assembly];
+
+TyphoonPatcher* patcher = [[TyphoonPatcher alloc] init];
+[patcher patchDefinition:[assembly knight] withObject:^id
+{
+    Knight* mockKnight = mock([Knight class]);
+    [given([mockKnight favoriteDamsels]) willReturn:@[
+        @"Mary",
+        @"Janezzz"
+    ]];
+
+    return mockKnight;
+}];
+
+
 
 <br/><br/>
 
