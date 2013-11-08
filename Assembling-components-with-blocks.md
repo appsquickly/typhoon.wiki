@@ -260,7 +260,7 @@ Now we implement it as follows:
 @implementation ExtendedMiddleAgesAssembly
 
 //TODO: Rather than manually setting the questLocator as a proxy, this will soon be either "by convention" or
-//declared with a Macro. . . which is better? Macro or by convention? 
+//declared with a Macro. 
 + (instancetype)assembly
 {
     ExtendedMiddleAgesAssembly* assembly = [super assembly];
