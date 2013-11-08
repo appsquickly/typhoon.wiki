@@ -229,20 +229,66 @@ Using the interface from the assembly that was defined above gives compile-time 
 <br/>
 <br/>
 
-#Modularization
+#New!!! Modularization & Plugin Architectures
 
-Related components can be grouped together. In addition to keeping things modular and organized, this allows grouping components that depend on an environment (eg production vs test) into the same file. In this way, an assembly can be instantiated from the common base, with customizations for each environment. Here's how: 
+Let's say we have an assembly where some of the components will conform to a protocol. At at run-time concrete realization of these protocols will be different depending on, for example, Production vs Test environments. 
+
+* Typhoon allows you to group related components together under a TyphoonAssembly sub-class. 
+* Typhoon allows you to extract a protocol or define a base-class for components that will change depending on circumstances. 
+
+Here's an example: 
+
+We create an assembly that’s going to use the interface from another assembly
 
 ```objective-c
-TyphoonComponentFactory* factory = [[TyphoonBlockComponentFactory alloc] initWithAssemblies:@[
-    [MiddleAgesAssembly assembly],
-    [StarWarsAssembly assembly]
-]];
+@interface ExtendedMiddleAgesAssembly : TyphoonAssembly
 
-Knight* cavalryMan = [(MiddleAgesAssembly*) factory cavalryMan];
-Knight* stormTrooper = [(StarWarsAssembly*) factory stormTrooper];
+/**
+* id<QuestLocator> is actually the MiddleAgesAssembly, but this shows we can extract a protocol, to 
+* just expose the stuff we want to export. (protocol is nice, but optional). 
+*/
+@property (nonatomic, strong, readwrite) id<QuestLocator> questLocator;
+
+- (id)knightWithExternalQuest;
+
+@end
 ```
 
+Now we implement it as follows:
+
+```objective-c
+@implementation ExtendedMiddleAgesAssembly
+
++ (instancetype)assembly
+{
+    ExtendedMiddleAgesAssembly* assembly = [super assembly];
+   //We're having the proxy stand-in for the interface that won't be bound until run-time. 
+    [assembly setQuestLocator:[TyphoonCollaboratingAssemblyProxy proxy]];
+    return assembly;
+}
+
+- (id)knightWithExternalQuest
+{
+    return [TyphoonDefinition withClass:[Knight class] properties:^(TyphoonDefinition* definition)
+    {
+        [definition injectProperty:@selector(quest) withDefinition:[_questLocator environmentDependentQuest]];
+    }];
+}
+
+@end
+```
+
+Now we can create a container as follows: 
+
+```objective-c
+//MiddleAges is the thing acting as the QuestLocator today.  
+TyphoonComponentFactory* factory = [[TyphoonBlockComponentFactory alloc] initWithAssemblies:@[
+    [MiddleAgesAssembly assembly],
+    [ExtendedMiddleAgesAssembly assembly]
+]];
+  
+Knight* knight = [(ExtendedMiddleAgesAssembly*) factory knightWithExternalQuest];
+```
 
 
 <br/>
