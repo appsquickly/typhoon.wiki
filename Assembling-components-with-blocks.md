@@ -231,7 +231,19 @@ Using the interface from the assembly that was defined above gives compile-time 
 
 #Modularization
 
-You can create categories on your assembly class to group related definitions together. 
+Related components can be grouped together. In addition to keeping things modular and organized, this allows grouping components that depend on an environment (eg production vs test) into the same file. In this way, an assembly can be instantiated from the common base, with customizations for each environment. Here's how: 
+
+```objective-c
+TyphoonComponentFactory* factory = [[TyphoonBlockComponentFactory alloc] initWithAssemblies:@[
+    [MiddleAgesAssembly assembly],
+    [StarWarsAssembly assembly]
+]];
+
+Knight* cavalryMan = [(MiddleAgesAssembly*) factory cavalryMan];
+Knight* stormTrooper = [(StarWarsAssembly*) factory stormTrooper];
+```
+
+
 
 <br/>
 <br/>
