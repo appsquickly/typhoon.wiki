@@ -259,6 +259,8 @@ Now we implement it as follows:
 ```objective-c
 @implementation ExtendedMiddleAgesAssembly
 
+//TODO: Rather than manually setting the questLocator as a proxy, this will soon be either "by convention" or
+//declared with a Macro. . . which is better? Macro or by convention? 
 + (instancetype)assembly
 {
     ExtendedMiddleAgesAssembly* assembly = [super assembly];
