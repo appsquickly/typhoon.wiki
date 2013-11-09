@@ -229,7 +229,7 @@ Using the interface from the assembly that was defined above gives compile-time 
 <br/>
 <br/>
 
-#New!!! Modularization & Plugin Architectures
+# Modularization of Assemblies
 
 Let's say we have an assembly where some of the components will conform to a protocol. At at run-time concrete realization of these protocols will be different depending on, for example, Production vs Test environments. 
 
@@ -259,14 +259,9 @@ Now we implement it as follows:
 ```objective-c
 @implementation ExtendedMiddleAgesAssembly
 
-//TODO: Rather than manually setting the questLocator as a proxy, this will soon be either "by convention" or
-//declared with a Macro. 
-+ (instancetype)assembly
+- (void)resolveCollaboratingAssemblies
 {
-    ExtendedMiddleAgesAssembly* assembly = [super assembly];
-   //We're having the proxy stand-in for the interface that won't be bound until run-time. 
-    [assembly setQuestLocator:[TyphoonCollaboratingAssemblyProxy proxy]];
-    return assembly;
+    [self setQuests:[TyphoonCollaboratingAssemblyProxy proxy]]; //Provided at runtime
 }
 
 - (id)knightWithExternalQuest
