@@ -261,7 +261,7 @@ Now we implement it as follows:
 
 - (void)resolveCollaboratingAssemblies
 {
-    [self setQuests:[TyphoonCollaboratingAssemblyProxy proxy]]; //Provided at runtime
+    [self setQuests:[TyphoonCollaboratingAssemblyProxy proxy]]; //Stand-in for assembly provided at runtime
 }
 
 - (id)knightWithExternalQuest
