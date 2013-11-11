@@ -118,7 +118,7 @@ Default scope is 'prototype' (ie a new instance). . A shared instance can be cre
         [initializer injectWithDefinition:[self defaultQuest]];
     } properties:^(TyphoonDefinition* definition)
     {
-        [definition setScope:TyphoonComponentScopeSingleton];
+        [definition setScope:TyphoonScopeSingleton];
     }];
 }
 ```
