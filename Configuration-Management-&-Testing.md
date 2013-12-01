@@ -21,7 +21,7 @@ damsels.rescued=12
 hasHorseWillTravel=no
 ```
 
-####And then attach it to the container as a definition mutator: 
+####And then attach it to the container as a factory post processor: 
 
 ```objective-c
 TyphoonComponentFactory factory = [[TyphoonXmlComponentFactory alloc] initWithConfigFileName:@"MiddleAgesAssembly.xml"];
@@ -33,6 +33,22 @@ Knight* knight = [[TyphoonXmlComponentFactory defaultFactory] componentForKey:@"
 //This now contains the value from the properties file. 
 NSUInteger damselsRescued = knight.damselsRescued
 ```
+
+####You can also define it directly in your assembly:
+
+Block-style
+```objective-c
+- (id)propertyPlaceHolderConfigurer
+{
+    return [TyphoonDefinition propertyPlaceholderWithResource:[TyphoonBundleResource withName:@"SomeProperties.properties"]];
+}
+```
+
+Xml-style
+```xml
+<property-placeholder location="SomeProperties.properties"/>
+```
+
 <br/>
 ##Registering Additional Type Converters
 
