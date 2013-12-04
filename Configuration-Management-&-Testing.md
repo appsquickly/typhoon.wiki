@@ -67,6 +67,39 @@ Create a class that conforms to the following:
 ```
 
 <br/>
+##Resolving NIB files for UIViewControllers
+If you are using NIBs for your iOS UIViewController classes you can use the _TyphoonViewControllerNibResolver_ class to cut down your boiler plate.
+
+The class, if defined in the assembly, is a picked up automatically by Typhoon and completes the initialiser of UIViewController definitions with the standard _-initWithNibName:bundle:_
+
+The default behaviour is using the class name as the NIB name. If you are working according to another scheme the behaviour can easily be modified by subclassing and overriding _-resolveNibNameForClass:_ 
+
+The full definition like this:
+```objective-c
+- (id)myViewController
+{
+    return [TyphoonDefinition withClass:[MyViewController class] initialization:^(TyphoonInitializer* initializer)
+    {
+        initializer.selector = @selector(initWithNibName:bundle:);
+        [initializer injectWithValueAsText:@"MyViewController" requiredTypeOrNil:[NSString class]];
+        [initializer injectWithObject:[NSBundle mainBundle]];
+    }];
+```
+
+Becomes this:
+```objective-c
+- (id)nibResolver
+{
+    return [TyphoonDefinition withClass:[TyphoonViewControllerNibResolver class]];
+]}
+
+- (id)myViewController
+{
+    return [TyphoonDefinition withClass:[MyViewController class]];
+}
+```
+
+<br/>
 
 ## Test Cases
 
