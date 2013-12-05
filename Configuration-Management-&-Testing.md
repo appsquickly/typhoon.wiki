@@ -56,6 +56,8 @@ Create a class that conforms to the following:
 ```objective-c
 @protocol TyphoonTypeConverter <NSObject>
 
+- (id)supportedType;
+
 - (id)convert:(NSString*)stringValue;
 
 @end
@@ -63,8 +65,16 @@ Create a class that conforms to the following:
 
 . . . And then register it with the container as follows:
 ```objective-c
-[[TyphoonTypeConverterRegistry shared] register:[[YourConverterClass alloc] init] forClassOrProtocol:[YourClass class];
+[[TyphoonTypeConverterRegistry shared] register:[[YourConverterClass alloc] init]];
 ```
+Or directly define it in your Assembly, it's automagically picked up by Typhoon:
+```objective-c
+- (id)myTypeConverter
+{
+    return [TyphoonDefinition withClass:[YourConverterClass class]];
+}
+```
+
 
 <br/>
 ##Resolving NIB files for UIViewControllers
