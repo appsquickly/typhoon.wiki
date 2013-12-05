@@ -104,15 +104,81 @@ Following the previous examples, we will need to change some classes a little bi
 
 You must follow some rules when defining protocols to be used with `TyphoonFactoryProvider`:
 
-1. The dependencies MUST be the only properties defined in the protocol.
-1. The dependencies MUST be object instances. No scalar types are supported at the moment.
-1. The dependency properties MUST be `readonly`.
-1. The rest of the methods will be considered factory methods. You MUST NOT have any other method in the factory.
-1. The method argument CAN be both object instances and scalar types.
+- The dependencies MUST be the only properties defined in the protocol.
+- The dependencies MUST be object instances. No scalar types are supported at the moment.
+- The dependency properties MUST be `readonly`.
+- There SHOULD be only ONE method in the factory.
+- The method arguments CAN be both object instances and scalar types.
+- The selectors of the initializer, the factory method and the properties MUST follow some common naming rules.
+- The types of the factory method arguments and the initializer arguments MUST be exactly the same.
 
-Those rules may seem restrictive, but most of the factories you need will fit perfectly. You can always have a factory or two in your app that cannot follow those rules, but you are free to provide your own implementation for those two factories, while the rest of them use `TyphoonFactoryProvider`.
+Those rules may seem restrictive, but most of the factories will fit perfectly. You can always have a factory or two in your app that cannot follow those rules, but you are free to provide your own implementation for those two factories, while the rest of them use `TyphoonFactoryProvider`.
 
 The last step is using `TyphoonFactoryProvider` in your assembly:
+
+```obj-c
+#import "ChildViewController.h"
+#import "ChildViewControllerFactory.h"
+// ...
+- (id)childViewControllerFactory {
+  return [TyphoonFactoryProvider withProtocol:@protocol(ChildViewControllerFactory) dependencies:^(TyphoonDefinition *definition) {
+            // Use any kind of injectProperty method here.
+ 	    [definition injectProperty:@selector(usersService)];
+ 	    [definition injectProperty:@selector(photoService)];
+ 	  } returns:[ChildViewController class]];
+}
+```
+
+The dependencies block is a standard `TyphoonDefinitionBlock`, so you can configure the `TyphoonDefinition` as any other from your assembly.
+
+To determine which initializer of `ChildViewController` and which arguments to use, the code makes some assumptions, that will hold if you follow typical Cocoa naming guidelines.
+
+All init selectors in Cocoa must start with the particle “init”, follow with a capital letter. For `TyphoonFactoryProvider` to work correctly, we require that your init selectors start with “initWith”. Similarly, the convenience class methods to build new instances start with the name of the instance they are building followed by “With”. Following “With”, the factory provider will split by the colon symbols the rest of the selector name, and each of those selector parts will be the “name” of the argument that follows the colon symbol.
+
+The `TyphoonFactoryProvider` will use those names to match the factory method with its corresponding init method and factory properties. In case the return type has several init methods, each of them will be matched against the factory method selector, and the one with most arguments filled by the factory method arguments will be the selected one (so if one factory method argument has the same method as a property, the argument will be used).
+
+In summary, the rules are the following:
+
+- The init method name should start with `initWith`.
+- The factory method name should have `With` between the return type name and the argument “names”. The return type name is not used by the factory provider.
+- All argument "names" are transformed to be `camelCase` (first letter will always be lowercase).
+- Property names should be `camelCase`.
+- No “and” between argument “names”.
+
+Initializers and factory methods like the following follow the rules:
+
+```obj-c
+- (instancetype)initWithName:(NSString *)name;
+- (instancetype)initWithName:(NSString *)name age:(NSUInteger)age gender:(GenderType)gender;
+- (instancetype)initWithDate:(NSDate *)date amount:(NSUInteger)amount;
+
+- (Person *)personWithName:(NSString *)name;
+- (Person *)personWithName:(NSString *)name age:(NSUInteger)age gender:(GenderType)gender;
+- (Person *)paymentWithDate:(NSDate *)date amount:(NSUInteger)amount;
+```
+
+While names like the following will not work:
+
+```obj-c
+- (instancetype)initFromFile:(NSFileHandle *)file; // missing "With" between init and the argument names
+- (instancetype)initWithX:(CGFloat)x andY:(CGFloat)y; // using "and" between argument names
+
+- (Person *)personNamed:(NSString *)name age:(NSUInteger)age gender:(GenderType)gender; // missing "With"
+```
+
+You might think that the rules are very strict, but if you check your own classes, you will see that the rules are much more common than you might think.
+
+If your init methods or your factory methods could not follow the rules (or you don’t want them to follow the rules) you might use one of the other methods detailed below, which allows you to provide your own implementations for the factory methods.
+
+***
+
+If you ever decide to stop using Typhoon, you do not need to change anything in your own classes, but you will need to create the concrete implementations of the factories Typhoon was creating for you. Using `TyphoonFactoryProvider` your code is not tied to Typhoon, since the factory was just an interface, and your code will keep working without changes as before.
+
+# More advanced factories
+
+In case you need to customize a little bit more which init method should be invoked or how it should be invoked, Typhoon factory provider can be instructed to discard the conventions detailed above and follow your rules. You can use the following methods in case your selectors doesn’t follow the rules, or your arguments cannot be directly mapped from the factory method to the init selector.
+
+Following the previous example, you can get the same result using the following invocation in your assembly:
 
 ```obj-c
 #import "ChildViewController.h"
@@ -131,13 +197,9 @@ The last step is using `TyphoonFactoryProvider` in your assembly:
 }
 ```
 
-The dependencies block is a standard `TyphoonDefinitionBlock`, so you can configure the `TyphoonDefinition` as any other from your assembly.
-
 The factory block is a little bit special: it must return `id` (you can write your class name here, but it is not necessary), and it receives as arguments the same arguments as your protocol method, in the same order and with the same type, but with an extra argument at the start which is the factory instance itself. This argument allow you to have access to the dependency properties (see `factory.usersService` used as first argument for the initializer). The rest of the arguments can be used directly.
 
-If you ever decide to stop using Typhoon, you do not need to change anything in your own classes, but you will need to create the concrete implementations of the factories Typhoon was creating for you. Using `TyphoonFactoryProvider` your code is not tied to Typhoon, since the factory was just an interface, and your code will keep working without changes as before.
-
-# More advanced factories
+This is basically like providing the factory method body inline in your assembly. Factory methods should be simple (a couple of lines at most), and should do little computation (maybe convert between degrees and radians). If you find yourself writting more than a couple of lines in your assembly, step back and think about it.
 
 `TyphoonFactoryProvider` can be also used to create a little bit more complex factories. Imagine we have the following model and factory:
 
@@ -187,9 +249,7 @@ The previous `factory:` block has turned into a `factories:` block. This block p
 
 # Future directions
 
-`TyphoonFactoryProvider` does reduce the quantity of boilerplate code you have to type, but it does still need a lot of human-provided code to work. Ideally, all those factory method body blocks should be created automatically, but the truth is that the Objective-C runtime is, sometimes, not powerful enough.
-
-If you have any idea or suggestion how to improve the code, it will be welcome.
+If you have any idea or suggestion how to improve the functionality or the code, it will be welcome.
 
 # Known limitations
 
