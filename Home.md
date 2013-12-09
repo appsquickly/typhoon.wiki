@@ -10,4 +10,4 @@ Welcome to the ___Typhoon___ wiki!
 
 # Contributing
 
-* [[Contribution-Guide]]
+* [[Contribution Guide|Contribution-Guide]]
