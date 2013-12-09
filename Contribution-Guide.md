@@ -16,11 +16,12 @@ Includes Unit Tests, Integration Tests, Code Coverage and API reports installed 
 
 ### Dependencies
 
-In addition to Xcode, command line builds require: appledoc and lcov. We recommended installing using homebrew (http://brew.sh).
+We recommended installing CLI build dependencies using homebrew (http://brew.sh).
 
 ```sh
 brew install appledoc
 brew install lcov
+brew install doxygen
 ```
 
 NB: Xcode 4.3+ requires command-line tools to be installed separately. 
