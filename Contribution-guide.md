@@ -8,7 +8,7 @@ bundle
 
 ## Attribution and Copyright
 
-All files MUST include the copyright notice in the repository: [Copyright-Header.txt](https://github.com/jasperblues/Typhoon/blob/master/Copyright-Header.txt). Your help replacing any incorrect headers with this canonical one, as we propagate this requirement across the codebase, is greatly appreciated. We recommend the use of a code snippet with the abbreviation 'typhoon_header' to automate the insertion of this notice.
+All files MUST include the copyright header found in the repository: [Copyright-Header.txt](https://github.com/jasperblues/Typhoon/blob/master/Copyright-Header.txt). Your help replacing any incorrect headers with this canonical one, as we propagate this requirement across the codebase, is greatly appreciated. We recommend the use of a code snippet with the abbreviation 'typhoon_header' to automate the insertion of this notice.
 
 ## Command-Line Build
 
