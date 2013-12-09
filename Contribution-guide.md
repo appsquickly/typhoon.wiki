@@ -1,26 +1,27 @@
-# Hacking
+## Dependencies
 
-## Just the Framework
+We recommend using bundler to install all ruby dependencies, such as cocoapods.
 
-Open the project in XCode and choose Product/Build. 
+## Attribution and Copyright
 
-## Command-line Build
+All files MUST include the copyright notice in the repository: [Copyright-Header.txt](https://github.com/jasperblues/Typhoon/blob/master/Copyright-Header.txt). Your help replacing any incorrect headers with this canonical one, as we propagate this requirement across the codebase, is greatly appreciated. We recommend the use of a code snippet with the abbreviation 'typhoon_header' to automate the insertion of this notice.
+
+## Command-Line Build
 
 Includes Unit Tests, Integration Tests, Code Coverge and API reports installed to Xcode. 
 
-### Requirements (one time only)
+### Dependencies
 
-In addition to Xcode, requires the Appledoc and lcov packages. A nice way to install these is with <a href="http://www.macports.org/install.php">MacPorts</a>.
+In addition to Xcode, command line builds require: appledoc and lcov. We recommended installing using homebrew (http://brew.sh).
 
 ```sh
-git clone https://github.com/tomaz/appledoc.git
-sudo install-appledoc.sh
-sudo port install lcov
+brew install appledoc
+brew install lcov
 ```
 
 NB: Xcode 4.3+ requires command-line tools to be installed separately. 
 
-### Running the build (every other time)
+### Building
 
 ```sh
 ant 
