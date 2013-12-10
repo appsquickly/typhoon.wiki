@@ -301,6 +301,7 @@ Knight* knight = [(ExtendedMiddleAgesAssembly*) factory knightWithExternalQuest]
 * See: [[Configuration-Management-&-Testing]] for examples of injecting values from a configuration file. 
 * Check out [[Autowiring]]
 * Try the <a href="https://github.com/jasperblues/Typhoon-example">sample application</a>.
+* Read the <a href="http://www.typhoonframework.org/docs/latest/api/index.html">API Docs</a>.
 
 
 [![githalytics.com alpha](https://cruel-carlota.pagodabox.com/0e47e2f2028b2badfc88e13f95914938 "githalytics.com")](http://githalytics.com/jasperblues/Typhoon)
