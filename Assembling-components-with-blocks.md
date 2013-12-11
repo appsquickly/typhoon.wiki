@@ -178,10 +178,7 @@ Sometimes its necessary to have a component that creates other components. For e
     return [TyphoonDefinition withClass:[Sword class] initialization:^(TyphoonInitializer* initializer)
     {
         initializer.selector = @selector(swordWithSpecification:);
-        //We're injecting by value here. Since this is an initializer we need to specify the type . . . 
-        //. . so that the type conversion system knows what to do, unless the type is a primitive. 
-        //For properties this can be inferred. 
-        [initializer injectParameterNamed:@"specification" withValueAsText:@"blue" requiredTypeOrNil:[NSString class]];
+        [initializer injectParameterNamed:@"specification" withValueAsText:@"blue" requiredTypeOrNil:[NSString class]]; //Specify type, because Obj-c runtime doesn't provide type-introspection for initializers
     } properties:^(TyphoonDefinition* definition)
     {
         definition.factory = [self swordFactory];
@@ -294,7 +291,7 @@ Knight* knight = [(ExtendedMiddleAgesAssembly*) factory knightWithExternalQuest]
 #Summary
 
 * Block-style assembly is a great way of providing powerful dependency injection features at the same time as taking advantage of all of your IDEs code-completion, validation and refactoring tools. 
-* Guice (and Spring)-style auto-wiring is supported, for simple cases. For more complex cases this style of assembly gets straight-to-the-point without getting too "meta" in defining qualifiers and so forth. 
+* Guice (and Spring)-style auto-wiring is supported, for simple cases. For more complex cases this style of assembly is recommended.  
 
 <br/>
 <br/>
@@ -304,6 +301,7 @@ Knight* knight = [(ExtendedMiddleAgesAssembly*) factory knightWithExternalQuest]
 * See: [[Configuration-Management-&-Testing]] for examples of injecting values from a configuration file. 
 * Check out [[Autowiring]]
 * Try the <a href="https://github.com/jasperblues/Typhoon-example">sample application</a>.
+* Read the <a href="http://www.typhoonframework.org/docs/latest/api/index.html">API Docs</a>.
 
 
 [![githalytics.com alpha](https://cruel-carlota.pagodabox.com/0e47e2f2028b2badfc88e13f95914938 "githalytics.com")](http://githalytics.com/jasperblues/Typhoon)
