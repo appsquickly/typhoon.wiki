@@ -12,7 +12,7 @@ All files MUST include the copyright header found in the repository: [Copyright-
 
 ## Command-Line Build
 
-Includes Unit Tests, Integration Tests, Code Coverage and API reports installed to Xcode. 
+Builds unit tests, integration tests and code coverage reports. Installs Typhoon documentation into Xcode.
 
 ### Dependencies
 
