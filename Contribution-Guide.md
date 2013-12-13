@@ -28,9 +28,12 @@ Builds unit tests, integration tests and code coverage reports. Installs Typhoon
 We recommended installing CLI build dependencies using homebrew (http://brew.sh).
 
 ```sh
+brew install ant
 brew install appledoc
 brew install lcov
+
 brew install doxygen
+brew install graphviz
 ```
 
 NB: Xcode 4.3+ requires command-line tools to be installed separately. 
