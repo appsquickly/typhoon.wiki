@@ -29,8 +29,10 @@ We recommended installing CLI build dependencies using homebrew (http://brew.sh)
 
 ```sh
 brew install ant
-brew install appledoc
+
 brew install lcov
+
+brew install appledoc
 
 brew install doxygen
 brew install graphviz
