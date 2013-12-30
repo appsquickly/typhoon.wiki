@@ -75,7 +75,7 @@ Creating a factory by hand involves a little bit of code. The interface for our 
 @end
 ```
 
-It is not a great number of lines of code, but it is still a lot of code. Specially if you think that this is one of the many factories your app will eventually have. Also, if any of the dependencies disappear, or a new one appear, you will have to change those initializers and also your Typhoon assembly definition.
+It is not a great number of lines of code, but it is still a lot of code. Especially if you think that this is one of the many factories your app will eventually have. Also, if any of the dependencies disappear, or a new one appear, you will have to change those initializers and also your Typhoon assembly definition.
 
 Computers should help us to repeat tedious tasks, right?
 
