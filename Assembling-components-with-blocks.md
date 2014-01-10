@@ -256,11 +256,6 @@ Now we implement it as follows:
 ```objective-c
 @implementation ExtendedMiddleAgesAssembly
 
-- (void)resolveCollaboratingAssemblies
-{
-    [self setQuests:[TyphoonCollaboratingAssemblyProxy proxy]]; //Stand-in for assembly provided at runtime
-}
-
 - (id)knightWithExternalQuest
 {
     return [TyphoonDefinition withClass:[Knight class] properties:^(TyphoonDefinition* definition)
