@@ -138,9 +138,11 @@ Sometimes you have a component, such as one from a 3rd party library that produc
 ```
 <br/>
 
-### Singleton vs Prototype Scope
+### Scopes
 
-By default, the container emit new objects of a given component. This is an instance that has been assembled according the the recipe, and will go away after its been used (it's not retained by the container). For core classes the container can return shared instances (without the drawbacks of the traditional singleton pattern), by setting the scope to 'singleton'.
+* The default scope is 'TyphoonScopeObjectGraph' - a scope that is unique among DI containers and especially geared towards mobile and desktop applications. When a component is resolved, any dependencies with the object-graph will be treated as shared instances during resolution. Once resolution is complete they are not retained by the TyphoonComponentFactory. This allows instantiating an entire object graph for a use-case (say for a ViewController), and then discarding it when that use-case has completed. 
+* The prototype scope means that a new instance will always be created by Typhoon. 
+* The singleton scope means that Typhoon will retain the instance that exists for as long as the TyphoonComponentFactory exists. 
 
 ```xml
 <component class="Knight" key="knight" scope="singleton">
