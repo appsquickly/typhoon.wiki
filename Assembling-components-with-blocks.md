@@ -107,9 +107,10 @@ This is possible using property-style injection, but not for initializer injecti
 
 ####Setting the scope:
 
-* The default scope is 'TyphoonScopeObjectGraph' - a scope that is unique among DI containers and especially geared towards mobile and desktop applications. When a component is resolved, any dependencies with the object-graph will be treated as shared instances during resolution. Once resolution is complete they are not retained by the TyphoonComponentFactory. This allows instantiating an entire object graph for a use-case (say for a ViewController), and then discarding it when that use-case has completed. 
+* The default scope is 'TyphoonScopeObjectGraph' - a scope that is (as far as we know) unique among DI containers. This scope is especially geared towards mobile and desktop applications. When a component is resolved, any dependencies with the object-graph will be treated as shared instances during resolution. Once resolution is complete they are not retained by the TyphoonComponentFactory. This allows instantiating an entire object graph for a use-case (say for a ViewController), and then discarding it when that use-case has completed. 
 * The prototype scope means that a new instance will always be created by Typhoon. 
 * The singleton scope means that Typhoon will retain the instance that exists for as long as the TyphoonComponentFactory exists. 
+
 
 ```objective-c
 - (id)basicKnight
