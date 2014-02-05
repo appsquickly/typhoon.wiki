@@ -1,17 +1,12 @@
 [Block Assembly](Assembling-Components-with-Blocks) | [Xml Assembly](Assembling-Components-in-XML) | [[Autowiring]] | **Using assembled components** | [[Incorporating]] | [[Configuration-Management-&-Testing]] 
 
-### Xml Factory
-
-z
 
 ```objective-c
 TyphoonComponentFactory componentFactory = [[TyphoonXmlComponentFactory alloc]
     initWithConfigFileName:@"MiddleAgesAssembly.xml"];
-```
 
+//or. . . 
 
-### Block Factory
-```objective-c
 TyphoonComponentFactory* factory = [[TyphoonBlockComponentFactory alloc] 
     initWithAssembly:[MiddleAgesAssembly assembly]];
 ```
