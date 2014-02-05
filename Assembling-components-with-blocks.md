@@ -289,16 +289,49 @@ We create an assembly that’s going to use the interface from another assembly
 
 Now we implement it as follows:
 
-```objective-c
-@implementation ExtendedMiddleAgesAssembly
+@implementation NetworkComponents
 
-- (id)knightWithExternalQuest
+
+- (id)signUpClient
 {
-    return [TyphoonDefinition withClass:[Knight class] properties:^(TyphoonDefinition* definition)
+    return [TyphoonDefinition withClass:[SignUpClientDefaultImpl class] properties:^(TyphoonDefinition* definition)
     {
-        [definition injectProperty:@selector(quest) withDefinition:[_questLocator environmentDependentQuest]];
+        definition.parent = [self abstractClient];
     }];
 }
+
+- (id)storeClient
+{
+    return [TyphoonDefinition withClass:[StoreClientDefaultImpl class] properties:^(TyphoonDefinition* definition)
+    {
+        definition.parent = [self abstractClient];
+        [definition injectProperty:@selector(storeDao) withDefinition:[_persistenceComponents storeDao]];
+    }];
+}
+
+
+- (id)internetMonitor
+{
+    return [TyphoonDefinition withClass:[Reachability class] initialization:^(TyphoonInitializer* initializer)
+    {
+        initializer.selector = @selector(reachabilityForInternetConnection);
+    } properties:^(TyphoonDefinition* definition)
+    {
+    }];
+}
+
+- (id)abstractClient
+{
+    return [TyphoonDefinition withClass:[VBClientBase class] properties:^(TyphoonDefinition* definition)
+    {
+        [definition injectProperty:@selector(serviceUrl) withValueAsText:@"${client.serviceUrl}"];
+        [definition injectProperty:@selector(networkMonitor) withDefinition:[self internetMonitor]];
+        [definition injectProperty:@selector(allowInvalidSSLCertificates) withValueAsText:@"${client.allowInvalidSSLCertificates}"];
+        [definition injectProperty:@selector(logRequests) withValueAsText:@"${client.logRequests}"];
+        [definition injectProperty:@selector(logResponses) withValueAsText:@"${client.logResponses}"];
+    }];
+}
+
 
 @end
 ```
