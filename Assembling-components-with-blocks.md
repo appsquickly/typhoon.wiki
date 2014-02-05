@@ -113,10 +113,10 @@ This is possible using property-style injection, but not for initializer injecti
 
 ####Setting the scope:
 
-* The default scope is 'TyphoonScopeObjectGraph' - a scope unique among DI containers. This scope is especially geared towards mobile and desktop applications. When a component is resolved, any dependencies with the object-graph will be treated as shared instances during resolution. Once resolution is complete they are not retained by the TyphoonComponentFactory. This allows instantiating an entire object graph for a use-case (say for a ViewController), and then discarding it when that use-case has completed. 
-* TyphoonScopePrototype means that a new instance will always be created by Typhoon. 
-* The TyphoonScopeSingleton scope means that Typhoon will retain the instance that exists for as long as the TyphoonComponentFactory exists. 
-* TyphoonScopeWeakSingleton works the same as singleton, except that not components are currently using the singleton, it will be destroyed. A subsequent request will have it created again. 
+* The default scope is *TyphoonScopeObjectGraph* - a scope unique among DI containers. This scope is especially geared towards mobile and desktop applications. When a component is resolved, any dependencies with the object-graph will be treated as shared instances during resolution. Once resolution is complete they are not retained by the TyphoonComponentFactory. This allows instantiating an entire object graph for a use-case (say for a ViewController), and then discarding it when that use-case has completed. 
+* *TyphoonScopePrototype* means that a new instance will always be created by Typhoon. 
+* The *TyphoonScopeSingleton* scope means that Typhoon will retain the instance that exists for as long as the TyphoonComponentFactory exists. 
+* *TyphoonScopeWeakSingleton* works the same as singleton, except that not components are currently using the singleton, it will be destroyed. A subsequent request will have it created again. 
 
 
 ```objective-c
