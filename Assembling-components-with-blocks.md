@@ -4,9 +4,6 @@
 
 Setting up a Dependency Injection container couldn't be more easy. 
 
-![Typhoon-appcode](http://www.appsquick.ly/Typhoon-appcode.png)
-
-
 First, create a sub-class of TyphoonAssembly as follows:
 
 
@@ -31,6 +28,8 @@ Now simply define the components:
 ###Perform an Initializer Injection
 
 Notice how you get code-completion on the selector name, and components to be injected. So if you rename a class or method, those updates will show-up here too.  
+
+![Typhoon-appcode](http://www.appsquick.ly/Typhoon-appcode.png)
 
 ```objective-c
 
