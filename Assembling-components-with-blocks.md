@@ -289,9 +289,56 @@ We create an assembly that’s going to use the interface from another assembly
 @end
 ```
 
+```objective-c
+@implementation VBAssembly
 
 
-Now we implement it as follows:
+- (id)rootViewController
+{
+    return [TyphoonDefinition withClass:[RootViewController class] properties:^(TyphoonDefinition* definition)
+    {
+        definition.scope = TyphoonScopeSingleton;
+    }];
+}
+
+
+- (id)signUpViewController
+{
+    return [TyphoonDefinition withClass:[SignUpViewController class] initialization:^(TyphoonInitializer* initializer)
+    {
+        initializer.selector = @selector(initWithClient:view:);
+        [initializer injectWithDefinition:[_networkComponents signUpClient]];
+        [initializer injectWithDefinition:[self signUpView]];
+    }];
+}
+
+- (id)signUpView
+{
+    return [TyphoonDefinition withClass:[SignUpView class]];
+}
+
+
+- (id)storeViewController
+{
+    return [TyphoonDefinition withClass:[StoreViewController class] initialization:^(TyphoonInitializer* initializer)
+    {
+        initializer.selector = @selector(initWithStoreClient:storeView:);
+        [initializer injectWithDefinition:[_networkComponents storeClient]];
+        [initializer injectWithDefinition:[self storeView]];
+    }];
+}
+
+- (id)storeView
+{
+    return [TyphoonDefinition withClass:[StoreView class]];
+}
+
+
+@end
+```
+
+
+Now we provide a realization of these components as follows: 
 
 ```objective-c
 @implementation NetworkComponents
