@@ -274,7 +274,7 @@ Here's an example:
 We create an assembly that’s going to use the interface from another assembly
 
 ```objective-c
-@interface VBAssembly : TyphoonAssembly
+@interface UIAssembly : TyphoonAssembly
 
 //Typhoon will fill these in at runtime
 @property(nonatomic, strong, readonly) VBNetworkComponents* networkComponents;
@@ -290,7 +290,7 @@ We create an assembly that’s going to use the interface from another assembly
 ```
 
 ```objective-c
-@implementation VBAssembly
+@implementation UIAssembly
 
 
 - (id)rootViewController
@@ -391,13 +391,13 @@ Now we provide a realization of these components as follows:
 Now we can create a container as follows: 
 
 ```objective-c
-//MiddleAges is the thing acting as the QuestLocator today.  
 TyphoonComponentFactory* factory = [[TyphoonBlockComponentFactory alloc] initWithAssemblies:@[
-    [MiddleAgesAssembly assembly],
-    [ExtendedMiddleAgesAssembly assembly]
-]];
+        [UIAssembly assembly],
+        [NetworkComponents assembly],
+        [PersistenceComponents assembly]
+    ]];
   
-Knight* knight = [(ExtendedMiddleAgesAssembly*) factory knightWithExternalQuest];
+StoreViewController* viewController = [(UIAssembly*) factory storeViewController];
 ```
 
 
