@@ -6,7 +6,7 @@ Setting up a Dependency Injection container couldn't be more easy.
 
 ![Typhoon-appcode](http://www.appsquick.ly/Typhoon-appcode.png)
 
-##Get started in Two Minutes, guaranteed ! (or we'll give your dependencies back)
+##Quick Start
 
 First, create a sub-class of TyphoonAssembly as follows:
 
@@ -63,7 +63,7 @@ TyphoonComponentFactory* factory = [[TyphoonBlockComponentFactory alloc] initWit
 Knight* knight = [(MiddleAgesAssembly*) factory knightWithExternalQuest];
 ```
 
-<br/>
+<br/><br/><br/>
 
 ##More Details
 
