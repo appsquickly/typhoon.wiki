@@ -6,7 +6,7 @@ Setting up a Dependency Injection container couldn't be more easy.
 
 ![Typhoon-appcode](http://www.appsquick.ly/Typhoon-appcode.png)
 
-##Let's get started
+##Get started in Two Minutes, guaranteed ! (or we'll give your dependencies back)
 
 First, create a sub-class of TyphoonAssembly as follows:
 
@@ -29,7 +29,7 @@ Add the method names in the header. This will allow compile-time checking and ID
 
 <br/>
 
-###Injection can be done via an initializer
+###Perform an Initializer Injection
 
 Notice how you get code-completion on the selector name, and components to be injected. So if you rename a class or method, those updates will show-up here too.  
 
@@ -53,9 +53,19 @@ Notice how you get code-completion on the selector name, and components to be in
 
 ```
 
+Now resolve the component from the container as follows: 
+
+```objective-c
+TyphoonComponentFactory* factory = [[TyphoonBlockComponentFactory alloc] initWithAssemblies:@[
+    [MiddleAgesAssembly assembly]
+]];
+  
+Knight* knight = [(MiddleAgesAssembly*) factory knightWithExternalQuest];
+```
 
 <br/>
 
+##More Details
 
 
 ###Injection can be done via a property setter: 
