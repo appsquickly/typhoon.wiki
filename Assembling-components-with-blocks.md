@@ -355,14 +355,6 @@ Now we provide a realization of these components as follows:
 }
 
 
-- (id)networkMonitor
-{
-    return [TyphoonDefinition withClass:[Reachability class] initialization:^(TyphoonInitializer* initializer)
-    {
-        initializer.selector = @selector(reachabilityForInternetConnection);
-    }];
-}
-
 - (id)abstractClient
 {
     return [TyphoonDefinition withClass:[ClientBase class] properties:^(TyphoonDefinition* definition)
@@ -372,6 +364,14 @@ Now we provide a realization of these components as follows:
         [definition injectProperty:@selector(allowInvalidSSLCertificates) withValueAsText:@"${client.allowInvalidSSLCertificates}"];
         [definition injectProperty:@selector(logRequests) withValueAsText:@"${client.logRequests}"];
         [definition injectProperty:@selector(logResponses) withValueAsText:@"${client.logResponses}"];
+    }];
+}
+
+- (id)networkMonitor
+{
+    return [TyphoonDefinition withClass:[Reachability class] initialization:^(TyphoonInitializer* initializer)
+    {
+        initializer.selector = @selector(reachabilityForInternetConnection);
     }];
 }
 
