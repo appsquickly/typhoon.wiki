@@ -73,9 +73,11 @@ Knight* knight = [(MiddleAgesAssembly*) factory basicKnight]; //Code-completion 
 {
     return [TyphoonDefinition withClass:[CavalryMan class] properties:^(TyphoonDefinition* definition)
     {
-        [definition injectProperty:@selector(quest) withDefinition:[self defaultQuest]];
-        //Inject by value, or use a property configurer to look this up from a config file. 
-        [definition injectProperty:@selector(damselsRescued) withValueAsText:@"${damsels.rescued}"]; 
+        //wire-by type
+        [definition injectProperty:@selector(quest)]; 
+
+        //explicit wiring - useful when there's more than one component representing a given type
+        [definition injectProperty:@selector(quest) withDefinition:[self defaultQuest]]; 
     }];
 }
 ```
