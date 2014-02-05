@@ -19,9 +19,7 @@ First, create a sub-class of TyphoonAssembly as follows:
 @end
 ```
 
-Add the method names in the header. This will allow compile-time checking and IDE code-completion. 
-
-Now simply define the components: 
+Add the method names in the header. This will allow compile-time checking and IDE code-completion. Now simply define the components: 
 
 <br/>
 
