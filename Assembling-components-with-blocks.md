@@ -351,22 +351,20 @@ Now we provide a realization of these components as follows:
 }
 
 
-- (id)internetMonitor
+- (id)networkMonitor
 {
     return [TyphoonDefinition withClass:[Reachability class] initialization:^(TyphoonInitializer* initializer)
     {
         initializer.selector = @selector(reachabilityForInternetConnection);
-    } properties:^(TyphoonDefinition* definition)
-    {
     }];
 }
 
 - (id)abstractClient
 {
-    return [TyphoonDefinition withClass:[VBClientBase class] properties:^(TyphoonDefinition* definition)
+    return [TyphoonDefinition withClass:[ClientBase class] properties:^(TyphoonDefinition* definition)
     {
         [definition injectProperty:@selector(serviceUrl) withValueAsText:@"${client.serviceUrl}"];
-        [definition injectProperty:@selector(networkMonitor) withDefinition:[self internetMonitor]];
+        [definition injectProperty:@selector(networkMonitor) withDefinition:[self networkMonitor]];
         [definition injectProperty:@selector(allowInvalidSSLCertificates) withValueAsText:@"${client.allowInvalidSSLCertificates}"];
         [definition injectProperty:@selector(logRequests) withValueAsText:@"${client.logRequests}"];
         [definition injectProperty:@selector(logResponses) withValueAsText:@"${client.logResponses}"];
