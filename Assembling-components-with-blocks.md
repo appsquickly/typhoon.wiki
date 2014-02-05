@@ -320,19 +320,8 @@ We create an assembly that’s going to use the interface from another assembly
 
 - (id)storeViewController
 {
-    return [TyphoonDefinition withClass:[StoreViewController class] initialization:^(TyphoonInitializer* initializer)
-    {
-        initializer.selector = @selector(initWithStoreClient:storeView:);
-        [initializer injectWithDefinition:[_networkComponents storeClient]];
-        [initializer injectWithDefinition:[self storeView]];
-    }];
+    //etc. . . 
 }
-
-- (id)storeView
-{
-    return [TyphoonDefinition withClass:[StoreView class]];
-}
-
 
 @end
 ```
