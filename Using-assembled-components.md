@@ -2,11 +2,13 @@
 
 ### Xml Factory
 
+z
+
 ```objective-c
 TyphoonComponentFactory componentFactory = [[TyphoonXmlComponentFactory alloc]
     initWithConfigFileName:@"MiddleAgesAssembly.xml"];
 ```
-z
+
 
 ### Block Factory
 ```objective-c
