@@ -25,7 +25,7 @@ First, create a sub-class of TyphoonAssembly as follows:
 
 Add the method names in the header. This will allow compile-time checking and IDE code-completion. 
 
-. . . Now simply define the components: 
+Now simply define the components: 
 
 <br/>
 
@@ -53,7 +53,7 @@ Notice how you get code-completion on the selector name, and components to be in
 
 ```
 
-Now resolve the component from the container as follows: 
+Resolve the component from the container as follows: 
 
 ```objective-c
 TyphoonComponentFactory* factory = [[TyphoonBlockComponentFactory alloc] initWithAssemblies:@[
