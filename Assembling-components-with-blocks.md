@@ -289,6 +289,7 @@ We create an assembly that’s going to use the interface from another assembly
 
 Now we implement it as follows:
 
+```objective-c
 @implementation NetworkComponents
 
 
