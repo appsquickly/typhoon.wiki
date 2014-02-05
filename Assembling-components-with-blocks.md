@@ -59,6 +59,8 @@ TyphoonComponentFactory* factory = [[TyphoonBlockComponentFactory alloc] initWit
 Knight* knight = [(MiddleAgesAssembly*) factory basicKnight]; //Code-completion + no 'magic strings'
 ```
 
+####Done!
+
 <br/><br/><br/>
 
 ##More Details
