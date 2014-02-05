@@ -178,9 +178,22 @@ Alternative, a text-representation can be provided. The container will look up t
 **Examples:**
 
 ```objective-c
-[definition injectProperty:@selector(serviceUrl) withValueAsText:@"${client.serviceUrl}"]; //lookup value
-[initializer injectWithObjectInstance:@(NSPrivateQueueConcurrencyType)];
-[initializer injectWithObjectInstance:[SomeClass class]];
+
+//A vanila case
+[definition injectProperty:@selector(serviceUrl) withObjectInstance:[NSURL URLWithString:@"http://www.myapp.com/service"]]; 
+
+//Look-up a value using a property placeholder configurer (see instructions in Config Managment & Testing)
+[definition injectProperty:@selector(serviceUrl) withValueAsText:@"${client.serviceUrl}"]; 
+
+//Use auto-boxing
+[initializer injectWithObjectInstance:@(NSPrivateQueueConcurrencyType)]; 
+
+//Inject a class
+[initializer injectWithObjectInstance:[SomeClass class]]; 
+
+//Inject a struct
+[definition injectProperty:@selector(frame) withObjectInstance:[NSValue valueWithPointer:CGRectMake(10, 10, 100, 100]];
+```
 
 <br/><br/>
 
