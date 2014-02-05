@@ -1,12 +1,11 @@
 **Block Assembly** | [Xml Assembly](Assembling-Components-in-XML) | [[Autowiring]] | [[Using-assembled-components]] | [[Incorporating]] | [[Configuration-Management-&-Testing]] 
 
-#Setting up a Dependency Injection Container
+#Quick Start
 
 Setting up a Dependency Injection container couldn't be more easy. 
 
 ![Typhoon-appcode](http://www.appsquick.ly/Typhoon-appcode.png)
 
-##Quick Start
 
 First, create a sub-class of TyphoonAssembly as follows:
 
