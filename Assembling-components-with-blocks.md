@@ -25,10 +25,6 @@ Add the method names in the header. This will allow compile-time checking and ID
 
 ###Perform an Initializer Injection
 
-Notice how you get code-completion on the selector name, and components to be injected. So if you rename a class or method, those updates will show-up here too.  
-
-![Typhoon-appcode](http://www.appsquick.ly/Typhoon-appcode.png)
-
 ```objective-c
 
 - (id)basicKnight
@@ -48,6 +44,10 @@ Notice how you get code-completion on the selector name, and components to be in
 }
 
 ```
+
+Notice how you get code-completion on the selector name, and components to be injected. So if you rename a class or method, those updates will show-up here too.  
+
+![Typhoon-appcode](http://www.appsquick.ly/Typhoon-appcode.png)
 
 ###Resolve the component from the container as follows: 
 
