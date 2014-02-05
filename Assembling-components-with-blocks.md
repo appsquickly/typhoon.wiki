@@ -274,18 +274,22 @@ Here's an example:
 We create an assembly that’s going to use the interface from another assembly
 
 ```objective-c
-@interface ExtendedMiddleAgesAssembly : TyphoonAssembly
+@interface VBAssembly : TyphoonAssembly
 
-/**
-* id<QuestLocator> is actually the MiddleAgesAssembly, but this shows we can extract a protocol, to 
-* just expose the stuff we want to export. (protocol is nice, but optional). 
-*/
-@property (nonatomic, strong, readwrite) id<QuestLocator> questLocator;
+//Typhoon will fill these in at runtime
+@property(nonatomic, strong, readonly) VBNetworkComponents* networkComponents;
+@property(nonatomic, strong, readonly) VBPersistenceComponents* persistenceComponents;
 
-- (id)knightWithExternalQuest;
+- (id)rootViewController;
+
+- (id)signUpViewController;
+
+- (id)storeViewController;
 
 @end
 ```
+
+
 
 Now we implement it as follows:
 
