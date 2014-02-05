@@ -63,7 +63,7 @@ Knight* knight = [(MiddleAgesAssembly*) factory basicKnight]; //Code-completion 
 
 And we're done!
 
-<br/><br/><br/>
+<br/>
 
 ##More Details
 
