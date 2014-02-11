@@ -1,3 +1,5 @@
+<br/><br/>
+
 ## Legal
 
 All of Typhoon is Licensed under Apache v2.0. By contributing to Typhoon you agree: 
