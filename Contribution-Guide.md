@@ -1,9 +1,9 @@
 # Legal
 
-* All of Typhoon is Licensed under Apache v2.0
-* By contributing to Typhoon you agree: 
-* * To license the work under Apache v2.0
-* * That you have the right to assign this license - this is your original work, or you have permission from the owners to contribute.  
+All of Typhoon is Licensed under Apache v2.0. By contributing to Typhoon you agree: 
+
+* To license the work under Apache v2.0
+* That you have the right to assign this license - this is your original work, or you have permission from the owners to contribute.  
 
 
 ## Dependencies
