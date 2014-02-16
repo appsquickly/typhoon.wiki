@@ -208,7 +208,7 @@ Once the initial condition has been set, you can perform extra assertions or log
     
     [TyphoonTestUtils waitForCondition:^BOOL
     {
-        typhoon_asynch_condition(receivedReport != nil);
+        return receivedReport != nil;
     } andPerformTests^
     {
         //Use any kind of matchers that you like here - standard OCUnit, OCHamcrest, Kiwi, Expecta, etc. 
@@ -231,7 +231,7 @@ You can override the default time-out (of seven seconds) using the following:
     
     [TyphoonTestUtils wait:2 secondsForCondition:^BOOL
     {
-        typhoon_asynch_condition(receivedReport != nil);
+        return receivedReport != nil;
     } andPerformTests^
     {
         //Tests 
