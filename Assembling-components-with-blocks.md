@@ -229,43 +229,6 @@ Sometimes its necessary to have a component that creates other components. For e
 <br/><br/>
 
 
-#Resolving Components from the DI Container (More Examples)
-
-Typhoon is different from other DI containers, in that it allows you to use the assembly interface that you defined above to resolve components. This means you can use your IDE tools to rename methods, provide code-completion and all of the features you would normally expect!
-
-```objective-c
-TyphoonComponentFactory* factory = [TyphoonBlockComponentFactory factoryWithAssembly:
-    [MiddleAgesAssembly assembly]];
-[factory makeDefault];
-```
-
-The container will introspect on the definitions declared in the assembly and use the information to assemble singleton or prototype instances when required. 
-<br/>
-
-##So now just use a component as follows
-
-. . . method invocations that you send to it will be resolved as requests for components from the container. 
-
-```objective-c
-MiddleAgesAssembly* assembly = [TyphoonAssembly defaultAssembly];
-Knight* knight = [assembly basicKnight]; //Built by Typhoon according to the recipe provided!
-```
-
-Or, if you're using more than one DI container, you can cast a TyphoonBlockComponentFactory factory to type TyphoonAssembly too. 
-
-```objective-c
-TyphoonBlockComponentFactory* factory;
-MiddleAgesAssembly* assembly = (MiddleAgesAssembly*) factory;
-Knight* knight = [assembly basicKnight]; //Built by Typhoon according to the recipe provided!
-```
-
-Using the interface from the assembly that was defined above gives compile-time checking on component names. For example, if you refactor the name of a component in the assembly, your IDE will also rename the use of the method during resolution. 
-
-* Some additional ways to resolve components are described in: [[Using-assembled-components]]
-
-<br/>
-<br/>
-
 # Modularization of Assemblies
 
 Let's say we have an assembly where some of the components will conform to a protocol. At at run-time concrete realization of these protocols will be different depending on, for example, Production vs Test environments. 
@@ -405,8 +368,9 @@ StoreViewController* viewController = [(UIAssembly*) factory storeViewController
 
 #Where to now?
 
-* See: [[Configuration-Management-&-Testing]] for examples of injecting values from a configuration file. 
+* Additional ways to resolve components are described in: [[Using-assembled-components]]
 * Check out [[Autowiring]]
+* See: [[Configuration-Management-&-Testing]] 
 * Try the <a href="https://github.com/jasperblues/Typhoon-example">sample application</a>.
 * Read the <a href="http://www.typhoonframework.org/docs/latest/api/index.html">API Docs</a>.
 
