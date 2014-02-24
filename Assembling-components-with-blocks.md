@@ -177,9 +177,8 @@ Injection can be done by reference. This is useful in the common requirement you
 
 Injection can be done by value. 
 
-An object instance can be provided (with auto-boxing for primitives). 
-
-Alternative, a text-representation can be provided. The container will look up the required class or primitive type and do a type conversion from the string-value at run-time. It's easy to register your own additional converters.This makes it possible to have components configured for eg "Test" vs. "Production" scenarios and provides a good compromise between pure unit testing and integration testing. You can also define properties files for different environments, as discussed in: [[Configuration-Management-&-Testing]]. This is useful when using PropetyPlaceHolder configuration. 
+* An object instance can be provided (with auto-boxing for primitives). 
+* Alternatively, a text-representation can be provided. The container will look up the required class or primitive type and do a type conversion from the string-value at run-time. It's easy to register your own additional converters.
 
 **Examples:**
 
