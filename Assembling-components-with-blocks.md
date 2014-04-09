@@ -1,5 +1,11 @@
 **Block Assembly** | [Xml Assembly](Assembling-Components-in-XML) | [[Autowiring]] | [[Using-assembled-components]] | [[Incorporating]] | [[Configuration-Management-&-Testing]] 
 
+#News
+
+We will be releasing Typhoon 2.0 in the coming weeks, whereupon we will archive this document. Typhoon 2.0 includes some minor changes to the block-style assembly - making it more compact and adding powerful new features. 
+
+If you wish to try Typhoon 2.0 features, please use the code in master. Otherwise checkout a 1.x tag from github or resolve from CocoaPods. 
+
 #Quick Start
 
 Setting up a Dependency Injection container couldn't be more easy. 
