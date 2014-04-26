@@ -70,6 +70,22 @@ As an alternative to declaring the property injection methods in the assembly, i
   
 <br/>
 
+###Method Injection
+
+```objective-c
+- (id)knightWithMethodInjection
+{
+    return [TyphoonDefinition withClass:[Knight class] configuration:^(TyphoonDefinition *definition) {
+        [definition injectMethod:@selector(setQuest:andDamselsRescued:) parameters:^(TyphoonMethod *method) {
+            [method injectParameterWith:[self defaultQuest]];
+            [method injectParameterWith:@321];
+        }];
+    }];
+}
+```
+
+<br/>
+
 
 ###Injection with Run-time Arguments
 
