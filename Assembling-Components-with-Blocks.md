@@ -16,6 +16,23 @@
 
 <br/>
 
+All injections are defined within one or more TyphoonAssembly sub-classes.
+
+```objective-c
+@interface MiddleAgesAssembly : TyphoonAssembly
+
+- (id)firstComponent
+
+- (id)anotherComponent;
+
+//etc. . . 
+
+@end
+```
+
+
+
+
 #Initializer / Class Method Injection
 
 Injections can be specified as arguments to an initializer or class method. 
