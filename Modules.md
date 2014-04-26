@@ -1,0 +1,119 @@
+# Modularization of Assemblies
+
+Typhoon allows you to group related components together under a TyphoonAssembly sub-class. This allows you provide a different assembly for different scenarios, for example one for deployment, and one for integration testing. 
+
+###When grouping components into modularized assemblies: 
+
+* You can extract an interface or protocol containing the public component or components to be produced by this assembly. (The internal details need not be exposed). 
+* Its possible to sub-class and override one or two components in an existing assembly. This is useful for integration testing, which can be a low-cost way to get high test coverage, however sometimes it can be difficult to put the system into the required state. NB: <a href="http://www.typhoonframework.org/docs/latest/api/interface_typhoon_patcher.html">TyphoonPatcher</a> also helps with this). 
+
+###To modularize assemblies
+
+We create an assembly that’s going to use the interface from another assembly
+
+```objective-c
+@interface UIAssembly : TyphoonAssembly
+
+//Typhoon will fill these in at runtime
+@property(nonatomic, strong, readonly) NetworkComponents* networkComponents;
+@property(nonatomic, strong, readonly) PersistenceComponents* persistenceComponents;
+
+- (id)rootViewController;
+
+- (id)signUpViewController;
+
+- (id)storeViewController;
+
+@end
+```
+
+```objective-c
+@implementation UIAssembly
+
+
+- (id)rootViewController
+{
+    return [TyphoonDefinition withClass:[RootViewController class] configuration:^(TyphoonDefinition* definition)
+    {
+        definition.scope = TyphoonScopeSingleton;
+    }];
+}
+
+
+- (id)signUpViewController
+{
+    return [TyphoonDefinition withClass:[SignUpViewController class] configuration:^(TyphoonInitializer* initializer)
+    {        
+        [definition injectProperty:@selector(client) with:[_networkComponents signUpClient]];
+    }];
+}
+
+- (id)storeViewController
+{
+    //etc. . . 
+}
+
+@end
+```
+
+
+Now we provide a realization of these components as follows: 
+
+```objective-c
+@implementation NetworkComponents
+
+
+- (id)signUpClient
+{
+    return [TyphoonDefinition withClass:[SignUpClientDefaultImpl class] configuration:^(TyphoonDefinition* definition)
+    {
+        definition.parent = [self abstractClient];
+    }];
+}
+
+- (id)storeClient
+{
+    return [TyphoonDefinition withClass:[StoreClientDefaultImpl class] configuration:^(TyphoonDefinition* definition)
+    {
+        definition.parent = [self abstractClient];
+        [definition injectProperty:@selector(storeDao) withDefinition:[_persistenceComponents storeDao]];
+    }];
+}
+
+
+- (id)abstractClient
+{
+    return [TyphoonDefinition withClass:[ClientBase class] configuration:^(TyphoonDefinition* definition)
+    {
+        [definition injectProperty:@selector(serviceUrl) with:[NSURL URLWithString:@"https://service.company.net"]];
+        [definition injectProperty:@selector(networkMonitor) with:([self internetMonitor])];
+        [definition injectProperty:@selector(allowInvalidSSLCertificates) with:@(YES)];
+        [definition injectProperty:@selector(logRequests) with:@(YES)];
+        [definition injectProperty:@selector(logResponses) with:@(YES)];
+    }];
+}
+
+
+- (id)networkMonitor
+{
+    return [TyphoonDefinition withClass:[Reachability class] initialization:^(TyphoonInitializer* initializer)
+    {
+        initializer.selector = @selector(reachabilityForInternetConnection);
+    }];
+}
+
+
+@end
+```
+
+Now we can create a container as follows: 
+
+```objective-c
+TyphoonComponentFactory* factory = [[TyphoonBlockComponentFactory alloc] initWithAssemblies:@[
+        [UIAssembly assembly],
+        [NetworkComponents assembly],
+        [PersistenceComponents assembly]
+    ]];
+  
+SignUpViewController* viewController = [(UIAssembly*) factory signUpViewController];
+```
