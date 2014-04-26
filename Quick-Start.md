@@ -58,7 +58,7 @@ And we're done!
 
 #User Guide
 
-* **Assembling Components** 
+* [Assembling Components](Assembling-components-with-Blocks) 
 * [[Autowiring]] 
 * [Obtaining Built Components](Using-assembled-components) 
 * [Installing](Installing) 
