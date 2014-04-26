@@ -16,7 +16,7 @@
 
 <br/>
 
-###Initializer / Class Method Injection
+#Initializer / Class Method Injection
 
 Injections can be specified as arguments to an initializer or class method. 
 
@@ -42,7 +42,7 @@ Injections can be specified as arguments to an initializer or class method.
 ```
 <br/>
 
-###Property Injection
+#Property Injection
 
 ```objective-c
 - (id)cavalryMan
@@ -57,7 +57,7 @@ Injections can be specified as arguments to an initializer or class method.
 <br/>
 
 
-###Method Injection
+#Method Injection
 
 Besides properties, methods with one or more parameters can be injected. 
 
@@ -103,7 +103,7 @@ As an alternative to declaring the property injection methods in the assembly, i
 
 
 
-###Injection with Run-time Arguments
+#Injection with Run-time Arguments
 
 We can use the assembly interface to pass in run-time arguments, as follows: 
 
@@ -131,7 +131,7 @@ Knight* knight = [_assembly knightWithDamselsRescued:@(12)];
 
 <br/>
 
-##Injecting Collections
+#Injecting Collections
 
 Typhoon will inject collections - NSArray, NSSet, NSDictionary and their mutable counterparts using the following special treatment: 
 
@@ -162,7 +162,7 @@ Example:
 }
 ```
 
-##Injecting objects produced by other components
+#Injecting objects produced by other components
 
 Sometimes its necessary to have a component that creates other components. For example a legacy singleton that produces objects you'd like to inject into other classes in your app. 
 
@@ -204,7 +204,7 @@ We can also register in the assembly an object that is produced by another compo
 
 <br/>
 
-### Circular Dependencies
+#Circular Dependencies
 
 Sometimes you wish to define components that depend on each other. For example a ViewController that is injected with a view, and a View that is injected with the ViewController as a delegate. 
 
