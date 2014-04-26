@@ -1,13 +1,11 @@
-# Modularization of Assemblies
-
 Typhoon allows you to group related components together under a TyphoonAssembly sub-class. This allows you provide a different assembly for different scenarios, for example one for deployment, and one for integration testing. 
 
-###When grouping components into modularized assemblies: 
+###Why?: 
 
 * You can extract an interface or protocol containing the public component or components to be produced by this assembly. (The internal details need not be exposed). 
 * Its possible to sub-class and override one or two components in an existing assembly. This is useful for integration testing, which can be a low-cost way to get high test coverage, however sometimes it can be difficult to put the system into the required state. NB: <a href="http://www.typhoonframework.org/docs/latest/api/interface_typhoon_patcher.html">TyphoonPatcher</a> also helps with this). 
 
-###To modularize assemblies
+###To modularize assemblies . . . 
 
 We create an assembly that’s going to use the interface from another assembly
 
