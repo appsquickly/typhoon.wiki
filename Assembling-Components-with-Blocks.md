@@ -3,30 +3,7 @@
 
 # Docs are being edited for 2.0 release, please come back in an hour or two. 
 
-#Quick Start
-
-Setting up a Dependency Injection container couldn't be more easy. 
-
-First, create a sub-class of TyphoonAssembly as follows:
-
-
-```objective-c
-@interface MiddleAgesAssembly : TyphoonAssembly
-
-- (id)basicKnight;
-
-- (id)cavalryMan;
-
-- (id)defaultQuest;
-
-@end
-```
-
-Add the method names in the header. This will allow compile-time checking and IDE code-completion. Now simply define the components: 
-
-<br/>
-
-###Perform an Initializer Injection
+###Property Injection
 
 ```objective-c
 
@@ -48,26 +25,7 @@ Add the method names in the header. This will allow compile-time checking and ID
 }
 
 ```
-
-###Resolve the component from the container as follows: 
-
-```objective-c
-TyphoonComponentFactory* factory = [[TyphoonBlockComponentFactory alloc] initWithAssemblies:@[
-    [MiddleAgesAssembly assembly]
-]];
-  
-Knight* knight = [(MiddleAgesAssembly*) factory basicKnight]; //Code-completion + no 'magic strings'
-```
-
 <br/>
-
-And we're done!
-
-<br/>
-
-
-##More Details
-
 
 ###Property Injection
 
