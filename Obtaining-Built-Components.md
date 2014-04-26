@@ -12,21 +12,28 @@ Built components can be obtained from Typhoon in the following ways:
 
 **When bootstrapping your application:**
 
+For iOS and OSX applications, Typhoon is usually boot-strapped within the AppDelegate. We can obtain the first built-
+
 Any of your TyphoonAssembly sub-classes, can pose in front of the TyphoonComponentFactory in order to resolve components. 
 
 ```objective-c
-TyphoonComponentFactory* factory = [[TyphoonBlockComponentFactory alloc] initWithAssemblies:@[
+TyphoonBlockComponentFactory* factory = [[TyphoonBlockComponentFactory alloc] initWithAssemblies:@[
         [MYAssembly assembly],
         [MYNetworkComponents assembly],
         [MYPersistenceComponents assembly]
     ]];
 
 Knight* knight = [(MyAssembly*) factory basicKnight];
+//or this. . . 
+MyAssembly* assembly = [factory asAssembly];
+Knight* anotherKnight = [assembly basicKnight];
 ```
 
-**When you've injected the assembly into another class**
+We can resolve further components from the factory above, however we'll typically proceed from one object graph to another, by injecting the assembly . . . 
 
-By injecting an assembly on an object, we can proceed from one object graph to another. 
+**After boot-stropping your application**
+
+By injecting an assembly on an object, we can proceed from one object-graph to another. 
 
 In your TyphoonAssembly sub-class:
 
@@ -39,8 +46,11 @@ And now, somewhere in your app:
 ```objective-c
 SignUpViewController* controller = [self.assembly signUpViewController];
 //or perhaps with arguments
-WelcomeViewController* welcomeViewController = [_assembly welcomeViewControllerWithUser:user];
+WelcomeViewController* welcomeViewController = [self.assembly welcomeViewControllerWithUser:user];
 ```
+
+When you specify that one of your assemblies should be injected, we're actually injecting the TyphoonComponentFactory. As we've seen above, any of your TyphoonAssembly sub-classes can pose in front of the TyphoonComponentFactory, in order to make it easy to resolve components. 
+
 <br/>
 <br/>
 
