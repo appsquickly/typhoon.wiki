@@ -1,4 +1,4 @@
-[Assembling Components](Assembling Components with Blocks) | [[Injection-Types]] | [[Modules]] | [[Scopes]] | **Obtaining-Built-Components** | [Integration Testing](Integration Testing) 
+[Assembling Components](Assembling Components with Blocks) | [What can be Injected](Injection-Types) | [[Modules]] | [[Scopes]] | **Obtaining-Built-Components** | [Integration Testing](Integration Testing) 
 
 Built components can be obtained from Typhoon in the following ways: 
 
