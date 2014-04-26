@@ -12,6 +12,8 @@ Built components can be obtained from Typhoon in the following ways:
 
 **When bootstrapping your application:**
 
+Any of your TyphoonAssembly sub-classes, can pose in front of the TyphoonComponentFactory in order to resolve components. 
+
 ```objective-c
 TyphoonComponentFactory* factory = [[TyphoonBlockComponentFactory alloc] initWithAssemblies:@[
         [MYAssembly assembly],
@@ -22,10 +24,20 @@ TyphoonComponentFactory* factory = [[TyphoonBlockComponentFactory alloc] initWit
 Knight* knight = [(MyAssembly*) factory basicKnight];
 ```
 
-**When you've injected the assembly into another class, in order to proceed from one object-graph to another:**
+**When you've injected the assembly into another class**
+
+By injecting an assembly on an object, we can proceed from one object graph to another. 
+
+In your TyphoonAssembly sub-class:
 
 ```objective-c
-SignUpViewController* controller = [_assembly signUpViewController];
+[definition injectProperty:@selector(assembly) with:self];
+```
+
+And now, somewhere in your app:
+
+```objective-c
+SignUpViewController* controller = [self.assembly signUpViewController];
 //or perhaps with arguments
 WelcomeViewController* welcomeViewController = [_assembly welcomeViewControllerWithUser:user];
 ```
