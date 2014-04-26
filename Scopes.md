@@ -1,4 +1,4 @@
-[Types of Injections](Assembling Components with Blocks) | [[Injection-Types]] | [[Modules]] | **Scopes** | [Obtaining Built Components](Obtaining-Built-Components) | [Integration Testing](Integration Testing) 
+[Types of Injections](Assembling Components with Blocks) | [What can be Injected](Injection-Types) | [[Modules]] | **Scopes** | [Obtaining Built Components](Obtaining-Built-Components) | [Integration Testing](Integration Testing) 
 
 Typhoon provides the following scopes: 
 
