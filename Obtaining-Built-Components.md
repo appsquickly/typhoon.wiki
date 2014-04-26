@@ -68,7 +68,7 @@ Knight* knight = ...
 
 #Using the TyphoonComponentFactory API
 
-Your assembly classes are actually posing in front of a TyphoonComponentFactory, using the dynamic nature of Objective-C / Aspect Oriented Programming. Its possible, though generally not necessary to fall back to the TyphoonComponentFactory API directly: 
+Normally it should be enough to have your TyphoonAssembly class's interface pose in front of the TyphoonComponentFactory. Its also possible, to fall back to the TyphoonComponentFactory API directly: 
 
 
 ### Resolving by key
