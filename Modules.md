@@ -1,3 +1,5 @@
+[Assembling Components](Assembling Components with Blocks) | [[Injection-Types]] | **Modules** | [[Scopes]] | [Obtaining Built Components](Obtaining-Built-Components) | [Integration Testing](Integration Testing) 
+
 Typhoon allows you to group related components together under a TyphoonAssembly sub-class. This allows you provide a different assembly for different scenarios, for example one for deployment, and one for integration testing. 
 
 ###Why?
