@@ -1,4 +1,4 @@
-**Assembling Components** | [Injection Types](Injection-Types) | | [[Modules]] | [[Scopes]] | [Obtaining Built Components](Using-assembled-components) | [Integration Testing](Integration Testing) 
+**Assembling Components** | [Injection Types](Injection-Types) | | [[Modules]] | [[Scopes]] | [Obtaining Built Components](Obtaining-Built-Components) | [Integration Testing](Integration Testing) 
 
 
 # Docs are being edited for 2.0 release, please come back in an hour or two. 
