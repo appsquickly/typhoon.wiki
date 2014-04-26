@@ -6,7 +6,7 @@ An application is assembled in the following ways:
 * By injecting simple objects and primitive values, in order to perform ***configuration***
 * By injecting the assembly itself, in order to proceed from one object-graph to another. 
 
-#Injecting other Components
+#Injecting Other Components From the Assembly
 
 Typhoon can be used for injecting built components, in the following two ways: 
 
@@ -45,7 +45,7 @@ Injection can be done by reference. This is useful in the common requirement you
 <br/>
 
 
-#Configuration
+#Injecting Configuration
 
 Besides injecting other build objects, Typhoon can perform configuration by injecting simple objects and primitive values. 
 
