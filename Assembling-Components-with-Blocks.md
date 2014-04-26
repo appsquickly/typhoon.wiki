@@ -3,9 +3,9 @@
 **This section describes:**
 
 
-* [Initializer Injection](#Initializer Injection)
-* [Property Injection](#Property Injection)
-* [Method Injection](#Method Injection)
+* Initializer Injection
+* Property Injection
+* Method Injection
 * Injections with run-time arguments
 * Injecting objects produced by other components
 * Injecting collections
