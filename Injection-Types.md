@@ -86,4 +86,67 @@ Besides injecting other build objects, Typhoon can perform configuration by inje
 
 ##Typhoon Config
 
+Configuration information can also be extracted into a properties file that can be stored locally or resolved dynamically. 
+
+####Create a properties file with the values, as follows: 
+
+```yaml
+
+#for primitive values just write the property value
+damsels.rescued=12
+hasHorseWillTravel=no
+
+#for object instances, declare the required type:
+service.url=NSURL(http://my.backend.net/service-gateway)
+```
+
+####Attach your properties as follows:
+
+**At run-time:**
+
+```objective-c
+TyphoonPropertyPlaceholderConfigurer* configurer = [TyphoonPropertyPlaceholderConfigurer configurer];
+[configurer usePropertyStyleResource:[TyphoonBundleResource withName:@"SomeProperties.properties"]];
+[factory attachPostProcessor:configurer];
+```
+
+**At build-time**
+
+```objective-c
+- (id)propertyPlaceHolderConfigurer
+{
+    return [TyphoonDefinition propertyPlaceholderWithResource:[TyphoonBundleResource withName:@"SomeProperties.properties"]];
+}
+```
+
+. . And now reference a value as follows: 
+
+```objective-c
+[definition injectProperty:@selector(serviceUrl) with:TyphoonConfig(@"service.url")
+
+
+In the properties file above, we declare the required type and define will convert our value for us. Typhoon contains pre-built type converters, or you can register your own, as follows: 
+
+Create a class that conforms to the following: 
+```objective-c
+@protocol TyphoonTypeConverter <NSObject>
+
+- (id)supportedType;
+
+- (id)convert:(NSString*)stringValue;
+
+@end
+```
+
+. . . And then register it with the container as follows:
+
+```objective-c
+- (id)myTypeConverter
+{
+    //Will participate as a type converter as it conforms to the required protocol. 
+    return [TyphoonDefinition withClass:[YourConverterClass class]];
+}
+```
+
+
 
