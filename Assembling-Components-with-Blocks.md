@@ -157,7 +157,7 @@ Example:
 }
 ```
 
-##Using another component as a Factory
+##Injecting objects produced by other components
 
 Sometimes its necessary to have a component that creates other components. For example a legacy singleton that produces objects you'd like to inject into other classes in your app. 
 
@@ -172,11 +172,11 @@ Sometimes its necessary to have a component that creates other components. For e
     return [TyphoonDefinition withClass:[Knight class] configuration:^(TyphoonDefinition* definition)
     {
         [definition injectProperty:@selector(weapon) with:[[self swordFactory] property:@selector(blueSword)];
-        [definition injectProperty:@selector(weapon) with:[[self swordFactory] property:@selector(blueSword)];
+        [definition injectProperty:@selector(weapon) with:[[self swordFactory] keyPath:@"shop.dailySpecial"];
     }
 }
 ```
-**see also:** <a href="http://www.typhoonframework.org/docs/latest/api/interface_typhoon_definition.html#aaf3d2e62477e0999b79f0f062d01a1e9">TyphoonDefinition's factory property, as an alternative</a>
+**see also:** <a href="http://www.typhoonframework.org/docs/latest/api/interface_typhoon_definition.html#aaf3d2e62477e0999b79f0f062d01a1e9">TyphoonDefinition.factory, the 1.x approach</a>
 
 <br/>
 
