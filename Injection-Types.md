@@ -44,9 +44,27 @@ Injection can be done by reference. This is useful in the common requirement you
 <br/>
 <br/>
 
-### Injecting the Assembly or TyphoonComponentFactory itself
+###Injecting the Assembly
 
+The assembly itself can be injected. This is useful in order to proceed from one object-graph to another, for example, loading a new view controller to proceed to from the existing one. 
 
+```objective-c
+- (id)rootController
+{
+    return [TyphoonDefinition withClass:[RootViewController class] configuration:^(TyphoonDefinition* definition)
+    {
+        [definition injectProperty:@selector(assembly)];
+    }];
+}
+```
+
+The assembly can be injected either by type, as shown above, or explicitly: 
+
+```objective-c
+[definition injectProperty:@selector(assembly) with:self];
+```
+
+. . similarly, the assembly can be injected into initializers, properties or methods. 
 
 #Configuration
 
