@@ -1,5 +1,46 @@
 #Supported Test Frameworks
 
+At the code-level (not opposed to an applications functional interface) we can perform two kinds of testing: 
+
+* Unit Tests - this means testing a class in isolation from it's dependencies using test-doubles such as mocks or stubs. 
+* Integration Tests - this means testing a class using real dependencies. 
+
+The value of unit tests has been recognized in the software community for a long time. Recently, there's been a resurgence of interest in integration testing. (Example, Ruby on Rails founder David Heinemeier Hansson recently blogged about this). In very short summary the value of each kind of testing is as follows: 
+
+**Unit Tests Advantages:**
+
+* Provide very good failure isolation
+* Ensure each component is fit-for-purpose before integrating
+* Fast
+
+**Unit Test Disadvantages:**
+
+* Encourage glass-box testing as opposed to black-box testing. (ie mocks make it necessary to know what's going on **inside** a class, in order to test the **external** interface. 
+* Can be costly to set up or support changes. 
+
+**Integration Test Advantages:**
+
+* Bang-for-your-buck: A small investment can provide very high test coverage
+* Ensures components are working **together** as they were intended
+* Encourages **black-box** style testing. Its not necessary to know what's going on inside a class. Just what's necessary to exercise the external API. 
+
+**Integration Test Disadvantages:**
+
+* Indicate only *that* there was a failure, and not *where* there was a failure. 
+* Can be slow. 
+* Can have real effects that need to be rolled back.
+* Can be difficult to put the system into the required state.  
+
+The Dependency Injection design pattern is not only useful for unit testing, it provides a very powerful way to perform integration testing. Because an application's configuration is encapsulated in the assembly, its possible to replace **just one or two** components in order to support an integration test. . . swapping out the user manager to provide a test account, for example. 
+
+This section describes integration testing with Typhoon, specifically: 
+
+* Supported test frameworks (the short answer is any ;) )
+* Patching out components
+* Asynchronous testing. 
+
+#Supported Test Frameworks
+
 Typhoon works with whatever test runners, matching libraries, and mocking libraries you like to use. Here's an example of using Typhoon with OCUnit: 
 
 ```objective-c
