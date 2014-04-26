@@ -1,5 +1,15 @@
 **Types of Injections** | [What can be Injected](Injection-Types) | [[Modules]] | [[Scopes]] | [Obtaining Built Components](Obtaining-Built-Components) | [Integration Testing](Integration Testing) 
 
+This section describes: 
+
+* Initializer Injection
+* Property Injection
+* Method Injection
+* Injections with run-time arguments
+* Injecting objects produced by other components
+* Injecting collections
+* Circular dependencies
+
 ###Initializer Injection
 
 ```objective-c
