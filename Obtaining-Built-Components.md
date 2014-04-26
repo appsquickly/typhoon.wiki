@@ -70,7 +70,7 @@ NSArray* quests = [componentFactory allComponentsForType:@protocol(Quest)];
 <br/>
 
 
-### Making a component factory the default
+#Making a component factory the default
 
 Its possible to save a static instance of a TyphoonComponentFactory as the default (it can be cast to any assembly interface). This is useful when integrating Typhoon into legacy applications.  
 
