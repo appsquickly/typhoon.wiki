@@ -115,9 +115,47 @@ We can use the assembly interface to pass in run-time arguments, as follows:
 }
 ```
 
+And now pass the runtime arguments as follows: 
+
+```objective-c
+Knight* knight = [_assembly knightWithDamselsRescued:@(12)];
+```
+
+. . the static dependencies will be pre-wired. 
+
 **See also:** [[Factory providers]]. As an alternative to using the assembly interface, Typhoon can create an implementation of a protocol that you define. 
 
 <br/>
+
+##Injecting Collections
+
+Typhoon will inject collections - NSArray, NSSet, NSDictionary and their mutable counterparts using the following special treatment: 
+
+* References to other TyphoonDefinitions are resolved to the built components. 
+* References to the TyphoonAssembly or collaborating assemblies are resolved to the TyphoonComponentFactory. 
+
+Example: 
+
+```objective-c
+- (id)knightWithCollections
+{
+    return [TyphoonDefinition withClass:[CavalryMan class] configuration:^(TyphoonDefinition *definition) {
+        [definition useInitializer:@selector(initWithQuest:) parameters:^(TyphoonMethod *initializer) {
+            [initializer injectParameterWith:[self defaultQuest]];
+        }];
+
+        [definition injectProperty:@selector(favoriteDamsels) with:@[
+            @"Mary",
+            @"Mary"
+        ]];
+        [definition injectProperty:@selector(friends) with:[NSSet setWithObjects:[self knight], [self anotherKnight], nil]];
+        [definition injectProperty:@selector(friendsDictionary) with:@{
+            @"knight" : [self knight],
+            @"anotherKnight" : [self anotherKnight]
+        }];
+    }];
+}
+```
 
 ##Using another component as a Factory
 
