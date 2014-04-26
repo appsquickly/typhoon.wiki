@@ -9,7 +9,7 @@
 * Property Injection
 * Method Injection
 * Injections with run-time arguments
-* Injecting objects produced by other components
+* Factory Components (injecting something produced by another component)
 * Injecting collections
 * Circular dependencies
 
