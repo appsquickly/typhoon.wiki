@@ -17,3 +17,14 @@ Indicates that Typhoon should retain the instance that exists for as long as the
 ##TyphoonScopeWeakSingleton
 
 Indicates that a shared instance should be created as long as necessary. When your application's classes stop referencing this component it will be deallocated until needed again. 
+
+#Setting Scope for a Component:
+
+```objective-c
+- (id)rootController
+{
+    return [TyphoonDefinition withClass:[RootViewController class] configuration:^(TyphoonDefinition* definition)
+    {
+        definition.scope = TyphoonScopeSingleton;
+    }];
+}
