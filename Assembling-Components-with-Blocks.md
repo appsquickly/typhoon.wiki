@@ -5,7 +5,7 @@
 **In this section. . .**
 
 
-* Initializer Injection
+* Initializer / Class Method Injection
 * Property Injection
 * Method Injection
 * Injections with run-time arguments 
@@ -15,7 +15,9 @@
 
 <br/>
 
-###Initializer Injection
+###Initializer / Class Method Injection
+
+Injections can be specified as arguments to an initializer or class method. 
 
 ```objective-c
 
