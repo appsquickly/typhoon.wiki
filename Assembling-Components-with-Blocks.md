@@ -114,38 +114,6 @@ We can use the assembly interface to pass in run-time arguments, as follows:
 
 <br/>
 
-### Circular Dependencies
-
-Sometimes you wish to define components that depend on each other. For example a ViewController that is injected with a view, and a View that is injected with the ViewController as a delegate. 
-
-This is possible using property-style injection, but not for initializer injection. 
-
-![Circular Dependencies](http://www.appsquick.ly/circular-deps.png)
-
-<br/>
-<br/>
-
-
-```objective-c
-- (id)basicKnight
-{
-    return [TyphoonDefinition withClass:[Knight class] initialization:^(TyphoonInitializer* initializer)
-    {
-        initializer.selector = @selector(initWithQuest:);
-        [initializer injectWithDefinition:[self defaultQuest]];
-    } properties:^(TyphoonDefinition* definition)
-    {
-        [definition setScope:TyphoonScopeSingleton];
-    }];
-}
-```
-
-
-<br/><br/>
-
-
-<br/><br/>
-
 ##Using another component as a Factory
 
 Sometimes its necessary to have a component that creates other components. For example a legacy singleton that produces objects you'd like to inject into other classes in your app. 
@@ -169,3 +137,13 @@ Sometimes its necessary to have a component that creates other components. For e
     }];
 }
 ```
+
+### Circular Dependencies
+
+Sometimes you wish to define components that depend on each other. For example a ViewController that is injected with a view, and a View that is injected with the ViewController as a delegate. 
+
+Typhoon supports circular dependencies in properties. 
+
+
+<br/>
+
