@@ -1,6 +1,6 @@
 **Types of Injections** | [What can be Injected](Injection-Types) | [[Modules]] | [[Scopes]] | [Obtaining Built Components](Obtaining-Built-Components) | [Integration Testing](Integration Testing) 
 
-This section describes: 
+**This section describes:**
 
 * Initializer Injection
 * Property Injection
