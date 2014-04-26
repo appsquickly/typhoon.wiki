@@ -49,10 +49,6 @@ Add the method names in the header. This will allow compile-time checking and ID
 
 ```
 
-Notice how you get code-completion on the selector name, and components to be injected. So if you rename a class or method, those updates will show-up here too.  
-
-![Typhoon-appcode](http://www.appsquick.ly/Typhoon-appcode.png)
-
 ###Resolve the component from the container as follows: 
 
 ```objective-c
@@ -68,6 +64,11 @@ Knight* knight = [(MiddleAgesAssembly*) factory basicKnight]; //Code-completion 
 And we're done!
 
 <br/>
+
+Notice how you get code-completion on the selector name, and components to be injected. So if you rename a class or method, those updates will show-up here too.  
+
+![Typhoon-appcode](http://www.appsquick.ly/Typhoon-appcode.png)
+
 
 ##More Details
 
