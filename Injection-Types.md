@@ -55,7 +55,9 @@ Besides injecting other build objects, Typhoon can perform configuration by inje
 [definition injectProperty:@selector(serviceUrl) with:[NSURL URLWithString:@"http://www.myapp.com/service"]]; 
 ```
 
-###Using Auto-boxing to inject primitives
+###Using Auto-boxing / NSValue to inject primitives
+
+Most primitives can be injected using auto-boxing. C-style strings and structs can be injected as an NSValue, Typhoon will unpack the value onto the object instance. 
 
 ```objective-c
 [initializer injectParameterWith:@(NSPrivateQueueConcurrencyType)]; 
