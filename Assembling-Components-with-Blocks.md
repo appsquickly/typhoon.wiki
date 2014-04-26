@@ -19,7 +19,7 @@
 All injections are defined within one or more TyphoonAssembly sub-classes.
 
 ```objective-c
-@interface MiddleAgesAssembly : TyphoonAssembly
+@interface YourApplicationAssembly : TyphoonAssembly
 
 - (id)firstComponent
 
