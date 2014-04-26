@@ -1,3 +1,5 @@
+**Assembling Components** | **Injection-Types** | | [[Modules]] | [[Scopes]] | [Obtaining Built Components](Obtaining-Built-Components) | [Integration Testing](Integration Testing) 
+
 An application is assembled in the following ways: 
 
 * By linking collaborating classes together
