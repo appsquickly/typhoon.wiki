@@ -1,8 +1,8 @@
 Typhoon allows you to group related components together under a TyphoonAssembly sub-class. This allows you provide a different assembly for different scenarios, for example one for deployment, and one for integration testing. 
 
-###Why?: 
+###Why?
 
-* You can extract an interface or protocol containing the public component or components to be produced by this assembly. (The internal details need not be exposed). 
+* An assembly can expose an interface or protocol containing the public component(s) to be producedThe internal details need not be exposed. 
 * Its possible to sub-class and override one or two components in an existing assembly. This is useful for integration testing, which can be a low-cost way to get high test coverage, however sometimes it can be difficult to put the system into the required state. NB: <a href="http://www.typhoonframework.org/docs/latest/api/interface_typhoon_patcher.html">TyphoonPatcher</a> also helps with this). 
 
 ###To modularize assemblies . . . 
