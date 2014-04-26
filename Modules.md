@@ -55,7 +55,8 @@ We create an assembly that’s going to use the interface from another assembly
 ```
 
 
-Now we provide a realization of these components as follows: 
+###Define a collaborating assembly
+
 
 ```objective-c
 @implementation NetworkComponents
@@ -100,11 +101,12 @@ Now we provide a realization of these components as follows:
     }];
 }
 
-
 @end
 ```
 
-Now we can create a container as follows: 
+###Resolve the modules at runtime
+
+We could provide a different realization of the NetworkComponents or PersistenceComponents when we assemble our application at runtime. 
 
 ```objective-c
 TyphoonComponentFactory* factory = [[TyphoonBlockComponentFactory alloc] initWithAssemblies:@[
