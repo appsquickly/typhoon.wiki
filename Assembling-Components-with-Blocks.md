@@ -1,4 +1,4 @@
-**Assembling Components** | [Injection Types](Injection-Types) | | [[Modules]] | [[Scopes]] | [Obtaining Built Components](Obtaining-Built-Components) | [Integration Testing](Integration Testing) 
+**Assembling Components** | [Injection Types](Injection-Types) | [[Modules]] | [[Scopes]] | [Obtaining Built Components](Obtaining-Built-Components) | [Integration Testing](Integration Testing) 
 
 ###Initializer Injection
 
