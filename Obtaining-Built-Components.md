@@ -1,3 +1,10 @@
+Built components can be obtained from Typhoon in the following ways: 
+
+* Using a TyphoonAssembly sub-class's interface (default)
+* Instructing Typhoon to inject a pre-built object
+* Falling back to the TyphoonComponentFactory API
+* Obtaining an instance of the ***defaultFactory*** (not recommended for normal use)
+
 #Using the assembly interface
 
 **When bootstrapping your application:**
@@ -22,7 +29,7 @@ WelcomeViewController* welcomeViewController = [_assembly welcomeViewControllerW
 <br/>
 <br/>
 
-#Injecting properties on pre-allocated objects
+#Instructing Typhoon to Inject a Pre-obtained Instance
 
 The container allows injecting properties on a pre-allocated object, using pre-defined configurations in an assembly. This is useful when an object is created by external library. 
 
@@ -63,7 +70,7 @@ NSArray* quests = [componentFactory allComponentsForType:@protocol(Quest)];
 <br/>
 
 
-### Making a component factory the default 
+### Making a component factory the default
 
 Its possible to save a static instance of a TyphoonComponentFactory as the default (it can be cast to any assembly interface). This is useful when integrating Typhoon into legacy applications.  
 
