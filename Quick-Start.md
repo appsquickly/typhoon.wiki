@@ -1,5 +1,3 @@
-#Docs being updated for 2.0 release, please come back in an hour or two
-
 Setting up a Dependency Injection container couldn't be more easy. 
 
 First, create a sub-class of TyphoonAssembly as follows:
@@ -62,12 +60,12 @@ And we're done!
 
 #User Guide
 
-For more info. . . 
+* [Assembling Components](Assembling Components with Blocks) 
+* [[Injection-Types]] 
+* [[Modules]] 
+* [[Scopes]] 
+* [Obtaining Built Components](Obtaining-Built-Components) 
+* [Integration Testing](Integration Testing) 
 
-* [Assembling Components](Assembling-components-with-Blocks) 
-* [[Autowiring]] 
-* [Obtaining Built Components](Using-assembled-components) 
-* [Installing](Installing) 
-* [Configuration-Management-&-Testing](Configuration-Management-&-Testing) 
 
 <br/>
