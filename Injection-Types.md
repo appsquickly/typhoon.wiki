@@ -57,6 +57,14 @@ Besides injecting other build objects, Typhoon can perform configuration by inje
 
 ```objective-c
 [initializer injectParameterWith:@(NSPrivateQueueConcurrencyType)]; 
+[initializer injectParameterWith:@(INT_MAX)];
+[initializer injectParameterWith:@YES];
+[initializer injectParameterWith:[SomeClass class]];
+[initializer injectParameterWith:NSValueFromPrimitive(@selector(selectorValue))];
+const char *cString = "Hello Typhoon";
+[initializer injectParameterWith:NSValueFromPrimitive(cString)];
+[initializer injectParameterWith:[NSValue valueWithRange:NSMakeRange(10, 20)]];
+[initializer injectParameterWith:[NSValue valueWithPointer:primitiveStruct]];
 ```
 
 ##Typhoon Config
