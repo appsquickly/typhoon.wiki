@@ -167,19 +167,16 @@ Sometimes its necessary to have a component that creates other components. For e
     return [TyphoonDefinition withClass:[SwordFactory class]];
 }
 
-- (id)blueSword
+- (id)knightWithWeapons
 {
-    return [TyphoonDefinition withClass:[Sword class] initialization:^(TyphoonInitializer* initializer)
+    return [TyphoonDefinition withClass:[Knight class] configuration:^(TyphoonDefinition* definition)
     {
-        initializer.selector = @selector(swordWithSpecification:);
-        //Specify type, because Obj-c runtime doesn't provide type-introspection for initializers
-        [initializer injectParameterNamed:@"specification" withValueAsText:@"blue" requiredTypeOrNil:[NSString class]]; 
-    } properties:^(TyphoonDefinition* definition)
-    {
-        definition.factory = [self swordFactory];
-    }];
+        [definition injectProperty:@selector(weapon) with:[[self swordFactory] property:@selector(blueSword)];
+        [definition injectProperty:@selector(weapon) with:[[self swordFactory] property:@selector(blueSword)];
+    }
 }
 ```
+**see also:** <a href="http://www.typhoonframework.org/docs/latest/api/interface_typhoon_definition.html#aaf3d2e62477e0999b79f0f062d01a1e9">TyphoonDefinition's factory property, as an alternative</a>
 
 <br/>
 
