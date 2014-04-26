@@ -10,7 +10,7 @@
 * Method Injection
 * Injections with run-time arguments ***New in Typhoon 2.0!!***
 * Injecting collections
-* Factory Components (injecting something produced by another component)
+* Injecting objects produced by other components
 * Circular dependencies
 
 <br/>
