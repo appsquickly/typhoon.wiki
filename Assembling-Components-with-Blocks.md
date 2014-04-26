@@ -69,6 +69,8 @@ Notice how you get code-completion on the selector name, and components to be in
 
 ![Typhoon-appcode](http://www.appsquick.ly/Typhoon-appcode.png)
 
+<br/><br/>
+
 
 ##More Details
 
