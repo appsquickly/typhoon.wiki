@@ -3,6 +3,7 @@
 Built components can be obtained from Typhoon in the following ways: 
 
 * Using a TyphoonAssembly sub-class's interface (default)
+* Using TyphoonStoryBoard
 * Instructing Typhoon to inject a pre-built object
 * Falling back to the TyphoonComponentFactory API
 * Obtaining an instance of the ***defaultFactory*** (not recommended for normal use)
@@ -30,6 +31,29 @@ WelcomeViewController* welcomeViewController = [_assembly welcomeViewControllerW
 ```
 <br/>
 <br/>
+
+#TyphoonStoryBoard
+
+```objective-c
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
+{
+    NSString *storyboardName = ...
+    TyphoonComponentFactory *factory = ...
+
+    TyphoonStoryboard *storyboard = [TyphoonStoryboard storyboardWithName:storyboardName factory:factory bundle:nil];
+
+    self.window = ...
+    self.window.rootViewController = [storyboard instantiateInitialViewController];
+    [self.window makeKeyAndVisible];
+
+    return YES;
+}
+```
+Now all your viewControllers will be injected with properties (and methods) automatically (depending on ViewController's class)
+
+Optionally, you can specify which definition should be used for each viewController. For that, use 'typhoonKey' runtime attribute in storyboard. Otherwise the definition matching the controller class will be used. Example:
+
+![TyphoonStoryBoard](http://www.typhoonframework.org/typhoon-storyboard.png) 
 
 #Instructing Typhoon to Inject a Pre-obtained Instance
 
