@@ -65,11 +65,6 @@ And we're done!
 
 <br/>
 
-Notice how you get code-completion on the selector name, and components to be injected. So if you rename a class or method, those updates will show-up here too.  
-
-
-<br/><br/>
-
 
 ##More Details
 
