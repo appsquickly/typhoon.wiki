@@ -8,7 +8,7 @@
 * Initializer Injection
 * Property Injection
 * Method Injection
-* Injections with run-time arguments
+* Injections with run-time arguments ***New in Typhoon 2.0!!***
 * Injecting collections
 * Factory Components (injecting something produced by another component)
 * Circular dependencies
