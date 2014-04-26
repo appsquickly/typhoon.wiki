@@ -1,8 +1,6 @@
 [Assembling Components](Assembling Components with Blocks) | [[Injection-Types]] | [[Modules]] | [[Scopes]] | [Obtaining Built Components](Obtaining-Built-Components) | **Integration Testing**
 
-This section describes unit and integration testing with Typhoon. 
-
-##First, a discussion
+This section describes integration testing with Typhoon. First, a discussion: 
 
 At the code-level (as opposed to an applications functional interface) we can perform two kinds of testing: 
 
