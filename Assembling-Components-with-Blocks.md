@@ -2,7 +2,7 @@
 
 <br/>
 
-**This section describes:**
+**In this section. . . **
 
 
 * Initializer Injection
@@ -12,6 +12,8 @@
 * Injecting objects produced by other components
 * Injecting collections
 * Circular dependencies
+
+<br/>
 
 ###Initializer Injection
 
