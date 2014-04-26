@@ -75,7 +75,7 @@ Notice how you get code-completion on the selector name, and components to be in
 ##More Details
 
 
-###Injection can be done via a property setter: 
+###Property Injection
 
 * Properties can be injected by explicit reference, or by matching the required type. 
 
@@ -91,6 +91,23 @@ Notice how you get code-completion on the selector name, and components to be in
 ```
 <br/>
 
+###Injection with Run-time Arguments
+
+We can use the assembly interface to pass in run-time arguments, as follows: 
+
+```objective-c
+- (id)knightWithDamselsRescued:(NSNumber *)damselsRescued
+{
+    return [TyphoonDefinition withClass:[Knight class] configuration:^(TyphoonDefinition *definition) {
+        [definition useInitializer:@selector(initWithDamselsRescued:foo:) parameters:^(TyphoonMethod *initializer) {
+            [initializer injectParameterWith:damselsRescued];
+            [initializer injectParameterWith:[self knightWithFoobarKnightWithDamselsRescued:damselsRescued]];
+        }];
+    }];
+}
+```
+
+**See also:** [[TyphoonFactoryProvider]]
 
 <br/>
 
