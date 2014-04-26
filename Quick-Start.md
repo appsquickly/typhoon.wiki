@@ -54,12 +54,18 @@ Knight* knight = [(MiddleAgesAssembly*) factory basicKnight]; //Code-completion 
 
 <br/>
 
-And we're done!
+And we're done! 
+
+<br/>
 
 #User Guide
+
+For more info. . . 
 
 * [Assembling Components](Assembling-components-with-Blocks) 
 * [[Autowiring]] 
 * [Obtaining Built Components](Using-assembled-components) 
 * [Installing](Installing) 
 * [Configuration-Management-&-Testing](Configuration-Management-&-Testing) 
+
+<br/>
