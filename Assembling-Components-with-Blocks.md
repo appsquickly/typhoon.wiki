@@ -8,6 +8,7 @@
 * Initializer / Class Method Injection
 * Property Injection
 * Method Injection
+* Injection call-backs
 * Injections with run-time arguments 
 * Injecting collections
 * Injecting objects produced by other components
@@ -55,9 +56,27 @@ Injections can be specified as arguments to an initializer or class method.
 ```
 <br/>
 
-####Property injection call-backs: 
 
-Typhoon allows you to specify a method to be called before or after property injection. 
+###Method Injection
+
+Besides properties, methods with one or more parameters can be injected. 
+
+```objective-c
+- (id)knightWithMethodInjection
+{
+    return [TyphoonDefinition withClass:[Knight class] configuration:^(TyphoonDefinition *definition) {
+        [definition injectMethod:@selector(setQuest:andDamselsRescued:) parameters:^(TyphoonMethod *method) {
+            [method injectParameterWith:[self defaultQuest]];
+            [method injectParameterWith:@321];
+        }];
+    }];
+}
+```
+<br/>
+
+#Injection call-backs: 
+
+Typhoon allows you to specify a method to be called before or after property or method injections. 
 
 ```objective-c
 definition.beforeInjections = @selector(applyAppTheme)]; //Useful for 3rd party frameworks (otherwise just use init)
@@ -82,23 +101,6 @@ As an alternative to declaring the property injection methods in the assembly, i
   
 <br/>
 
-###Method Injection
-
-Besides properties, methods with one or more parameters can be injected. 
-
-```objective-c
-- (id)knightWithMethodInjection
-{
-    return [TyphoonDefinition withClass:[Knight class] configuration:^(TyphoonDefinition *definition) {
-        [definition injectMethod:@selector(setQuest:andDamselsRescued:) parameters:^(TyphoonMethod *method) {
-            [method injectParameterWith:[self defaultQuest]];
-            [method injectParameterWith:@321];
-        }];
-    }];
-}
-```
-
-<br/>
 
 
 ###Injection with Run-time Arguments
