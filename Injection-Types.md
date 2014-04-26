@@ -18,6 +18,7 @@ Injection can be done by matching the required-type, as follows:
         [definition injectProperty:@selector(quest)];
     }];
 } 
+```
 
 . . Typhoon will find the component that matches the required type. This type of short-hand is only available for properties. *(Objective-C run-time does not provide type information for ordinary methods). 
 
