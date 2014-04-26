@@ -1,3 +1,5 @@
+#Docs being updated for 2.0 release, please come back in an hour or two
+
 Setting up a Dependency Injection container couldn't be more easy. 
 
 First, create a sub-class of TyphoonAssembly as follows:
