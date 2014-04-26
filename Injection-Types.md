@@ -66,6 +66,8 @@ The assembly can be injected either by type, as shown above, or explicitly:
 
 . . similarly, the assembly can be injected into initializers, properties or methods. 
 
+**see also:** <a href="http://www.typhoonframework.org/docs/latest/api/protocol_typhoon_component_factory_aware-p.html">TyphoonComponentFactoryAware</a>
+
 #Configuration
 
 
