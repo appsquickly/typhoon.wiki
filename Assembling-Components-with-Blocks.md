@@ -133,6 +133,7 @@ Typhoon will inject collections - NSArray, NSSet, NSDictionary and their mutable
 
 * References to other TyphoonDefinitions are resolved to the built components. 
 * References to the TyphoonAssembly or collaborating assemblies are resolved to the TyphoonComponentFactory. 
+* Everything else is passed through as is. 
 
 Example: 
 
@@ -176,7 +177,26 @@ Sometimes its necessary to have a component that creates other components. For e
     }
 }
 ```
-**see also:** <a href="http://www.typhoonframework.org/docs/latest/api/interface_typhoon_definition.html#aaf3d2e62477e0999b79f0f062d01a1e9">TyphoonDefinition.factory, the 1.x approach</a>
+
+We can also register in the assembly an object that is produced by another component. Example: 
+
+```objective-c
+- (id)swordFactory
+{
+    return [TyphoonDefinition withClass:[SwordFactory class]];
+}
+
+- (id)blueSword
+{
+    return [TyphoonDefinition withClass:[Sword class] configuration:^(TyphoonDefinition *definition) {
+        [definition useInitializer:@selector(swordWithSpecification:) parameters:^(TyphoonMethod *initializer) {
+            initializer.selector = @selector(swordWithSpecification:);
+            [initializer injectParameter:@"specification" with:@"blue"];
+        }];
+        definition.factory = [self swordFactory];
+    }];
+}
+```
 
 <br/>
 
