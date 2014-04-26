@@ -138,7 +138,7 @@ Create a class that conforms to the following:
 <br/>
 <br/>
 
-#Injecting the Assembly
+#Injecting the Assembly Itself!
 
 The assembly itself can be injected. This is useful in order to proceed from one object-graph to another, for example, loading a new view controller to proceed to from the existing one. 
 
@@ -157,6 +157,13 @@ The assembly can be injected either by type, as shown above, or explicitly:
 ```objective-c
 [definition injectProperty:@selector(assembly) with:self];
 ```
+
+Injecting a collaborating assembly: (see [[Modules]])
+
+```objective-c
+[definition injectProperty:@selector(assembly) with:self.networkComponents];
+```
+
 
 . . similarly, the assembly can be injected into initializers, properties or methods. 
 
