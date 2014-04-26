@@ -138,6 +138,8 @@ Sometimes its necessary to have a component that creates other components. For e
 }
 ```
 
+<br/>
+
 ### Circular Dependencies
 
 Sometimes you wish to define components that depend on each other. For example a ViewController that is injected with a view, and a View that is injected with the ViewController as a delegate. 
