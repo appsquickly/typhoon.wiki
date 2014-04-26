@@ -84,6 +84,8 @@ As an alternative to declaring the property injection methods in the assembly, i
 
 ###Method Injection
 
+Besides properties, methods with one or more parameters can be injected. 
+
 ```objective-c
 - (id)knightWithMethodInjection
 {
