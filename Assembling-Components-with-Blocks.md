@@ -1,4 +1,4 @@
-**Types of Injections** | [Injection Types](Injection-Types) | [[Modules]] | [[Scopes]] | [Obtaining Built Components](Obtaining-Built-Components) | [Integration Testing](Integration Testing) 
+**Types of Injections** | [What can be Injected](Injection-Types) | [[Modules]] | [[Scopes]] | [Obtaining Built Components](Obtaining-Built-Components) | [Integration Testing](Integration Testing) 
 
 ###Initializer Injection
 
