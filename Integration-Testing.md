@@ -1,3 +1,5 @@
+[Assembling Components](Assembling Components with Blocks) | [[Injection-Types]] | [[Modules]] | [[Scopes]] | [Obtaining Built Components](Obtaining-Built-Components) | **Integration Testing**
+
 At the code-level (not opposed to an applications functional interface) we can perform two kinds of testing: 
 
 * Unit Tests - this means testing a class in isolation from it's dependencies using test-doubles such as mocks or stubs. 
