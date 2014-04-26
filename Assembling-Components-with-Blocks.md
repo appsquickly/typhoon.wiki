@@ -55,9 +55,7 @@
 
 ####Property injection call-backs: 
 
-The container provides a way to invoke a method before or after property injection, to ensure that the instance is in the required state before receiving collaborating classes. 
-
-For example, in the case of a RootViewController, you can assert that root controller's view is not nil, before injecting child view controllers. 
+Typhoon allows you to specify a method to be called before or after property injection. 
 
 ```objective-c
 definition.beforeInjections = @selector(applyAppTheme)]; //Useful for 3rd party frameworks (otherwise just use init)
