@@ -50,7 +50,6 @@ Injections can be specified as arguments to an initializer or class method.
     return [TyphoonDefinition withClass:[CavalryMan class] configuration:^(TyphoonDefinition *definition) {
         [definition injectProperty:@selector(quest) with:[self defaultQuest]];
         [definition injectProperty:@selector(damselsRescued) with:@(12)];
-        definition.scope = TyphoonScopeSingleton;
     }];
 }
 ```
