@@ -1,4 +1,4 @@
-[Assembling Components](Assembling Components with Blocks) | [What can be Injected](Injection-Types) | [[Modules]] | [[Scopes]] | [Obtaining Built Components](Obtaining-Built-Components) | **Integration Testing**
+[Types of Injections](Assembling Components with Blocks) | [What can be Injected](Injection-Types) | [[Modules]] | [[Scopes]] | [Obtaining Built Components](Obtaining-Built-Components) | **Integration Testing**
 
 This section describes integration testing with Typhoon. First, a discussion: 
 
