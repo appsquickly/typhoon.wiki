@@ -48,7 +48,8 @@ The container provides a way to invoke a method before or after property injecti
 For example, in the case of a RootViewController, you can assert that root controller's view is not nil, before injecting child view controllers. 
 
 ```objective-c
-[definition setAfterPropertyInjection:@selector(configureBeforeUse)];
+definition.beforeInjections = @selector(applyAppTheme)]; //Useful for 3rd party frameworks (otherwise just use init)
+definition.afterInjections = @selector(checkStateAfterBuilt)];
 ```
 <br/>
 
