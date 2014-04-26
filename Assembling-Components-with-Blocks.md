@@ -71,8 +71,6 @@ And we're done!
 
 ###Property Injection
 
-* Properties can be injected by explicit reference, or by matching the required type. 
-
 ```objective-c
 - (id)cavalryMan
 {
