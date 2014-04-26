@@ -123,11 +123,13 @@ TyphoonPropertyPlaceholderConfigurer* configurer = [TyphoonPropertyPlaceholderCo
 
 ```objective-c
 [definition injectProperty:@selector(serviceUrl) with:TyphoonConfig(@"service.url")
+```
 
 
 In the properties file above, we declare the required type and define will convert our value for us. Typhoon contains pre-built type converters, or you can register your own, as follows: 
 
 Create a class that conforms to the following: 
+
 ```objective-c
 @protocol TyphoonTypeConverter <NSObject>
 
