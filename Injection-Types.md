@@ -1,23 +1,24 @@
+#Injecting other Components
 
-
-##What can be injected? 
-
-In the above examples, you saw some different styles of dependency injection. 
+Typhoon can be used for injecting built components, in the following two ways: 
 
 ### By Type
 
-Injection can be done by matching the required-type. (Guice-style). For these simple cases auto-wiring is also a good option: [[Autowiring]]
+Injection can be done by matching the required-type. 
+
+**see also:** [[Autowiring]]
 
 ### By Reference
 
 Injection can be done by reference. This is useful in the common requirement you have multiple components matching the same class or protocol. The injection is done by referencing a method in the assembly. This allows you to easily change the name of components as your design evolves, without anything breaking. 
 
-### By Value
+*NB: Some other DI containers incorrectly assume that all objects of a given type will be configured the same way, requiring a lot of configuration when this is not the case. Typhoon, on the other hand, makes this easy).*
 
-Injection can be done by value. 
+#Injecting Objects by Value
 
-* An object instance can be provided (with auto-boxing for primitives). 
-* Alternatively, a text-representation can be provided. The container will look up the required class or primitive type and do a type conversion from the string-value at run-time. It's easy to register your own additional converters.
+Injecting other components is one half of assembling an application. The other is assembling simple objects and scalar values, in order to perform ***configuration***
+
+
 
 **Examples:**
 
