@@ -1,3 +1,8 @@
+An application is assembled in the following ways: 
+
+* By linking collaborating classes together
+* By injecting simple objects and primitive values, in order to perform ***configuration***
+
 #Injecting other Components
 
 Typhoon can be used for injecting built components, in the following two ways: 
@@ -14,9 +19,10 @@ Injection can be done by reference. This is useful in the common requirement you
 
 *NB: Some other DI containers incorrectly assume that all objects of a given type will be configured the same way, requiring a lot of configuration when this is not the case. Typhoon, on the other hand, makes this easy).*
 
-#Injecting Objects by Value
+<br/>
+<br/>
 
-Injecting other components is one half of assembling an application. The other is assembling simple objects and scalar values, in order to perform ***configuration***
+#Configuration
 
 
 
