@@ -22,7 +22,7 @@ TyphoonComponentFactory* factory = [[TyphoonBlockComponentFactory alloc] initWit
 Knight* knight = [(MyAssembly*) factory basicKnight];
 ```
 
-**From other classes to proceed from one object graph to another:**
+**When you've injected the assembly into another class, in order to proceed from one object-graph to another:**
 
 ```objective-c
 SignUpViewController* controller = [_assembly signUpViewController];
