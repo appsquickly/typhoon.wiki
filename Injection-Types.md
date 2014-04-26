@@ -9,18 +9,43 @@ Typhoon can be used for injecting built components, in the following two ways:
 
 ### By Type
 
-Injection can be done by matching the required-type. 
+Injection can be done by matching the required-type, as follows: 
+
+```objective-c
+- (id)knight
+{
+    return [TyphoonDefinition withClass:[Knight class] configuration:^(TyphoonDefinition *definition) {
+        [definition injectProperty:@selector(quest)];
+    }];
+} 
+
+. . Typhoon will find the component that matches the required type. This type of short-hand is only available for properties. *(Objective-C run-time does not provide type information for ordinary methods). 
 
 **see also:** [[Autowiring]]
 
 ### By Reference
 
-Injection can be done by reference. This is useful in the common requirement you have multiple components matching the same class or protocol. The injection is done by referencing a method in the assembly. This allows you to easily change the name of components as your design evolves, without anything breaking. 
+Injection can be done by reference. This is useful in the common requirement you have multiple components matching the same class or protocol. The injection is done by referencing a method in the assembly, meaning you can use all of your IDE refactoring tools, as you normally would. 
+
+```objective-c
+- (id)knight
+{
+    return [TyphoonDefinition withClass:[Knight class] configuration:^(TyphoonDefinition *definition) {
+        [definition injectProperty:@selector(quest) with:[self defaultQuest]];
+    }];
+}
+```
+
+<br/>
 
 *NB: Some other DI containers incorrectly assume that all objects of a given type will be configured the same way, requiring a lot of configuration when this is not the case. Typhoon, on the other hand, makes this easy).*
 
 <br/>
 <br/>
+
+### Injecting the Assembly or TyphoonComponentFactory itself
+
+
 
 #Configuration
 
