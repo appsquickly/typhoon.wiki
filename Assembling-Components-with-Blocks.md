@@ -99,7 +99,7 @@ We can use the assembly interface to pass in run-time arguments, as follows:
 }
 ```
 
-**See also:** [[Factory providers]], as an alternative to using the assembly interface, Typhoon can create an implementation of a protocol that you define. 
+**See also:** [[Factory providers]]. As an alternative to using the assembly interface, Typhoon can create an implementation of a protocol that you define. 
 
 <br/>
 
