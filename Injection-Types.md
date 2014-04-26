@@ -138,7 +138,7 @@ Create a class that conforms to the following:
 <br/>
 <br/>
 
-#Injecting the Assembly Itself!
+#Injecting the Assembly Itself
 
 The assembly itself can be injected. This is useful in order to proceed from one object-graph to another, for example, loading a new view controller to proceed to from the existing one. 
 
