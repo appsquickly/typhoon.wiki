@@ -3,7 +3,7 @@
 **This section describes:**
 
 
-* [[Initializer Injection|#Initializer Injection]]
+* [Initializer Injection](#Initializer Injection)
 * Property Injection
 * Method Injection
 * Injections with run-time arguments
