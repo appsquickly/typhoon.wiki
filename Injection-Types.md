@@ -2,6 +2,7 @@ An application is assembled in the following ways:
 
 * By linking collaborating classes together
 * By injecting simple objects and primitive values, in order to perform ***configuration***
+* By injecting the assembly itself
 
 #Injecting other Components
 
@@ -37,36 +38,10 @@ Injection can be done by reference. This is useful in the common requirement you
 }
 ```
 
-<br/>
-
 *NB: Some other DI containers incorrectly assume that all objects of a given type will be configured the same way, requiring a lot of configuration when this is not the case. Typhoon, on the other hand, makes this easy).*
 
 <br/>
-<br/>
 
-###Injecting the Assembly
-
-The assembly itself can be injected. This is useful in order to proceed from one object-graph to another, for example, loading a new view controller to proceed to from the existing one. 
-
-```objective-c
-- (id)rootController
-{
-    return [TyphoonDefinition withClass:[RootViewController class] configuration:^(TyphoonDefinition* definition)
-    {
-        [definition injectProperty:@selector(assembly)];
-    }];
-}
-```
-
-The assembly can be injected either by type, as shown above, or explicitly: 
-
-```objective-c
-[definition injectProperty:@selector(assembly) with:self];
-```
-
-. . similarly, the assembly can be injected into initializers, properties or methods. 
-
-**see also:** <a href="http://www.typhoonframework.org/docs/latest/api/protocol_typhoon_component_factory_aware-p.html">TyphoonComponentFactoryAware</a>
 
 #Configuration
 
@@ -149,6 +124,33 @@ Create a class that conforms to the following:
     return [TyphoonDefinition withClass:[YourConverterClass class]];
 }
 ```
+
+<br/>
+<br/>
+
+#Injecting the Assembly
+
+The assembly itself can be injected. This is useful in order to proceed from one object-graph to another, for example, loading a new view controller to proceed to from the existing one. 
+
+```objective-c
+- (id)rootController
+{
+    return [TyphoonDefinition withClass:[RootViewController class] configuration:^(TyphoonDefinition* definition)
+    {
+        [definition injectProperty:@selector(assembly)];
+    }];
+}
+```
+
+The assembly can be injected either by type, as shown above, or explicitly: 
+
+```objective-c
+[definition injectProperty:@selector(assembly) with:self];
+```
+
+. . similarly, the assembly can be injected into initializers, properties or methods. 
+
+**see also:** <a href="http://www.typhoonframework.org/docs/latest/api/protocol_typhoon_component_factory_aware-p.html">TyphoonComponentFactoryAware</a>
 
 
 
