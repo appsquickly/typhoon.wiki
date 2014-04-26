@@ -121,3 +121,6 @@ SignUpViewController* viewController = [(UIAssembly*) factory signUpViewControll
 <br/>
 <br/>
 **See also:** <a href="http://www.typhoonframework.org/docs/latest/api/interface_typhoon_patcher.html">TyphoonPatcher</a> as another approach to swapping out components for another implementation. 
+
+<br/>
+<br/>
