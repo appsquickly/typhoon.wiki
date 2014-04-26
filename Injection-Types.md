@@ -160,5 +160,6 @@ The assembly can be injected either by type, as shown above, or explicitly:
 
 **see also:** <a href="http://www.typhoonframework.org/docs/latest/api/protocol_typhoon_component_factory_aware-p.html">TyphoonComponentFactoryAware</a>
 
-
+<br/>
+<br/>
 
