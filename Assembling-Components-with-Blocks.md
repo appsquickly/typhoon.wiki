@@ -41,6 +41,35 @@
 ```
 <br/>
 
+####Property injection call-backs: 
+
+The container provides a way to invoke a method before or after property injection, to ensure that the instance is in the required state before receiving collaborating classes. 
+
+For example, in the case of a RootViewController, you can assert that root controller's view is not nil, before injecting child view controllers. 
+
+```objective-c
+[definition setAfterPropertyInjection:@selector(configureBeforeUse)];
+```
+<br/>
+
+
+As an alternative to declaring the property injection methods in the assembly, if you're not worried about your class having a direct dependency on Typhoon, you can also do the following:
+
+```objective-c
+#import Typhoon.h
+
+- (void)typhoonWillInject
+{
+}
+
+- (void)typhoonDidInject
+{
+}
+```
+  
+<br/>
+
+
 ###Injection with Run-time Arguments
 
 We can use the assembly interface to pass in run-time arguments, as follows: 
@@ -96,29 +125,10 @@ This is possible using property-style injection, but not for initializer injecti
 }
 ```
 
-### Property injection call-backs: 
-
-The container provides a way to invoke a method before or after property injection, to ensure that the instance is in the required state before receiving collaborating classes. 
-
-For example, in the case of a RootViewController, you can assert that root controller's view is not nil, before injecting child view controllers. 
-
-```xml
-[definition setAfterPropertyInjection:@selector(configureBeforeUse)];
-```
-<br/>
-
-
-As an alternative to declaring the property injection methods in the assembly, if you're not worried about your class having a direct dependency on Typhoon, you can also implement the following protocol: 
-
-```objective-c
-@protocol TyphoonPropertyInjectionDelegate <NSObject>
-```
-  
-<br/>
 
 <br/><br/>
 
-##Injection Styles
+##What can be injected? 
 
 In the above examples, you saw some different styles of dependency injection. 
 
