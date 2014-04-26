@@ -136,7 +136,7 @@ This is possible using property-style injection, but not for initializer injecti
 
 <br/><br/>
 
-##Creating a component that instantiates other components
+##Using another component as a Factory
 
 Sometimes its necessary to have a component that creates other components. For example a legacy singleton that produces objects you'd like to inject into other classes in your app. 
 
