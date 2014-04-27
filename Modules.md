@@ -4,7 +4,7 @@ Typhoon allows you to group related components together under a TyphoonAssembly 
 
 ###Why?
 
-* An assembly can expose an interface or protocol containing the public component(s) to be producedThe internal details need not be exposed. 
+* An assembly can expose an interface containing the public component(s) to be produced. The internal details need not be exposed. 
 * Its possible to sub-class and override one or two components in an existing assembly. This is useful for integration testing, which can be a low-cost way to get high test coverage, however sometimes it can be difficult to put the system into the required state. 
 
 ###To modularize assemblies . . . 
