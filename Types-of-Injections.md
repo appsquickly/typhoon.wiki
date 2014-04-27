@@ -30,7 +30,7 @@ All injections are defined within one or more TyphoonAssembly sub-classes.
 @end
 ```
 
-**NB: At ***build-time*** an assembly returns definitions, however a ***run-time*** we'll use the same interface to return Typhoon-built components**. 
+**Key concept: At _build-time_ an assembly returns definitions, however a _run-time_ we'll use the same interface to return Typhoon-built components**. 
 
 
 
