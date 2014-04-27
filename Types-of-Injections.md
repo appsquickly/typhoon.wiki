@@ -4,7 +4,6 @@
 
 **In this section. . .**
 
-
 * <a href="#initializer--class-method-injection">Initializer / Class Method Injection</a>
 * <a href="#property-injection">Property Injection</a>
 * <a href="#method-injection">Method Injection</a>
@@ -35,6 +34,8 @@ All injections are defined within one or more TyphoonAssembly sub-classes.
 
 
 #Initializer / Class Method Injection
+
+*(John Reid of http://qualitycoding.org/ calls this 'constructor injection')**
 
 Injections can be specified as arguments to an initializer or class method. 
 
