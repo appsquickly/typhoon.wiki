@@ -1,5 +1,9 @@
 [Types of Injections](Assembling Components with Blocks) | [What can be Injected](Injection-Types) | [[Modules]] | [[Scopes]] | [Obtaining Built Components](Obtaining-Built-Components) | **Integration Testing**
 
+* <a href="#supported-test-frameworks">Supported test frameworks</a> (the short answer is any ;) )
+* <a href="#patching-out-a-component">Patching out components</a>
+* <a href="#asynchronous-integration-testing">Asynchronous testing</a>. 
+
 This section describes integration testing with Typhoon. First, a discussion: 
 
 At the code-level (as opposed to an applications functional interface) we can perform two kinds of testing: 
@@ -36,12 +40,6 @@ The value of unit tests has been recognized in the software community for a long
 ### Using Dependency Injection to Configure Integration Tests:
 
 The Dependency Injection design pattern is not only useful for unit testing, it provides a very powerful way to perform integration testing. Because an application's configuration is encapsulated in the assembly, its possible to replace **just one or two** components in order to support an integration test. . . swapping out the user manager to provide a test account, for example. 
-
-This section describes integration testing with Typhoon, specifically: 
-
-* <a href="#supported-test-frameworks">Supported test frameworks</a> (the short answer is any ;) )
-* <a href="#patching-out-a-component">Patching out components</a>
-* Asynchronous testing. 
 
 #Supported Test Frameworks
 
