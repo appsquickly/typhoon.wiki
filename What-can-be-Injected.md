@@ -89,7 +89,8 @@ service.url=NSURL(http://my.backend.net/service-gateway)
 
 ####Attach your properties as follows:
 
-**At run-time:**
+
+Attaching a properties file can be done **at run-time:**
 
 ```objective-c
 TyphoonPropertyPlaceholderConfigurer* configurer = [TyphoonPropertyPlaceholderConfigurer configurer];
@@ -97,7 +98,7 @@ TyphoonPropertyPlaceholderConfigurer* configurer = [TyphoonPropertyPlaceholderCo
 [factory attachPostProcessor:configurer];
 ```
 
-**At build-time**
+. . or **at build-time**
 
 ```objective-c
 - (id)propertyPlaceHolderConfigurer
