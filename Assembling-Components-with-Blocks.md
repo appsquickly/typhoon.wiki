@@ -12,7 +12,7 @@
 * <a href="#injection-with-run-time-arguments">Injections with run-time arguments</a>
 * <a href="#injecting-collections">Injecting collections</a>
 * <a href="#injecting-objects-produced-by-other-components">Injecting objects produced by other components</a>
-* Circular dependencies
+* <a href="#circular-dependencies">Circular dependencies</a>
 
 <br/>
 
