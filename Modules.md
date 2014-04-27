@@ -5,7 +5,7 @@ Typhoon allows you to group related components together under a TyphoonAssembly 
 ###Why?
 
 * An assembly can expose an interface containing the public component(s) to be produced. The internal details need not be exposed. 
-* Its possible to sub-class and override one or two components in an existing assembly. This is useful for integration testing, in order to put the system in a state that is able to support a test scenario. **Example:** Patching out a user manager, to provide a pre-configured test user. **see also:** [[Integration Testing]]
+* Its possible to sub-class and override one or two components in an existing assembly. This is useful for integration testing, in order to put the system in a state that is able to support a test scenario. **Example:** Patching out a user manager, to provide a pre-configured test user. **See also:** [[Integration Testing]]
 
 ###To modularize assemblies . . . 
 
@@ -136,7 +136,7 @@ SignUpViewController* viewController = [(UIAssembly*) factory signUpViewControll
 
 **See also:** The <a href="https://github.com/typhoon-framework/Typhoon-example">The Typhoon Sample Application</a> for an example showing the use of modularized assemblies. 
 
-**See also:** <a href="http://www.typhoonframework.org/docs/latest/api/interface_typhoon_patcher.html">TyphoonPatcher</a> as another approach to swapping out components for another implementation. 
+**See also:** <a href="http://www.typhoonframework.org/docs/latest/api/interface_typhoon_patcher.html">TyphoonPatcher</a>, as described in [[IntegrationTesting]] is another approach to swapping out components for another implementation. 
 
 <br/>
 <br/>
