@@ -174,4 +174,4 @@ You can override the default time-out (of seven seconds) using the following:
 
 # Summary
 
-* Both unit *and* integration testing have value in a software project. 
+* Both unit *and* integration testing have value in a software project. It should not be all of one, and none of the other. 
