@@ -19,7 +19,7 @@ Any of your TyphoonAssembly sub-classes, can pose in front of the TyphoonCompone
 **Example:**
 
 ```objective-c
-TyphoonBlockComponentFactory* factory = [[TyphoonBlockComponentFactory alloc] initWithAssemblies:@[
+TyphoonComponentFactory* factory = [[TyphoonBlockComponentFactory alloc] initWithAssemblies:@[
         [MYAssembly assembly],
         [MYNetworkComponents assembly],
         [MYPersistenceComponents assembly]
@@ -27,7 +27,7 @@ TyphoonBlockComponentFactory* factory = [[TyphoonBlockComponentFactory alloc] in
 
 Knight* knight = [(MyAssembly*) factory basicKnight];
 //or this. . . 
-MyAssembly* assembly = [factory asAssembly];
+MyAssembly* assembly = (MyAssembly) factory;
 Knight* anotherKnight = [assembly basicKnight];
 ```
 
