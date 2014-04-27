@@ -5,7 +5,7 @@
 **In this section. . .**
 
 
-* Initializer / Class Method Injection
+* <a href="https://github.com/typhoon-framework/Typhoon/wiki/Assembling%20Components%20with%20Blocks#initializer--class-method-injection">Initializer / Class Method Injection</a>
 * Property Injection
 * Method Injection
 * Injection call-backs
