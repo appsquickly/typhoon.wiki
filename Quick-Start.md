@@ -60,7 +60,7 @@ And we're done!
 
 #User Guide
 
-* [Types of Injections](Assembling Components with Blocks) 
+* [Types of Injections](Types of Injections) 
 * [What can be Injected](Injection-Types) 
 * [[Modules]] 
 * [[Scopes]] 
