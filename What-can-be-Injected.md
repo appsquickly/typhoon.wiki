@@ -47,7 +47,7 @@ Injection can be done by reference. This is useful in the common requirement you
 
 #Injecting Configuration
 
-Besides injecting other build objects, Typhoon can perform configuration by injecting simple objects and primitive values. 
+Besides injecting other Typhoon-built components, Typhoon can perform configuration by injecting simple objects and primitive values. 
 
 ###Injecting a Simple Object
 
