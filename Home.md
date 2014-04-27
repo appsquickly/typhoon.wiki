@@ -13,9 +13,9 @@ Welcome to the ___Typhoon___ wiki!
 * [Obtaining Built Components](Obtaining-Built-Components) 
 * [Integration Testing](Integration Testing) 
 
-* Advanced Topics
+# Advanced Topics
 
-* 
+
 
 # Contributing
 
