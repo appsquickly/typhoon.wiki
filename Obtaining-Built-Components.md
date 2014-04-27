@@ -53,6 +53,12 @@ WelcomeViewController* welcomeViewController = [self.assembly welcomeViewControl
 
 When you specify that one of your assemblies should be injected, we're actually injecting the TyphoonComponentFactory. As we've seen above, any of your TyphoonAssembly sub-classes can pose in front of the TyphoonComponentFactory, in order to make it easy to resolve components. 
 
+**By injecting the assembly itself:**
+
+* Its easy to provide a mock or stub in unit tests. 
+* We can easily provide a hand-rolled implementation if we wish to stop using Typhoon. 
+
+
 <br/>
 <br/>
 
