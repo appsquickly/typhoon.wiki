@@ -16,6 +16,8 @@ For iOS and OSX applications, Typhoon is usually boot-strapped (ie we set up a T
 
 Any of your TyphoonAssembly sub-classes, can pose in front of the TyphoonComponentFactory in order to resolve components. 
 
+**Example:**
+
 ```objective-c
 TyphoonBlockComponentFactory* factory = [[TyphoonBlockComponentFactory alloc] initWithAssemblies:@[
         [MYAssembly assembly],
