@@ -3,7 +3,7 @@
 An application is assembled in the following ways: 
 
 * <a href="#injecting-other-components-from-the-assembly">By linking instances of collaborating classes together</a>
-* By injecting simple objects and primitive values, in order to perform ***configuration***
+* <a href="#injecting-configuration">By injecting simple objects and primitive values, in order to perform ***configuration***</a>
 * By injecting the assembly itself, in order to proceed from one object-graph to another. 
 
 #Injecting Other Components From the Assembly
