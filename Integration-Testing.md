@@ -171,3 +171,7 @@ You can override the default time-out (of seven seconds) using the following:
     }];
 }
 ```
+
+# Summary
+
+* Both unit *and* integration testing have value in a software project. 
