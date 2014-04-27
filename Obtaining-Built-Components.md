@@ -2,7 +2,7 @@
 
 Built components can be obtained from Typhoon in the following ways: 
 
-* Using a TyphoonAssembly sub-class's interface (default)
+* <a href="#using-the-assembly-interface">Using a TyphoonAssembly sub-class's interface</a> 
 * Using TyphoonStoryBoard
 * Instructing Typhoon to inject a pre-built object
 * Falling back to the TyphoonComponentFactory API
