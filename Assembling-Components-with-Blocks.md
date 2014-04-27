@@ -7,7 +7,7 @@
 
 * <a href="#initializer--class-method-injection">Initializer / Class Method Injection</a>
 * <a href="#property-injection">Property Injection</a>
-* Method Injection
+* <a href="#method-injection">Method Injection</a>
 * Injection call-backs
 * Injections with run-time arguments 
 * Injecting collections
