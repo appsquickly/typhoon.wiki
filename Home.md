@@ -15,6 +15,9 @@ Welcome to the ___Typhoon___ wiki!
 
 # Advanced Topics
 
+* [[Infrastructure-Components]]
+
+
 
 
 # Contributing
