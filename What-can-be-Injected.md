@@ -23,7 +23,7 @@ Injection can be done by matching the required-type, as follows:
 } 
 ```
 
-*NB: When injecting by type, Typhoon searches within the bounds of the TyphoonComponentFactory, so it can match components declared in [Modules](other modules)*
+*NB: When injecting by type, Typhoon searches within the bounds of the TyphoonComponentFactory, so it can match components declared in [other modules](Modules)*
 
 . . Typhoon will find the component that matches the required type. This type of short-hand is only available for properties. *(Objective-C run-time does not provide type information for ordinary methods). 
 
