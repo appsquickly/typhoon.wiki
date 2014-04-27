@@ -10,7 +10,7 @@
 * <a href="#method-injection">Method Injection</a>
 * <a href="#injection-call-backs">Injection call-backs</a>
 * <a href="#injection-with-run-time-arguments">Injections with run-time arguments</a>
-* Injecting collections
+* <a href="#injecting-collections">Injecting collections</a>
 * Injecting objects produced by other components
 * Circular dependencies
 
