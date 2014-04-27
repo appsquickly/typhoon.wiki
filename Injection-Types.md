@@ -1,4 +1,4 @@
-[Types of Injections](Assembling Components with Blocks) | **What can be Injected** | [[Modules]] | [[Scopes]] | [Obtaining Built Components](Obtaining-Built-Components) | [Integration Testing](Integration Testing) 
+[Types of Injections](Types of Injections) | **What can be Injected** | [[Modules]] | [[Scopes]] | [Obtaining Built Components](Obtaining-Built-Components) | [Integration Testing](Integration Testing) 
 
 An application is assembled in the following ways: 
 
