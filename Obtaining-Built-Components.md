@@ -6,7 +6,7 @@ Built components can be obtained from Typhoon in the following ways:
 * <a href="#typhoonstoryboard">Using TyphoonStoryBoard</a> (iOS only)
 * Falling back to the TyphoonComponentFactory API
 * Instructing Typhoon to inject a pre-built object
-* Obtaining an instance of the ***defaultFactory*** (not recommended for normal use)
+* <a href="#making-a-component-factory-the-default">Obtaining an instance of the ***defaultFactory*** (not recommended for normal use)</a>
 
 #Using the assembly interface
 
