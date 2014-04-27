@@ -25,7 +25,7 @@ Add the method names in the header. This will allow compile-time checking and ID
 
 - (id)basicKnight
 {
-    return [TyphoonDefinition withClass:[Knight class] initialization:^(TyphoonInitializer* initializer)
+    return [TyphoonDefinition withClass:[Knight class] configuration:^(TyphoonDefinition* definition)
     {
         [definition useInitializer:@selector(initWithQuest:) parameters:^(TyphoonMethod *initializer) {
             //For more control, you can use injectParameterAtIndex or withName, but probably just. . . 
