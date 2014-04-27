@@ -41,7 +41,7 @@ The value of unit tests has been recognized in the software community for a long
 
 ### Using Dependency Injection to Configure Integration Tests:
 
-The Dependency Injection design pattern is not only useful for unit testing, it provides a very powerful way to perform integration testing. Because an application's configuration is encapsulated in the assembly, its possible to replace **just one or two** components in order to support an integration test. . . swapping out the user manager to provide a test account, for example. 
+The Dependency Injection design pattern is not only useful for unit testing, it provides a very powerful way to perform integration testing. Because an application's configuration is encapsulated in the assembly, its possible to replace **just one or two** components in order to support an integration test - putting the system into a required state, in order for a test to run. This could be swapping out the user manager to provide a pre-configured test account, for example. 
 
 #Supported Test Frameworks
 
