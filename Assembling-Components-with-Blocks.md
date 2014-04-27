@@ -11,7 +11,7 @@
 * <a href="#injection-call-backs">Injection call-backs</a>
 * <a href="#injection-with-run-time-arguments">Injections with run-time arguments</a>
 * <a href="#injecting-collections">Injecting collections</a>
-* Injecting objects produced by other components
+* <a href="#injecting-objects-produced-by-other-components">Injecting objects produced by other components</a>
 * Circular dependencies
 
 <br/>
