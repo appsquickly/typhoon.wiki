@@ -39,7 +39,7 @@ The Dependency Injection design pattern is not only useful for unit testing, it 
 
 This section describes integration testing with Typhoon, specifically: 
 
-* Supported test frameworks (the short answer is any ;) )
+* <a href="#supported-test-frameworks">Supported test frameworks</a> (the short answer is any ;) )
 * Patching out components
 * Asynchronous testing. 
 
