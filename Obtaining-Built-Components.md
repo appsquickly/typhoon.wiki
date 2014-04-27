@@ -79,17 +79,6 @@ Optionally, you can specify which definition should be used for each viewControl
 
 ![TyphoonStoryBoard](http://www.typhoonframework.org/typhoon-storyboard.png) 
 
-#Instructing Typhoon to Inject a Pre-obtained Instance
-
-The container allows injecting properties on a pre-allocated object, using pre-defined configurations in an assembly. This is useful when an object is created by external library. 
-
-```objective-c
-Knight* knight = ...
-[componentFactory injectProperties:knight];
-```
-<br/>
-<br/>
-
 #Using the TyphoonComponentFactory API
 
 Normally it should be enough to have your TyphoonAssembly class's interface pose in front of the TyphoonComponentFactory. Its also possible, to fall back to the TyphoonComponentFactory API directly: 
@@ -115,6 +104,19 @@ TyphoonComponentFactory* componentFactory = (TyphoonComponentFactory*) assembly;
 Knight* knight = [componentFactory componentForType:[Knight class];
 id<Quest> quest = [componentFactory componentForType:@protocol(Quest)];
 NSArray* quests = [componentFactory allComponentsForType:@protocol(Quest)];
+```
+<br/>
+<br/>
+
+
+
+#Instructing Typhoon to Inject a Pre-obtained Instance
+
+The container allows injecting properties on a pre-allocated object, using pre-defined configurations in an assembly. This is useful when an object is created by external library. 
+
+```objective-c
+Knight* knight = ...
+[componentFactory injectProperties:knight];
 ```
 <br/>
 <br/>
