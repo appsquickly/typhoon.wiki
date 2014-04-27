@@ -9,7 +9,7 @@
 * <a href="#property-injection">Property Injection</a>
 * <a href="#method-injection">Method Injection</a>
 * <a href="#injection-call-backs">Injection call-backs</a>
-* Injections with run-time arguments 
+* <a href="#injection-with-run-time-arguments">Injections with run-time arguments</a>
 * Injecting collections
 * Injecting objects produced by other components
 * Circular dependencies
