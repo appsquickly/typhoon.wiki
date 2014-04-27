@@ -38,7 +38,17 @@ Injection can be done by reference. This is useful in the common requirement you
         [definition injectProperty:@selector(quest) with:[self defaultQuest]];
     }];
 }
+
+- (id)knightWithQuestFromAnotherModule
+{
+    return [TyphoonDefinition withClass:[Knight class] configuration:^(TyphoonDefinition *definition) {
+        [definition injectProperty:@selector(quest) with:[_questModule scaryQuest]];
+    }];
+}
+
 ```
+
+**see also:** [[Modules]]
 
 *NB: Some other DI containers incorrectly assume that all objects of a given type will be configured the same way, requiring a lot of configuration when this is not the case. Typhoon, on the other hand, makes this easy).*
 
