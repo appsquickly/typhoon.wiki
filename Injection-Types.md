@@ -2,7 +2,7 @@
 
 An application is assembled in the following ways: 
 
-* By linking instances of collaborating classes together
+* <a href="#injecting-other-components-from-the-assembly">By linking instances of collaborating classes together</a>
 * By injecting simple objects and primitive values, in order to perform ***configuration***
 * By injecting the assembly itself, in order to proceed from one object-graph to another. 
 
