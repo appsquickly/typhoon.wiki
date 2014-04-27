@@ -12,7 +12,7 @@ Built components can be obtained from Typhoon in the following ways:
 
 ###When bootstrapping your application:
 
-For iOS and OSX applications, Typhoon is usually boot-strapped within the AppDelegate. We can obtain the first built-
+For iOS and OSX applications, Typhoon is usually boot-strapped (ie we set up a TyphoonComponentFactory) within the AppDelegate. 
 
 Any of your TyphoonAssembly sub-classes, can pose in front of the TyphoonComponentFactory in order to resolve components. 
 
