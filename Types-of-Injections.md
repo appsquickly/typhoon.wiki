@@ -161,9 +161,6 @@ Example:
 - (id)knightWithCollections
 {
     return [TyphoonDefinition withClass:[CavalryMan class] configuration:^(TyphoonDefinition *definition) {
-        [definition useInitializer:@selector(initWithQuest:) parameters:^(TyphoonMethod *initializer) {
-            [initializer injectParameterWith:[self defaultQuest]];
-        }];
 
         [definition injectProperty:@selector(favoriteDamsels) with:@[
             @"Mary",
