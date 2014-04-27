@@ -4,7 +4,9 @@
 * <a href="#patching-out-a-component">Patching out components</a>
 * <a href="#asynchronous-integration-testing">Asynchronous testing</a>. 
 
-This section describes integration testing with Typhoon. First, a discussion: 
+#First, a short discussion: 
+
+This section describes ***integration testing*** with Typhoon. 
 
 At the code-level (as opposed to an applications functional interface) we can perform two kinds of testing: 
 
