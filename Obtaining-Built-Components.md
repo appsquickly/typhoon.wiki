@@ -100,6 +100,9 @@ The container allows retrieving an instance with its key (if it has one).
 TyphoonComponentFactory* componentFactory = (TyphoonComponentFactory*) assembly;
 Knight* knight = [componentFactory objectForKey:@"knight"];
 ```
+
+**NB:** By default, the key for a component matches the selector name in the assembly. However, we generally don't recommend relying strongly on string/key-based resolution. 
+
 <br/>
 
 ### Resolving by type
