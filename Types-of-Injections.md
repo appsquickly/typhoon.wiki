@@ -193,7 +193,7 @@ Sometimes its necessary to have a component that creates other components. For e
     return [TyphoonDefinition withClass:[SwordFactory class]];
 }
 
-- (id)knightWithWeapons
+- (id)knightWithEquipment
 {
     return [TyphoonDefinition withClass:[Knight class] configuration:^(TyphoonDefinition* definition)
     {
