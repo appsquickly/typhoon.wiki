@@ -101,7 +101,7 @@ TyphoonComponentFactory* componentFactory = (TyphoonComponentFactory*) assembly;
 Knight* knight = [componentFactory objectForKey:@"knight"];
 ```
 
-**NB:** By default, the key for a component matches the selector name in the assembly. However, we generally don't recommend relying strongly on string/key-based resolution. 
+**NB:** By default (this may change in future version of Typhoon), the key for a component matches the selector name in the assembly. However, we generally don't recommend relying strongly on string/key-based resolution. 
 
 <br/>
 
