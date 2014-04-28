@@ -154,7 +154,7 @@ Knight* knight = [_assembly knightWithDamselsRescued:@(12)];
 Typhoon will inject collections - NSArray, NSSet, NSDictionary and their mutable counterparts using the following special treatment: 
 
 * References to other TyphoonDefinitions are resolved to the built components. 
-* References to the TyphoonAssembly or collaborating assemblies are resolved to the TyphoonComponentFactory. 
+* References to the TyphoonAssembly or collaborating assemblies are resolved to the TyphoonComponentFactory (and any of your assembly interfaces can pose in front of this).  
 * Everything else is passed through as is. 
 
 Example: 
