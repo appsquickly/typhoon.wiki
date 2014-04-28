@@ -58,9 +58,12 @@ All injections are defined within one or more TyphoonAssembly sub-classes.
 
 ```
 
-Injections can be specified as arguments to an initializer, eg 'initWithQuest:' or class method, eg 'knightWithQuest:'. In the latter case this can be a regular class, or an abstract class with multiple internal implementations (class cluster). Typhoon doesn't care which. 
+Injections can be specified as arguments to an initializer, eg 'initWithQuest:' or class method, eg 'knightWithQuest:'. 
 
-Initializer injections can also be mixed with the following. . .
+* Initializer injections can also be mixed with the kinds that follow. 
+* Its possible to use an empty (no-args) creation method. Eg [Knight knight]
+* If no initializer is specified, then [[alloc] init] is implied. 
+
 
 <br/>
 
