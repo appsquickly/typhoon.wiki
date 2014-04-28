@@ -37,8 +37,6 @@ All injections are defined within one or more TyphoonAssembly sub-classes.
 
 *(John Reid of http://qualitycoding.org, and others sometimes call this 'constructor injection')*
 
-Injections can be specified as arguments to an initializer or class method. 
-
 ```objective-c
 
 - (id)basicKnight
@@ -59,6 +57,9 @@ Injections can be specified as arguments to an initializer or class method.
 }
 
 ```
+
+Injections can be specified as arguments to an initializer, eg 'initWithQuest:' or class method, eg 'knightWithQuest:'
+
 <br/>
 
 #Property Injection
