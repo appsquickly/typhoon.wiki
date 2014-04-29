@@ -12,7 +12,7 @@ Typhoon can be used for injecting built components, in the following two ways:
 
 ### By Type
 
-Injection can be done by matching the required-type, as follows: 
+For properties, the Objective-C run-time provides type-introspection. Therefore, injection can be done by matching the required-type, as follows: 
 
 ```objective-c
 - (id)knight
