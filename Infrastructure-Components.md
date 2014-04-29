@@ -8,7 +8,7 @@ The current infrastructure components recognised by Typhoon are:
 
 Use this if you want to process the factory after it has been loaded. It can be useful if you for some reason want to mutate the TyphoonDefinition's registered with the container.
 
-The <a href="http://www.typhoonframework.org/docs/latest/api/interface_typhoon_property_placeholder_configurer.html">TyphoonPropertyPlaceholderConfigurer</a> is an example of a TyphoonComponentPostProcessor.
+The <a href="http://www.typhoonframework.org/docs/latest/api/interface_typhoon_property_placeholder_configurer.html">TyphoonPropertyPlaceholderConfigurer</a> is an example of an implementation.
 
 ###TyphoonComponentPostProcessor
 
