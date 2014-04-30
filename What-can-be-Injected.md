@@ -194,8 +194,7 @@ As an alternative, if you're not worried about your class having a direct depend
     //_factory is of type TyphoonComponentFactory, but can be cast to any of your TyphoonAssembly sub-classes, if desired. 
     _factory = theFactory;
 }
-
-**see also:** <a href="http://www.typhoonframework.org/docs/latest/api/protocol_typhoon_component_factory_aware-p.html">TyphoonComponentFactoryAware</a>
+```
 
 <br/>
 <br/>
