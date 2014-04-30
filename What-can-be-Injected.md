@@ -182,6 +182,19 @@ Injecting a collaborating assembly: (see [[Modules]])
 
 . . similarly, the assembly can be injected into initializers, properties or methods. 
 
+<br/>
+
+As an alternative, if you're not worried about your class having a direct dependency on Typhoon, you can also do the following:
+
+```objective-c
+#import Typhoon.h
+
+- (void)typhoonSetFactory:(id)theFactory
+{
+    //_factory is of type TyphoonComponentFactory, but can be cast to any of your TyphoonAssembly sub-classes, if desired. 
+    _factory = theFactory;
+}
+
 **see also:** <a href="http://www.typhoonframework.org/docs/latest/api/protocol_typhoon_component_factory_aware-p.html">TyphoonComponentFactoryAware</a>
 
 <br/>
