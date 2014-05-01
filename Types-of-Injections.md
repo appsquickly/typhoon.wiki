@@ -158,7 +158,7 @@ Runtime arguments can even be propagated down through an object-graph or used wi
 * Runtime arguments can be propagated through to dependencies. 
 * Runtime arguments can be used with circular dependencies. 
 
-**More complex example:** [[runtime-arguments-with-circular-dependencies]] 
+**Another example:** Here's an example of propagating runtime arguments through to a dependency: [[Propagating runtime arguments]]
 
 <br/>
 
