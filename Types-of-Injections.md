@@ -156,7 +156,7 @@ Knight* knight = [_assembly knightWithDamselsRescued:@(12)];
 Here's a [more complex example](Propagating runtime arguments) that shows: 
 
 * Runtime arguments can be propagated through to dependencies. 
-* Runtime arguments can be used with circular dependencies. 
+* Runtime arguments can be used with <a href="#circular-dependencies">Circular dependencies</a>. 
 
 <br/>
 
