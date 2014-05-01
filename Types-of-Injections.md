@@ -155,39 +155,10 @@ Knight* knight = [_assembly knightWithDamselsRescued:@(12)];
 
 Runtime arguments can even be propagated down through an object-graph or used with circular dependencies. Here's a more complex example: 
 
-```
-- (id)loyaltyManagementControllerWithAuthorizationKey:(NSString*)authorizationKey loyaltyAccounts:(NSArray*)loyaltyAccounts;
-{
-    return [TyphoonDefinition withClass:[LoyaltyManagementViewController class] configuration:^(TyphoonDefinition* definition)
-    {
-        [definition useInitializer:@selector(initWithAuthorizationKey:loyaltyClient:view:) parameters:^(TyphoonMethod* initializer)
-        {
-            [initializer injectParameterWith:authorizationKey];
-            [initializer injectParameterWith:[_networkComponents loyaltyClient]];
-            [initializer injectParameterWith:[self loyaltyManagementViewWithAuthorizationKey:authorizationKey
-                loyaltyAccounts:loyaltyAccounts]];
-        }];
-        [definition injectProperty:@selector(assembly)];
-        [definition injectProperty:@selector(title) with:@"Loyalty Accounts"];
-    }];
-}
+* Runtime arguments can be propagated through to dependencies. 
+* Runtime arguments can be used with circular dependencies. 
 
-- (id)loyaltyManagementViewWithAuthorizationKey:(NSString*)authorizationKey loyaltyAccounts:(NSArray*)loyaltyAccounts
-{
-    return [TyphoonDefinition withClass:[LoyaltyManagementView class] configuration:^(TyphoonDefinition* definition)
-    {
-        //The loyaltyAccounts parameter is propagated through the parent controller onto the view
-        [definition injectMethod:@selector(setLoyaltyAccounts:) parameters:^(TyphoonMethod* method)
-        {
-            [method injectParameterWith:loyaltyAccounts];
-        }];
-
-        //The delegate is a circular dependency, passing the two parameters back. 
-        [definition injectProperty:@selector(delegate)
-            with:[self loyaltyManagementControllerWithAuthorizationKey:authorizationKey loyaltyAccounts:loyaltyAccounts]];
-    }];
-}
-```
+**More complex example:** [[runtime-arguments-with-circular-dependencies]] 
 
 **See also:** [[Factory providers]]. As an alternative to using the assembly interface, Typhoon can create an implementation of a protocol that you define. 
 
