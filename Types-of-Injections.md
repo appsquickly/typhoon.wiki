@@ -174,7 +174,7 @@ Runtime arguments can even be propagated down through an object-graph or used wi
 
 - (id)loyaltyManagementViewWithAuthorizationKey:(NSString*)authorizationKey loyaltyAccounts:(NSArray*)loyaltyAccounts
 {
-    return [TyphoonDefinition withClass:[VBLoyaltyManagementView class] configuration:^(TyphoonDefinition* definition)
+    return [TyphoonDefinition withClass:[LoyaltyManagementView class] configuration:^(TyphoonDefinition* definition)
     {
         //The loyaltyAccounts parameter is propagated through the parent controller onto the view
         [definition injectMethod:@selector(setLoyaltyAccounts:) parameters:^(TyphoonMethod* method)
