@@ -3,7 +3,7 @@
 We can propagate a runtime argument through to a dependency as shown:
 
 ```
-- (id)loyaltyManagementControllerWithLoyaltyAccounts;
+- (id)loyaltyManagementControllerWithLoyaltyAccounts
 {
     return [TyphoonDefinition withClass:[LoyaltyManagementViewController class] 
         configuration:^(TyphoonDefinition* definition)
