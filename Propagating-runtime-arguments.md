@@ -2,13 +2,14 @@
 
 We can propagate a runtime argument through to a dependency as shown:
 
-```
+```objective-c
 - (id)loyaltyManagementControllerWithLoyaltyAccounts
 {
     return [TyphoonDefinition withClass:[LoyaltyManagementViewController class] 
         configuration:^(TyphoonDefinition* definition)
     {
-        [definition useInitializer:@selector(initWithLoyaltyClient:view:) parameters:^(TyphoonMethod* initializer)
+        [definition useInitializer:@selector(initWithLoyaltyClient:view:) 
+            parameters:^(TyphoonMethod* initializer)
         {
             [initializer injectParameterWith:[_networkComponents loyaltyClient]];
             [initializer injectParameterWith:
