@@ -5,7 +5,8 @@ We can propagate a runtime argument through to a dependency as shown:
 ```
 - (id)loyaltyManagementControllerWithLoyaltyAccounts;
 {
-    return [TyphoonDefinition withClass:[LoyaltyManagementViewController class] configuration:^(TyphoonDefinition* definition)
+    return [TyphoonDefinition withClass:[LoyaltyManagementViewController class] 
+configuration:^(TyphoonDefinition* definition)
     {
         [definition useInitializer:@selector(initWithLoyaltyClient:view:) parameters:^(TyphoonMethod* initializer)
         {
