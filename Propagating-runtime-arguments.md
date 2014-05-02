@@ -11,7 +11,8 @@ We can propagate a runtime argument through to a dependency as shown:
         [definition useInitializer:@selector(initWithLoyaltyClient:view:) parameters:^(TyphoonMethod* initializer)
         {
             [initializer injectParameterWith:[_networkComponents loyaltyClient]];
-            [initializer injectParameterWith:[self loyaltyManagementViewWithAccounts:loyaltyAccounts]];
+            [initializer injectParameterWith:
+                [self loyaltyManagementViewWithAccounts:loyaltyAccounts]];
         }];
     }];
 }
@@ -23,7 +24,8 @@ We can propagate a runtime argument through to a dependency as shown:
     {
         //The loyaltyAccounts parameter is propagated through the parent controller
         // onto the view
-        [definition injectMethod:@selector(setLoyaltyAccounts:) parameters:^(TyphoonMethod* method)
+        [definition injectMethod:@selector(setLoyaltyAccounts:) 
+            parameters:^(TyphoonMethod* method)
         {
             [method injectParameterWith:loyaltyAccounts];
         }];
