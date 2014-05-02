@@ -235,6 +235,29 @@ Sometimes you wish to define components that depend on each other. For example a
 
 Typhoon supports circular dependencies in properties and methods. 
 
+```objective-c
+
+- (id)appSettingsController
+{
+    return [TyphoonDefinition withClass:[AppSettingsController class] configuration:^(TyphoonDefinition* definition)
+    {
+        [definition useInitializer:@selector(initWithSoundManager:settingsView:) parameters:^(TyphoonMethod* initializer)
+        {
+            [initializer injectParameterWith:[_kernel soundManager]];
+            [initializer injectParameterWith:[self appSettingsView]];
+        }];
+        [definition injectProperty:@selector(title) with:@"Settings"];
+    }];
+}
+
+- (id)appSettingsView
+{
+    return [TyphoonDefinition withClass:[AppSettingsView class] configuration:^(TyphoonDefinition* definition)
+    {
+        [definition injectProperty:@selector(delegate) with:[self appSettingsController]];
+    }];
+}
+```
 
 <br/>
 
