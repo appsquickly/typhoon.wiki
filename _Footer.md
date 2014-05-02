@@ -1,1 +1,1 @@
-Something still not clear? How about posting a question on <a href="http://stackoverflow.com/questions/tagged/typhoon">StackOverflow</a>?
+Something still not clear? How about posting a question on <a href="http://stackoverflow.com/questions/tagged/typhoon">StackOverflow</a>.
