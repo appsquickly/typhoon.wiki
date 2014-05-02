@@ -9,6 +9,7 @@ We can propagate a runtime argument through to a dependency as shown:
         configuration:^(TyphoonDefinition* definition) {
         [definition useInitializer:@selector(initWithLoyaltyClient:view:) 
             parameters:^(TyphoonMethod* initializer) {
+
             [initializer injectParameterWith:[_networkComponents loyaltyClient]];
             [initializer injectParameterWith:
                 [self loyaltyManagementViewWithAccounts:loyaltyAccounts]];
@@ -25,6 +26,7 @@ We can propagate a runtime argument through to a dependency as shown:
         // onto the view
         [definition injectMethod:@selector(setLoyaltyAccounts:) 
             parameters:^(TyphoonMethod* method) {
+
             [method injectParameterWith:loyaltyAccounts];
         }];
 }
@@ -38,11 +40,10 @@ Often, as is the case with a controller and a view's delegate we have a circular
 ```objective-c
 - (id)loyaltyManagementControllerWithAccounts:(NSArray*)loyaltyAccounts
 {
-    return [TyphoonDefinition withClass:[LoyaltyManagementViewController class] configuration:^(TyphoonDefinition* definition)
-    {
+    return [TyphoonDefinition withClass:[LoyaltyManagementViewController class] configuration:^(TyphoonDefinition* definition) {
+
         [definition useInitializer:@selector(initWithLoyaltyClient:view:) 
-            parameters:^(TyphoonMethod* initializer)
-        {            
+            parameters:^(TyphoonMethod* initializer) {            
             [initializer injectParameterWith:[_networkComponents loyaltyClient]];
             [initializer injectParameterWith:
                 [self loyaltyManagementViewWithAccounts:loyaltyAccounts]];
@@ -52,8 +53,8 @@ Often, as is the case with a controller and a view's delegate we have a circular
 
 - (id)loyaltyManagementViewLoyaltyAccounts:(NSArray*)loyaltyAccounts
 {
-    return [TyphoonDefinition withClass:[LoyaltyManagementView class] configuration:^(TyphoonDefinition* definition)
-    {
+    return [TyphoonDefinition withClass:[LoyaltyManagementView class] 
+        configuration:^(TyphoonDefinition* definition) {
 
         [definition injectProperty:@selector(delegate)
             with:[self loyaltyManagementControllerWithAccounts:loyaltyAccounts]];
