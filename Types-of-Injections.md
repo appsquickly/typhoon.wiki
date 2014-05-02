@@ -160,9 +160,6 @@ Here's a [more complex example](Propagating runtime arguments) that shows:
 
 <br/>
 
-**See also:** [[Factory providers]]. As an alternative to using the assembly interface, Typhoon can create an implementation of a protocol that you define. 
-
-<br/>
 
 #Injecting Collections
 
