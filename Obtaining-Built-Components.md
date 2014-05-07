@@ -127,7 +127,8 @@ The container allows injecting properties on a pre-allocated object, using pre-d
 
 ```objective-c
 Knight* knight = ...
-[componentFactory injectProperties:knight];
+[componentFactory inject:knight]; //Matches by type
+[componentFactory inject:knight withDefinition:@selector(selectorInAssembly)];
 ```
 <br/>
 <br/>
