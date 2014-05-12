@@ -50,7 +50,8 @@ All injections are defined within one or more TyphoonAssembly sub-classes.
             //For more control, you can use injectParameterAtIndex or withName
             //but probably just. . . 
             [initializer injectWithDefinition:[self defaultQuest]];
-            //. . . which means the order will follow that of the parameters in the selector. 
+            //. . . which means the order will follow that of the parameters in
+            //the selector. 
         }];
     }];
 }
