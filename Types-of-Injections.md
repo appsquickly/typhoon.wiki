@@ -227,7 +227,9 @@ We can also register in the assembly an object that is produced by another compo
 - (id)blueSword
 {
     return [TyphoonDefinition withFactory:[self swordFactory] 
-        selector:@selector(swordWithSpecification:) parameters:^(TyphoonMethod *factoryMethod) {
+        selector:@selector(swordWithSpecification:) 
+        parameters:^(TyphoonMethod *factoryMethod) {
+
             [factoryMethod injectParameterWith:@"blue"];
         }];
 }
