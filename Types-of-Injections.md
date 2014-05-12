@@ -41,9 +41,12 @@ All injections are defined within one or more TyphoonAssembly sub-classes.
 
 - (id)basicKnight
 {
-    return [TyphoonDefinition withClass:[Knight class] configuration:^(TyphoonDefinition* definition)
-    {
-        [definition useInitializer:@selector(initWithQuest:) parameters:^(TyphoonMethod *initializer) {
+    return [TyphoonDefinition withClass:[Knight class] 
+        configuration:^(TyphoonDefinition* definition) {
+
+        [definition useInitializer:@selector(initWithQuest:) 
+            parameters:^(TyphoonMethod *initializer) {
+
             //For more control, you can use injectParameterAtIndex or withName, but probably just. . . 
             [initializer injectWithDefinition:[self defaultQuest]];
             //. . . which means the order will follow that of the parameters in the selector. 
