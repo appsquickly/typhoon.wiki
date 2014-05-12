@@ -135,7 +135,9 @@ We can use the assembly interface to pass in run-time arguments, as follows:
 - (id)knightWithDamselsRescued:(NSNumber *)damselsRescued
 {
     return [TyphoonDefinition withClass:[Knight class] configuration:^(TyphoonDefinition *definition) {
-        [definition useInitializer:@selector(initWithDamselsRescued:foo:) parameters:^(TyphoonMethod *initializer) {
+        [definition useInitializer:@selector(initWithDamselsRescued:foo:) 
+            parameters:^(TyphoonMethod *initializer) {
+
             [initializer injectParameterWith:damselsRescued];
             [initializer injectParameterWith:[self knightWithFoobarKnightWithDamselsRescued:damselsRescued]];
         }];
@@ -201,8 +203,10 @@ Sometimes its necessary to have a component that creates other components. For e
 {
     return [TyphoonDefinition withClass:[Knight class] configuration:^(TyphoonDefinition* definition)
     {
-        [definition injectProperty:@selector(weapon) with:[[self swordFactory] property:@selector(blueSword)];
-        [definition injectProperty:@selector(weapon) with:[[self swordFactory] keyPath:@"shop.dailySpecial"];
+        [definition injectProperty:@selector(weapon) with:[[self swordFactory]
+            property:@selector(blueSword)];
+        [definition injectProperty:@selector(weapon) with:[[self swordFactory] 
+            keyPath:@"shop.dailySpecial"];
     }
 }
 ```
