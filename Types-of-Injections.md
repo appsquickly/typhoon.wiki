@@ -222,7 +222,9 @@ We can also register in the assembly an object that is produced by another compo
 - (id)blueSword
 {
     return [TyphoonDefinition withClass:[Sword class] configuration:^(TyphoonDefinition *definition) {
-        [definition useInitializer:@selector(swordWithSpecification:) parameters:^(TyphoonMethod *initializer) {
+        [definition useInitializer:@selector(swordWithSpecification:) 
+            parameters:^(TyphoonMethod *initializer) {
+
             initializer.selector = @selector(swordWithSpecification:);
             [initializer injectParameter:@"specification" with:@"blue"];
         }];
