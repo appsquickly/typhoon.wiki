@@ -175,4 +175,4 @@ You can override the default time-out (of seven seconds) using the following:
 <br/>
 
 * Both unit *and* integration testing have value in a software project. It should not be all of one, and none of the other. 
-* For unit-style testing, we recommend Jon Reid's <a href="https://github.com/jonreid/OCMockito">OCMockito</a>
+* For unit-style testing, we recommend Jon Reid's <a href="https://github.com/jonreid/OCMockito">OCMockito</a> or <a href="http://ocmock.org/ocmock3/">OCMock3</a>
