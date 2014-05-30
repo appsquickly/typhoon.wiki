@@ -192,8 +192,8 @@ So having defined the UserDetailsViewControllerWith a runtime argument, we can n
 We can obtain a UserDetailsViewController with both the static and runtime dependencies as follows:
 
 ```objective-c
-User* aUser = currentController.selectedUser;
-UserDetailsViewController* detailsController = [currentController.assembly userDetailsControllerForUser:aUser];
+User* aUser = friendListController.selectedUser;
+UserDetailsViewController* detailsController = [friendListController.assembly userDetailsControllerForUser:aUser];
 ```
 
 <br/>
