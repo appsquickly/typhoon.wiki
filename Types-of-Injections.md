@@ -175,7 +175,7 @@ Run-time arguments allow defining a factory on the assembly interface. Here is a
 }
 ```
 
-We can now user the factory as follows: 
+We can obtain a UserDetailsViewController with both the static and runtime dependencies as follows:
 
 ```objective-c
 User* aUser = currentController.selectedUser;
