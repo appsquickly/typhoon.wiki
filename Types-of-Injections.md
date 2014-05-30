@@ -289,9 +289,12 @@ Typhoon supports circular dependencies in properties and methods.
 
 - (id)appSettingsController
 {
-    return [TyphoonDefinition withClass:[AppSettingsController class] configuration:^(TyphoonDefinition* definition)
+    return [TyphoonDefinition withClass:[AppSettingsController class] 
+        configuration:^(TyphoonDefinition* definition)
+
     {
-        [definition useInitializer:@selector(initWithSoundManager:settingsView:) parameters:^(TyphoonMethod* initializer)
+        [definition useInitializer:@selector(initWithSoundManager:settingsView:) 
+            parameters:^(TyphoonMethod* initializer)
         {
             [initializer injectParameterWith:[_kernel soundManager]];
             [initializer injectParameterWith:[self appSettingsView]];
@@ -302,9 +305,11 @@ Typhoon supports circular dependencies in properties and methods.
 
 - (id)appSettingsView
 {
-    return [TyphoonDefinition withClass:[AppSettingsView class] configuration:^(TyphoonDefinition* definition)
+    return [TyphoonDefinition withClass:[AppSettingsView class] 
+        configuration:^(TyphoonDefinition* definition)
     {
-        [definition injectProperty:@selector(delegate) with:[self appSettingsController]];
+        [definition injectProperty:@selector(delegate) with:
+            [self appSettingsController]];
     }];
 }
 ```
