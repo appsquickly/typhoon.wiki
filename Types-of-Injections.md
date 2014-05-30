@@ -193,7 +193,8 @@ We can obtain a UserDetailsViewController with both the static and runtime depen
 
 ```objective-c
 User* aUser = friendListController.selectedUser;
-UserDetailsViewController* detailsController = [friendListController.assembly userDetailsControllerForUser:aUser];
+UserDetailsViewController* detailsController = [friendListController.assembly
+    userDetailsControllerForUser:aUser];
 ```
 
 <br/>
