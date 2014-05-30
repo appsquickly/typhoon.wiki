@@ -175,6 +175,20 @@ Run-time arguments allow defining a factory on the assembly interface. Here is a
 }
 ```
 
+So having defined the UserDetailsViewControllerWith a runtime argument, we can now inject the assembly on the FriendListViewController as follows:
+
+```objective-c
+- (id)friendListController
+{
+    return [TyphoonDefinition withClass:[FriendListViewController class]   
+        configuration:^(TyphoonDefinition *definition) {
+
+        [definition injectProperty:@selector(assembly) with:self]; 
+    }];
+}
+```
+
+
 We can obtain a UserDetailsViewController with both the static and runtime dependencies as follows:
 
 ```objective-c
