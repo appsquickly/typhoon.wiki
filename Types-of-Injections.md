@@ -134,34 +134,60 @@ As an alternative to declaring the property injection methods in the assembly, i
 
 #Injection with Run-time Arguments
 
-We can use the assembly interface to pass in run-time arguments, as follows: 
+Typhoon allows defining components with run-time arguments, in order to implement the factory pattern. 
+
+The factory pattern is a common good practice to create objects that mix both dependencies and parametrization. Factories are also very suited to “hide” dependencies of the created objects, which the creator does not have to care about. Factories are usually a lot of boilerplate code, prone to tedious repetition and human error. By defining components that mix static dependencies and run-time arguments, Typhoon can create these factories for you. 
+
+Here's a concrete example of when to use the factory pattern: Imagine having two view controllers with the following interfaces:
 
 ```objective-c
-- (id)knightWithDamselsRescued:(NSNumber *)damselsRescued
+@interface FriendListViewController
+- (instancetype)initWithUsersService:(UsersService *)usersService; // dependency
+@end
+
+@interface UserDetailsViewController
+- (instancetype)initWithPhotoService:(PhotoService *)photoService // dependency
+                                user:(User *)user;
+@end
+```
+
+The FriendListViewController will show a list of users and the UserDetailsViewController will show the details (including a nice photo) for the user passed as an argument. 
+
+From those two interfaces it is obvious that ParentViewController is missing a piece to create instances of ChildViewController: the dependency of PhotoService. One solution will be making the ParentViewController also depend on PhotoService, but that is an artificial dependency and presents a lot of problems, such as a "dependency explosion" - the early instantiation of all of PhotoService's dependencies, leading to excessive memory consumption, and so on. 
+
+The best solution is to let ParentViewController use a factory that returns an instance of the ChildViewController for the required user. 
+
+Run-time arguments allow defining a factory on the assembly interface. Here is an example: 
+
+```objective-c
+- (id)userDetailsControllerForUser:(User *)user
 {
-    return [TyphoonDefinition withClass:[Knight class] configuration:^(TyphoonDefinition *definition) {
-        [definition useInitializer:@selector(initWithDamselsRescued:foo:) 
+    return [TyphoonDefinition withClass:[UserDetailsViewController class]   
+        configuration:^(TyphoonDefinition *definition) {
+
+        [definition useInitializer:@selector(initWithPhotoService:user) 
             parameters:^(TyphoonMethod *initializer) {
 
-            [initializer injectParameterWith:damselsRescued];
-            [initializer injectParameterWith:[self knightWithFoobarKnightWithDamselsRescued:damselsRescued]];
+            [initializer injectParameterWith:[self photoService];
+            [initializer injectParameterWith:user];
         }];
     }];
 }
 ```
 
-And now pass the runtime arguments as follows: 
+We can now user the factory as follows: 
 
 ```objective-c
-Knight* knight = [_assembly knightWithDamselsRescued:@(12)];
+User* aUser = currentController.selectedUser;
+UserDetailsViewController* detailsController = [currentController.assembly userDetailsControllerForUser:aUser];
 ```
-
-. . the static dependencies will be pre-wired. 
 
 <br/>
 
+* If you wish to have a looser coupling to Typhoon, you can define a protocol that implements your factory method, and implement it by having the assembly conform to this protocol. 
 * Runtime arguments can be <a href="Propagating runtime arguments#propagating-run-time-arguments-through-to-dependencies">propagated through to dependencies</a>.
 * Runtime arguments can be used with <a href="Propagating runtime arguments#using-runtime-arguments-with-circular-dependencies">circular dependencies</a>. 
+
 
 <br/>
 
