@@ -29,7 +29,7 @@ git config filter.typhoonheader.clean '`git rev-parse --git-dir`/../Scripts/typh
 
 This two config entries register the filter that will add the right header for you.
 
-## Command-Line Build
+## Command-Line Build (Optional) 
 
 Builds unit tests, integration tests and code coverage reports. Installs Typhoon documentation into Xcode.
 
@@ -38,12 +38,8 @@ Builds unit tests, integration tests and code coverage reports. Installs Typhoon
 We recommended installing CLI build dependencies using homebrew (http://brew.sh).
 
 ```sh
-brew install gradle
-
 brew install lcov
-
 brew install appledoc
-
 brew install doxygen
 brew install graphviz
 ```
@@ -53,7 +49,7 @@ NB: Xcode 4.3+ requires command-line tools to be installed separately.
 ### Building
 
 ```sh
-gradle test
+ant
 ```
 
 ### Code Style
