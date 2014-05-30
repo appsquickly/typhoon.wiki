@@ -46,12 +46,18 @@ brew install graphviz
 
 NB: Xcode 4.3+ requires command-line tools to be installed separately. 
 
-### Building
+. . and now run
 
 ```sh
 ant
 ```
 
+This performs:
+
+* iOS tests
+* OSX tests
+* generates test coverage report
+* generates api docs
 ### Code Style
 
 The AppCode project included in the repository has a complete set of code styles that AppCode will help you to follow. There is also a `StyleSettings.plist` for [ObjClean](http://objclean.com/), but the Build Step is not in the project. You can execute the following command from the Typhoon main directory if you want to manually check:
