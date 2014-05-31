@@ -1,4 +1,6 @@
-Back to [Types of Injections](injection-with-run-time-arguments)
+**Back to [Types of Injections](injection-with-run-time-arguments)**
+
+<br/>
 
 Typhoon allows defining components with run-time arguments, in order to implement the factory pattern.
 
