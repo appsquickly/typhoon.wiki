@@ -24,7 +24,18 @@ The best solution is to let ParentViewController use a factory that returns an i
 Run-time arguments allow defining a factory on the assembly interface. Here is an example:
 
 ```objective-c
+- (id)userDetailsControllerForUser:(User *)user
+{
+    return [TyphoonDefinition withClass:[UserDetailsViewController class]   
+        configuration:^(TyphoonDefinition *definition) {
 
+        [definition useInitializer:@selector(initWithPhotoService:user) 
+            parameters:^(TyphoonMethod *initializer) {
+
+            [initializer injectParameterWith:[self photoService];
+            [initializer injectParameterWith:user];
+        }];
+    }];
 }
 ```
 
