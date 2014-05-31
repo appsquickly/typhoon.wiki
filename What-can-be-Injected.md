@@ -1,6 +1,6 @@
 [Types of Injections](Types of Injections) | **What can be Injected** | [[Modules]] | [[Scopes]] | [Obtaining Built Components](Obtaining-Built-Components) | [Integration Testing](Integration Testing) 
 
-An application is assembled in the following ways: 
+An application component is assembled in the following ways: 
 
 * <a href="#injecting-other-components-from-the-assembly">By linking instances of collaborating classes together</a>
 * <a href="#injecting-configuration">By injecting simple objects and primitive values, in order to perform ***configuration***</a>
