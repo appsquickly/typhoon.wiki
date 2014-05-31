@@ -1,4 +1,4 @@
-**Back to [Types of Injections](injection-with-run-time-arguments)**
+**Back to [Types of Injections](Types of Injections)**
 
 <br/>
 
