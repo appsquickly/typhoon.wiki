@@ -13,6 +13,12 @@ For example, instead of having a controller as follows:
 We can instead define:
 
 ```objective-c
+@protcol UserDetailsControllerFactory
+
+- (id)userDetailsControllerForUser:(User *)user;
+
+@end
+
 @interface FriendListViewController
 
 @property (nonatomic, strong, readonly) id<UserDetailsControllerFactory> detailsControllerFactory;
@@ -23,6 +29,12 @@ We can instead define:
 We then have the MyAssembly interface conform to this protocol, so that we can inject it into the FriendListViewController as follows: 
 
 ```objective-c
+
+@interface MyAssembly : TyphoonAssembly<UserDetailsControllerFactory>
+@end
+
+@implementation MyAssembly
+
 - (id)friendListController
 {
  return [TyphoonDefinition withClass:[FriendListViewController class]
@@ -31,5 +43,21 @@ We then have the MyAssembly interface conform to this protocol, so that we can i
  [definition injectProperty:@selector(detailsControllerFactory) with:self];
  }];
 }
+
+- (id)userDetailsControllerForUser:(User *)user
+{
+    return [TyphoonDefinition withClass:[UserDetailsViewController class]   
+        configuration:^(TyphoonDefinition *definition) {
+
+        [definition useInitializer:@selector(initWithPhotoService:user) 
+            parameters:^(TyphoonMethod *initializer) {
+
+            [initializer injectParameterWith:[self photoService];
+            [initializer injectParameterWith:user];
+        }];
+    }];
+}
+
+@end
 ```
 
