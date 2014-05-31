@@ -6,7 +6,7 @@ Typhoon allows defining components with run-time arguments, in order to implemen
 
 The factory pattern is a common good practice to create objects that mix both dependencies and parametrization. Factories are also very suited to “hide” dependencies of the created objects, which the creator does not have to care about. Factories are usually a lot of boilerplate code, prone to tedious repetition and human error. By defining components that mix static dependencies and run-time arguments, Typhoon can create these factories for you.
 
-Here's a concrete example of when to use the factory pattern: Imagine having two view controllers with the following interfaces:
+Here's a concrete example: Imagine having two view controllers with the following interfaces:
 
 ```objective-c
 @interface FriendListViewController
@@ -64,4 +64,5 @@ UserDetailsViewController* detailsController = [friendListController.assembly
  userDetailsControllerForUser:aUser];
 User* aUser = self.selectedUser;
 ```
-<br/> 
+<br/>
+
