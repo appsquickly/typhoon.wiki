@@ -30,5 +30,6 @@ We then have the MyAssembly interface conform to this protocol, so that we can i
 
  [definition injectProperty:@selector(detailsControllerFactory) with:self];
  }];
-```
 }
+```
+
