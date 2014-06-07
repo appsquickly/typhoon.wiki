@@ -12,6 +12,7 @@
 * <a href="#injecting-collections">Injecting collections</a>
 * <a href="#injecting-objects-produced-by-other-components">Injecting objects produced by other components</a>
 * <a href="#circular-dependencies">Circular dependencies</a>
+* <a href="#abstract-and-base-definitions">Abstract and Base Definitions</a>
 
 <br/>
 
@@ -279,3 +280,41 @@ Typhoon supports circular dependencies in properties and methods.
 
 <br/>
 
+#Abstract and Base Definitions
+
+If you wish to encapsulate configuration that will be shared among a number of derived components, you can do so as follows. 
+
+**Define the base definition:**
+
+```objective-c
+- (id)abstractClient
+{
+    return [TyphoonDefinition withClass:[ClientBase class] configuration:^(TyphoonDefinition* definition)
+    {
+        [definition injectProperty:@selector(serviceUrl) with:[
+            NSURL URLWithString:@"https://zaps.com/serviceRequest"]];
+        [definition injectProperty:@selector(networkMonitor) with:([self internetMonitor])];
+        [definition injectProperty:@selector(allowInvalidSSLCertificates) with:@(YES)];
+        [definition injectProperty:@selector(logRequests) with:@(YES)];
+        [definition injectProperty:@selector(logResponses) with:@(YES)];
+    }];
+}
+```
+
+**And now derive from it as follows:**
+
+```objective-c
+
+- (id)notificationClient
+{
+    return [TyphoonDefinition withClass:[StoreClient class] configuration:^(TyphoonDefinition* definition)
+    {
+        definition.scope = TyphoonScopeWeakSingleton;
+        definition.parent = [self abstractClient];
+
+        //More config specific to the sub-class. 
+        [definition injectProperty:@selector(registered) with:@(NO)];
+    }];
+}
+
+```
