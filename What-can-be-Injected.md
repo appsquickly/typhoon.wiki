@@ -64,7 +64,8 @@ Besides injecting other Typhoon-built components, Typhoon can perform configurat
 ###Injecting a Simple Object
 
 ```objective-c
-[definition injectProperty:@selector(serviceUrl) with:[NSURL URLWithString:@"http://www.myapp.com/service"]]; 
+[definition injectProperty:@selector(serviceUrl) with:
+    [NSURL URLWithString:@"http://www.myapp.com/service"]]; 
 ```
 
 ###Using Auto-boxing / NSValue to inject primitives
