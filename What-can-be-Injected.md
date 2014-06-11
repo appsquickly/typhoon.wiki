@@ -105,7 +105,7 @@ service.url=NSURL(http://my.backend.net/service-gateway)
 to attach a properties file **at run-time:**
 
 ```objective-c
-TyphoonPropertyPlaceholderConfigurer* configurer = [TyphoonPropertyPlaceholderConfigurer configurer];
+TyphoonConfigPostProcessor* configurer = [TyphoonConfigPostProcessor configurer];
 [configurer usePropertyStyleResource:[TyphoonBundleResource withName:@"SomeProperties.properties"]];
 [factory attachPostProcessor:configurer];
 ```
@@ -115,14 +115,16 @@ TyphoonPropertyPlaceholderConfigurer* configurer = [TyphoonPropertyPlaceholderCo
 ```objective-c
 - (id)propertyPlaceHolderConfigurer
 {
-    return [TyphoonDefinition propertyPlaceholderWithResource:[TyphoonBundleResource withName:@"SomeProperties.properties"]];
+    return [TyphoonDefinition propertyPlaceholderWithResource:
+        [TyphoonBundleResource withName:@"SomeProperties.properties"]];
 }
 ```
 
 . . And now reference a value as follows: 
 
 ```objective-c
-[definition injectProperty:@selector(serviceUrl) with:TyphoonConfig(@"service.url")
+[definition injectProperty:@selector(serviceUrl) with:
+    TyphoonConfig(@"service.url")
 ```
 
 
@@ -198,4 +200,3 @@ As an alternative, if you're not worried about your class having a direct depend
 
 <br/>
 <br/>
-
