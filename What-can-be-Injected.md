@@ -114,10 +114,12 @@ TyphoonConfigPostProcessor* configurer = [TyphoonConfigPostProcessor configurer]
 . . to attach a properties file **at build-time**
 
 ```objective-c
-- (id)propertyPlaceHolderConfigurer
+- (id)configurer
 {
-    return [TyphoonDefinition propertyPlaceholderWithResource:
-        [TyphoonBundleResource withName:@"SomeProperties.properties"]];
+    return [TyphoonDefinition configDefinitionWithResources:@[
+        [TyphoonBundleResource withName:@"SomeProperties.properties"],
+        [TyphoonBundleResource withName:@"SomeOtherProperties.properties"]
+    ]];
 }
 ```
 
