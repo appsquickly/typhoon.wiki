@@ -68,7 +68,9 @@ Typhoon works with whatever test runners, matching libraries, and mocking librar
 @end
 ```
 
-***Whatever test framework you're using, we recommend that tests use their own TyphoonComponentFactory (in setUp, before block, etc) and not borrow the one from AppDelegate.*** This makes it easy to configure the assembly for testing. As most tests will use the same assembly, you can create a category or utility method to load the integration test assembly. 
+####What component factory should my tests use? 
+
+Whatever test framework you're using, we recommend that tests use their own TyphoonComponentFactory (in setUp, before block, etc) and not borrow the one from AppDelegate. This makes it easy to configure the assembly for testing. As most tests will use the same assembly, you can create a category or utility method to load the integration test assembly. 
 
 <br/>
 <br/>
