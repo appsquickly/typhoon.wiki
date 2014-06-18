@@ -130,7 +130,32 @@ TyphoonConfigPostProcessor* configurer = [TyphoonConfigPostProcessor configurer]
     TyphoonConfig(@"service.url")
 ```
 
+####Supported formats for properties
 
+Besides .properties style of config, the following formats are also supported. 
+
+**Plist/Native Xcode:**
+
+```xml
+<plist version="1.0">
+    <dict>
+        <key>hasHorse</key>
+        <true/>
+        <key>damsels</key>
+        <integer>28</integer>
+    </dict>
+</plist>
+```
+**Json:**
+{
+    "config": {
+        "damsels_rescued": 42,
+        "hasHorseWillTravel": true
+    }
+}
+```json
+
+```
 In the properties file above, we declare the required type and define will convert our value for us. Typhoon contains pre-built type converters, or you can register your own, as follows: 
 
 Create a class that conforms to the following: 
