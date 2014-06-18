@@ -90,7 +90,7 @@ If you wish, configuration information can also be extracted into a properties f
 
 ####Create a properties file with the values, as follows: 
 
-```yaml
+```properties
 
 #for primitive values just write the property value
 damsels.rescued=12
@@ -130,32 +130,6 @@ TyphoonConfigPostProcessor* configurer = [TyphoonConfigPostProcessor configurer]
     TyphoonConfig(@"service.url")
 ```
 
-####Supported formats for properties
-
-Besides .properties style of config, the following formats are also supported. 
-
-**Plist/Native Xcode:**
-
-```xml
-<plist version="1.0">
-    <dict>
-        <key>hasHorse</key>
-        <true/>
-        <key>damsels</key>
-        <integer>28</integer>
-    </dict>
-</plist>
-```
-**Json:**
-{
-    "config": {
-        "damsels_rescued": 42,
-        "hasHorseWillTravel": true
-    }
-}
-```json
-
-```
 In the properties file above, we declare the required type and define will convert our value for us. Typhoon contains pre-built type converters, or you can register your own, as follows: 
 
 Create a class that conforms to the following: 
@@ -179,6 +153,36 @@ Create a class that conforms to the following:
     return [TyphoonDefinition withClass:[YourConverterClass class]];
 }
 ```
+
+<br/>
+
+####Supported formats for properties
+
+Besides the .properties style of config shown above, the following formats are supported. 
+
+**Plist (ie native Cocoa):**
+
+```xml
+<plist version="1.0">
+    <dict>
+        <key>hasHorse</key>
+        <true/>
+        <key>damsels</key>
+        <integer>28</integer>
+    </dict>
+</plist>
+```
+**Json:**
+
+```json
+{
+    "config": {
+        "damsels_rescued": 42,
+        "hasHorseWillTravel": true
+    }
+}
+```
+
 
 <br/>
 <br/>
