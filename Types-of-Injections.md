@@ -157,7 +157,8 @@ We can obtain a UserDetailsViewController with both the static and runtime depen
 
 ```objective-c
 User* aUser = self.selectedUser;
-UserDetailsViewController* detailsController = [assembly userDetailsControllerForUser:aUser];
+UserDetailsViewController* detailsController = 
+    [assembly userDetailsControllerForUser:aUser];
 ```
 
 <br/>
