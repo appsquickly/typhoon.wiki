@@ -174,9 +174,6 @@ UserDetailsViewController* detailsController =
 * Run-time arguments must always be an object. Primitives are not possible. 
 * Run-time arguments must be passed in to your definitions exactly as-is. Its not possible to manipulate the argument by calling any methods on it. 
 
-. if either of the above are required its necessary to instead create a custom factory. 
-
-
 <br/>
 
 
