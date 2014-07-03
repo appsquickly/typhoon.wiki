@@ -70,7 +70,7 @@ Besides injecting other Typhoon-built components, Typhoon can perform configurat
 
 ###Using Auto-boxing / NSValue to inject primitives
 
-Most primitives can be injected using auto-boxing. C-style strings and structs can be injected as an NSValue, Typhoon will unpack the value onto the object instance. 
+Primitives can be injected using auto-boxing. C-style strings and structs can be injected as an NSValue, Typhoon will unpack the value onto the object instance. 
 
 ```objective-c
 [initializer injectParameterWith:@(NSPrivateQueueConcurrencyType)]; 
