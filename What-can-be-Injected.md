@@ -15,7 +15,7 @@ Typhoon can be used for injecting built components, in the following two ways:
 For properties, the Objective-C run-time provides type-introspection. Therefore, injection can be done by matching the required-type, as follows: 
 
 ```objective-c
-- (id)knight
+- (Knight *)knight
 {
     return [TyphoonDefinition withClass:[Knight class] configuration:^(TyphoonDefinition *definition) {
         [definition injectProperty:@selector(quest)];
@@ -34,14 +34,14 @@ For properties, the Objective-C run-time provides type-introspection. Therefore,
 Injection can be done by reference. This is useful in the common requirement you have multiple components matching the same class or protocol. The injection is done by referencing a method in the assembly, meaning you can use all of your IDE refactoring tools, as you normally would. 
 
 ```objective-c
-- (id)knight
+- (Knight *)knight
 {
     return [TyphoonDefinition withClass:[Knight class] configuration:^(TyphoonDefinition *definition) {
         [definition injectProperty:@selector(quest) with:[self defaultQuest]];
     }];
 }
 
-- (id)knightWithQuestFromAnotherModule
+- (Knight *)knightWithQuestFromAnotherModule
 {
     return [TyphoonDefinition withClass:[Knight class] configuration:^(TyphoonDefinition *definition) {
         [definition injectProperty:@selector(quest) with:[_questModule scaryQuest]];
@@ -114,6 +114,7 @@ TyphoonConfigPostProcessor* configurer = [TyphoonConfigPostProcessor configurer]
 . . to attach a properties file **at build-time**
 
 ```objective-c
+
 - (id)configurer
 {
     return [TyphoonDefinition configDefinitionWithResources:@[
@@ -192,7 +193,7 @@ Besides the .properties style of config shown above, the following formats are s
 The assembly itself can be injected. This is useful in order to proceed from one object-graph to another, for example, loading a new view controller to proceed to from the existing one. 
 
 ```objective-c
-- (id)rootController
+- (RootViewController *)rootController
 {
     return [TyphoonDefinition withClass:[RootViewController class] configuration:^(TyphoonDefinition* definition)
     {
