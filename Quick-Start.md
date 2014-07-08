@@ -6,11 +6,11 @@ First, create a sub-class of TyphoonAssembly as follows:
 ```objective-c
 @interface MiddleAgesAssembly : TyphoonAssembly
 
-- (id)basicKnight;
+- (Knight*)basicKnight;
 
-- (id)cavalryMan;
+- (Knight*)cavalryMan;
 
-- (id)defaultQuest;
+- (id<Quest>)defaultQuest;
 
 @end
 ```
@@ -23,7 +23,7 @@ Add the method names in the header. This will allow compile-time checking and ID
 
 ```objective-c
 
-- (id)basicKnight
+- (Knight*)basicKnight
 {
     return [TyphoonDefinition withClass:[Knight class] configuration:^(TyphoonDefinition* definition)
     {
@@ -35,7 +35,7 @@ Add the method names in the header. This will allow compile-time checking and ID
     }];
 }
 
-- (id)defaultQuest
+- (id<Quest>)defaultQuest
 {
     return [TyphoonDefinition withClass:[CampaignQuest class]];
 }
