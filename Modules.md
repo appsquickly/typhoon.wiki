@@ -18,11 +18,11 @@ We create an assembly that’s going to use the interface from another assembly
 @property(nonatomic, strong, readonly) NetworkComponents* networkComponents;
 @property(nonatomic, strong, readonly) PersistenceComponents* persistenceComponents;
 
-- (id)rootViewController;
+- (RootViewController *)rootViewController;
 
-- (id)signUpViewController;
+- (SignUpViewController *)signUpViewController;
 
-- (id)storeViewController;
+- (StoreViewController *)storeViewController;
 
 @end
 ```
@@ -42,7 +42,7 @@ Notice in the header how we provide the following:
 @implementation UIAssembly
 
 
-- (id)rootViewController
+- (RootViewController *)rootViewController
 {
     return [TyphoonDefinition withClass:[RootViewController class] configuration:^(TyphoonDefinition* definition)
     {
@@ -51,7 +51,7 @@ Notice in the header how we provide the following:
 }
 
 
-- (id)signUpViewController
+- (SignUpViewController *)signUpViewController
 {
     return [TyphoonDefinition withClass:[SignUpViewController class] configuration:^(TyphoonInitializer* initializer)
     {        
@@ -59,7 +59,7 @@ Notice in the header how we provide the following:
     }];
 }
 
-- (id)storeViewController
+- (StoreViewController *)storeViewController
 {
     //etc. . . 
 }
@@ -75,7 +75,7 @@ Notice in the header how we provide the following:
 @implementation NetworkComponents
 
 
-- (id)signUpClient
+- (id<SignUpClient>)signUpClient
 {
     return [TyphoonDefinition withClass:[SignUpClientDefaultImpl class] configuration:^(TyphoonDefinition* definition)
     {
@@ -83,7 +83,7 @@ Notice in the header how we provide the following:
     }];
 }
 
-- (id)storeClient
+- (id<StoreClient>)storeClient
 {
     return [TyphoonDefinition withClass:[StoreClientDefaultImpl class] configuration:^(TyphoonDefinition* definition)
     {
@@ -93,7 +93,7 @@ Notice in the header how we provide the following:
 }
 
 
-- (id)abstractClient
+- (ClientBase *)abstractClient
 {
     return [TyphoonDefinition withClass:[ClientBase class] configuration:^(TyphoonDefinition* definition)
     {
@@ -106,7 +106,7 @@ Notice in the header how we provide the following:
 }
 
 
-- (id)networkMonitor
+- (Reachability *)networkMonitor
 {
     return [TyphoonDefinition withClass:[Reachability class] initialization:^(TyphoonInitializer* initializer)
     {
