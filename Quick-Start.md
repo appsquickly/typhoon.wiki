@@ -6,11 +6,11 @@ First, create a sub-class of TyphoonAssembly as follows:
 ```objective-c
 @interface MiddleAgesAssembly : TyphoonAssembly
 
-- (Knight*)basicKnight;
+- (id)basicKnight;
 
-- (Knight*)cavalryMan;
+- (id)cavalryMan;
 
-- (id<Quest>)defaultQuest;
+- (id)defaultQuest;
 
 @end
 ```
