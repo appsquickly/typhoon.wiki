@@ -21,9 +21,9 @@ All injections are defined within one or more TyphoonAssembly sub-classes.
 ```objective-c
 @interface YourApplicationAssembly : TyphoonAssembly
 
-- (id)firstComponent
+- (Knight*)firstComponent
 
-- (id)anotherComponent;
+- (id<Quest>)anotherComponent;
 
 //etc. . . 
 
@@ -40,7 +40,7 @@ All injections are defined within one or more TyphoonAssembly sub-classes.
 
 ```objective-c
 
-- (id)basicKnight
+- (Knight*)basicKnight
 {
     return [TyphoonDefinition withClass:[Knight class] 
         configuration:^(TyphoonDefinition* definition) {
@@ -57,7 +57,7 @@ All injections are defined within one or more TyphoonAssembly sub-classes.
     }];
 }
 
-- (id)defaultQuest
+- (id<Quest>)defaultQuest
 {
     return [TyphoonDefinition withClass:[CampaignQuest class]];
 }
@@ -76,7 +76,7 @@ Initializer injections can also be mixed with the kinds that follow. . .
 #Property Injection
 
 ```objective-c
-- (id)cavalryMan
+- (Knight*)cavalryMan
 {
     return [TyphoonDefinition withClass:[CavalryMan class] configuration:^(TyphoonDefinition *definition) {
         [definition injectProperty:@selector(quest) with:[self defaultQuest]];
@@ -92,7 +92,7 @@ Initializer injections can also be mixed with the kinds that follow. . .
 Besides properties, methods with one or more parameters can be injected. 
 
 ```objective-c
-- (id)knightWithMethodInjection
+- (Knight*)knightWithMethodInjection
 {
     return [TyphoonDefinition withClass:[Knight class] configuration:^(TyphoonDefinition *definition) {
         [definition injectMethod:@selector(setQuest:andDamselsRescued:) parameters:^(TyphoonMethod *method) {
@@ -138,7 +138,7 @@ As an alternative to declaring the property injection methods in the assembly, i
 Run-time arguments allow defining a factory on the assembly interface. Here is an example: 
 
 ```objective-c
-- (id)userDetailsControllerForUser:(User *)user
+- (UserDetailsController *)userDetailsControllerForUser:(User *)user
 {
     return [TyphoonDefinition withClass:[UserDetailsViewController class]   
         configuration:^(TyphoonDefinition *definition) {
@@ -188,7 +188,7 @@ Typhoon will inject collections - NSArray, NSSet, NSDictionary and their mutable
 Example: 
 
 ```objective-c
-- (id)knightWithCollections
+- (Knight *)knightWithCollections
 {
     return [TyphoonDefinition withClass:[CavalryMan class] configuration:^(TyphoonDefinition *definition) {
 
@@ -210,12 +210,12 @@ Example:
 Sometimes its necessary to have a component that creates other components. For example a legacy singleton that produces objects you'd like to inject into other classes in your app. 
 
 ```objective-c
-- (id)swordFactory
+- (SwordFactory *)swordFactory
 {
     return [TyphoonDefinition withClass:[SwordFactory class]];
 }
 
-- (id)knightWithEquipment
+- (Knight *)knightWithEquipment
 {
     return [TyphoonDefinition withClass:[Knight class] configuration:^(TyphoonDefinition* definition)
     {
@@ -230,12 +230,12 @@ Sometimes its necessary to have a component that creates other components. For e
 We can also register in the assembly an object that is produced by another component. Example: 
 
 ```objective-c
-- (id)swordFactory
+- (SwordFactory *)swordFactory
 {
     return [TyphoonDefinition withClass:[SwordFactory class]];
 }
 
-- (id)blueSword
+- (Sword *)blueSword
 {
     return [TyphoonDefinition withFactory:[self swordFactory] 
         selector:@selector(swordWithSpecification:) 
@@ -257,7 +257,7 @@ Typhoon supports circular dependencies in properties and methods.
 
 ```objective-c
 
-- (id)appSettingsController
+- (SettingsController *)appSettingsController
 {
     return [TyphoonDefinition withClass:[AppSettingsController class] 
         configuration:^(TyphoonDefinition* definition)
@@ -273,7 +273,7 @@ Typhoon supports circular dependencies in properties and methods.
     }];
 }
 
-- (id)appSettingsView
+- (SettingsView *)appSettingsView
 {
     return [TyphoonDefinition withClass:[AppSettingsView class] 
         configuration:^(TyphoonDefinition* definition)
@@ -293,7 +293,7 @@ If you wish to encapsulate configuration that will be shared among a number of d
 **Define the base definition:**
 
 ```objective-c
-- (id)abstractClient
+- (ClientBase *)abstractClient
 {
     return [TyphoonDefinition withClass:[ClientBase class] configuration:^(TyphoonDefinition* definition)
     {
@@ -311,7 +311,7 @@ If you wish to encapsulate configuration that will be shared among a number of d
 
 ```objective-c
 
-- (id)notificationClient
+- (StoreClient *)storeClient
 {
     return [TyphoonDefinition withClass:[StoreClient class] configuration:^(TyphoonDefinition* definition)
     {
