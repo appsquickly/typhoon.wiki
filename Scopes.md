@@ -21,7 +21,7 @@ Indicates that a shared instance should be created as long as necessary. When yo
 #Setting Scope for a Component:
 
 ```objective-c
-- (id)rootController
+- (RootViewController *)rootController
 {
     return [TyphoonDefinition withClass:[RootViewController class] configuration:^(TyphoonDefinition* definition)
     {
