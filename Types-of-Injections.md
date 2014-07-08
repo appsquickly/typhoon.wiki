@@ -21,7 +21,7 @@ All injections are defined within one or more TyphoonAssembly sub-classes.
 ```objective-c
 @interface YourApplicationAssembly : TyphoonAssembly
 
-- (Knight*)firstComponent
+- (Knight *)firstComponent
 
 - (id<Quest>)anotherComponent;
 
@@ -40,7 +40,7 @@ All injections are defined within one or more TyphoonAssembly sub-classes.
 
 ```objective-c
 
-- (Knight*)basicKnight
+- (Knight *)basicKnight
 {
     return [TyphoonDefinition withClass:[Knight class] 
         configuration:^(TyphoonDefinition* definition) {
@@ -76,7 +76,7 @@ Initializer injections can also be mixed with the kinds that follow. . .
 #Property Injection
 
 ```objective-c
-- (Knight*)cavalryMan
+- (Knight *)cavalryMan
 {
     return [TyphoonDefinition withClass:[CavalryMan class] configuration:^(TyphoonDefinition *definition) {
         [definition injectProperty:@selector(quest) with:[self defaultQuest]];
@@ -92,7 +92,7 @@ Initializer injections can also be mixed with the kinds that follow. . .
 Besides properties, methods with one or more parameters can be injected. 
 
 ```objective-c
-- (Knight*)knightWithMethodInjection
+- (Knight *)knightWithMethodInjection
 {
     return [TyphoonDefinition withClass:[Knight class] configuration:^(TyphoonDefinition *definition) {
         [definition injectMethod:@selector(setQuest:andDamselsRescued:) parameters:^(TyphoonMethod *method) {
