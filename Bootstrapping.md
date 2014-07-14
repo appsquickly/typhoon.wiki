@@ -23,12 +23,10 @@ Tighter integration is available for an app that is fully Typhoon-powered. For i
 
 ![Edit Plist](https://raw.githubusercontent.com/typhoon-framework/Typhoon/gh-pages/bootstrap-ios.png) 
 
-The following plist keys are supported: 
+If you have a specific iPhone or iPad assembly, the following keys take precedence over 'TyphoonInitialAssemblies'
 
-* TyphoonInitialAssemblies 
-* TyphoonInitialAssemblies(iPhone) : Takes precedence over TyphoonInitialAssemblies
-* TyphoonInitialAssemblies(iPad) : Takes precedence over TyphoonInitialAssemblies
-
+* TyphoonInitialAssemblies(iPhone) 
+* TyphoonInitialAssemblies(iPad) 
 
 ### Define injections for App Delegate
 
