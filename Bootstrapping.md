@@ -14,12 +14,24 @@ Knight* knight = [(MiddleAgesAssembly*) factory basicKnight];
 
 For iOS, the following process has some advantages over the 'anywhere' process: 
 
-* Seamless integration to app delegate. 
+* Non-invasive : No references to Typhoon in your code-base, except for resolution of components via assembly interfaces. 
 * Supports UIStateRestoration in storyboards. 
 
 ### Declare Typhoon Assemblies in App-info plist. 
 
 ![Edit Plist](https://raw.githubusercontent.com/typhoon-framework/Typhoon/gh-pages/bootstrap-ios.png) 
+
+### Define injections for App Delegate
+
+```objc
+- (AppDelegate *)appDelegate
+{
+    return [TyphoonDefinition withClass:[AppDelegate class] configuration:^(TyphoonDefinition *definition)
+        {
+            [definition injectProperty:@selector(rootController) with:[self rootController]];
+        }];
+}
+```
 
 
 
