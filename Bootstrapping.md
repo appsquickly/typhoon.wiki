@@ -12,9 +12,14 @@ Knight* knight = [(MiddleAgesAssembly*) factory basicKnight];
 
 #iOS 
 
-The 'anywhere' process of bootstrapping Typhoon described above can be used in iOS applications. Alternatively, the following approach can be taken. 
+For iOS, the following process has some advantages over the 'anywhere' process: 
 
-##Edit Plist
+* Seamless integration to app delegate. 
+* Supports UIStateRestoration in storyboards. 
 
-Add Typhoon assemblies to your app's plist: 
+### Declare Typhoon Assemblies in App-info plist. 
+
+![Edit Plist](https://raw.githubusercontent.com/typhoon-framework/Typhoon/gh-pages/bootstrap-ios.png) 
+
+
 
