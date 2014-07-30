@@ -4,7 +4,7 @@ To pass primitive values into assembly interface as run-time argument wrap them 
 
 All primitive values can be wrapped into NSValue (or its subclass NSNumber). 
 
-### Example: Inject scalar values
+### Example1: Inject scalar values
 
 For example you have an object:
 ```objc
@@ -23,7 +23,43 @@ Prepare definition for that:
     }];
 }
 ```
-then call you factory via assembly interface, like this:
+then call your factory via assembly interface, like this:
 ```objc
 People *people = [factory peopleWithAge:@23]; //Passed NSNumber will be unwraped into NSUInteger
+```
+
+### Example2: Inject custom structure
+
+To work with custom structures and types, I prefer to write macros like this:
+```objc
+#define NSValueFromPrimitive(primitive) ([NSValue value:&primitive withObjCType:@encode(typeof(primitive))])
+```
+Then, injection of structure whould be easy:
+
+Object:
+```objc
+typedef struct {
+    int mainNumber;
+    int secondNumber;
+} Passport;
+
+@interface People : NSObject
+@property (nonatomic) Passport passport;
+@end
+```
+Definition:
+```objc
+- (People *)peopleWithPassport:(NSValue *)passport
+{
+    return [TyphoonDefinition withClass:[People class] configuration:^(TyphoonDefinition *definition) {
+        [definition injectProperty:@selector(passport) with:passport];
+    }];
+}
+```
+Calling:
+```objc
+Passport p;
+p.mainNumber = 1234;
+p.secondNumber = 5678;
+People *people = [factory peopleWithPassport:NSValueFromPrimitive(p)];
 ```
