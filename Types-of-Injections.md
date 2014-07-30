@@ -171,7 +171,7 @@ UserDetailsViewController* detailsController =
 
 **Limitation:** 
 
-* Run-time arguments must always be an object. Primitives are not possible. 
+* Run-time arguments must always be an object. Primitives are not possible in assembly interface. ([Wrap them into NSValue](https://github.com/typhoon-framework/Typhoon/issues/201) to inject primitive values into object)
 * Run-time arguments must be passed in to your definitions exactly as-is. Its not possible to manipulate the argument by calling any methods on it. 
 
 <br/>
