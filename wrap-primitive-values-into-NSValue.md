@@ -1,8 +1,6 @@
 To pass primitive values into assembly interface as run-time argument wrap them into NSValue. 
 
-## How to wrap primitive value into NSValue
-
-All primitive values can be wrapped into NSValue (or its subclass NSNumber). 
+All primitive values can be wrapped into NSValue (or its subclass NSNumber). See examples below for details.
 
 ### Example1: Inject scalar values
 
