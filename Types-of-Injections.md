@@ -169,9 +169,9 @@ UserDetailsViewController* detailsController =
 * Runtime arguments can be [[backed by a factory protocol]].
 
 
-**Limitation:** 
+**Limitations:** 
 
-* Run-time arguments must always be an object. Primitives are not possible in assembly interface (But you can [[wrap primitive values into NSValue]]).
+* Run-time arguments must always be an object. Primitives are not possible, however they can be [wrap primitive values into NSValue](wrapped into NSValue).
 * Run-time arguments must be passed in to your definitions exactly as-is. Its not possible to manipulate the argument by calling any methods on it. 
 
 <br/>
