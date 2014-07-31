@@ -1,4 +1,4 @@
-To pass primitive values into assembly interface as run-time argument wrap them into NSValue. 
+To pass primitive values into a `TyphoonAssembly` method with run-time arguments, wrap them into NSValue. 
 
 All primitive values can be wrapped into NSValue (or its subclass NSNumber). See examples below for details.
 
