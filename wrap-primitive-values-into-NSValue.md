@@ -4,17 +4,19 @@ All primitive values can be wrapped into NSValue (or its subclass NSNumber). See
 
 ### Example1: Inject scalar values
 
-For example you have an object:
+Let's say you have an object:
 ```objc
 @interface People : NSObject
 @property (nonatomic, string) NSString *name;
 @property (nonatomic) NSUInteger age;
 @end
 ```
-and you want to inject `age` property as run-time argument. 
-Prepare definition for that:
+and you want to inject the `age` property as a run-time argument. 
+
+Let's prepare definition for that:
+
 ```objc
-- (People *)peopleWithAge:(NSNumber *)age
+- (People *)peopleAged:(NSNumber *)age
 {
     return [TyphoonDefinition withClass:[People class] configuration:^(TyphoonDefinition *definition) {
         [definition injectProperty:@selector(age) with:age];
@@ -23,16 +25,18 @@ Prepare definition for that:
 ```
 then call your factory via assembly interface, like this:
 ```objc
-People *people = [factory peopleWithAge:@23]; //Passed NSNumber will be unwraped into NSUInteger
+People *people = [factory peopleAged:@23]; //Passed NSNumber will be unwraped into NSUInteger
 ```
 
 ### Example2: Inject custom structure
 
-To work with custom structures and types, I prefer to write macros like this:
+To work with custom structures and types, we recommend a macro like this:
+
 ```objc
 #define NSValueFromPrimitive(primitive) ([NSValue value:&primitive withObjCType:@encode(typeof(primitive))])
 ```
-Then, injection of structure whould be easy:
+
+Then, injection of structure would be easy:
 
 Object:
 ```objc
