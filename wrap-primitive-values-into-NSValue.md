@@ -36,7 +36,7 @@ To work with custom structures and types, we recommend a macro like this:
 #define NSValueFromPrimitive(primitive) ([NSValue value:&primitive withObjCType:@encode(typeof(primitive))])
 ```
 
-Then, injection of structure would be easy:
+Then, inject the structure as follows: 
 
 Object:
 ```objc
