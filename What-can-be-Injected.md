@@ -84,6 +84,8 @@ const char *cString = "Hello Typhoon";
 [initializer injectParameterWith:[NSValue valueWithPointer:primitiveStruct]];
 ```
 
+More examples of injecting primitives with NSValue: [[wrap-primitive-values-into-NSValue]]
+
 ##Typhoon Config
 
 If you wish, configuration information can also be extracted into a properties file that can be stored locally or resolved dynamically. 
