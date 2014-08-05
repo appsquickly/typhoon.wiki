@@ -84,8 +84,7 @@ MiddleAgesAssembly* assembly = [MiddleAgesAssembly assembly];
 TyphoonComponentFactory* factory = [TyphoonBlockComponentFactory factoryWithAssembly:assembly];
 
 TyphoonPatcher* patcher = [[TyphoonPatcher alloc] init];
-[patcher patchDefinition:[assembly knight] withObject:^id
-{
+[patcher patchDefinitionWithSelector:@selector(knight) withObject:^id{
     Knight* mockKnight = mock([Knight class]);
     [given([mockKnight favoriteDamsels]) willReturn:@[
         @"Mary",
@@ -93,14 +92,17 @@ TyphoonPatcher* patcher = [[TyphoonPatcher alloc] init];
     ]];
 
     return mockKnight;
+
+}];
+    return mockKnight;
 }];
 
 [factory attachPostProcessor:patcher];
 
-Knight* knight = [factory componentForKey:@"knight"];
+Knight* knight = [(MiddleAgesAssembly*) factory knight];
 ```
 
-**see also:**[[Modules]]
+**see also:** [[Modules]]
 
 <br/><br/>
 
