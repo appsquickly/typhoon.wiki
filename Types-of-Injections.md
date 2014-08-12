@@ -78,7 +78,9 @@ Initializer injections can also be mixed with the kinds that follow. . .
 ```objective-c
 - (Knight *)cavalryMan
 {
-    return [TyphoonDefinition withClass:[CavalryMan class] configuration:^(TyphoonDefinition *definition) {
+    return [TyphoonDefinition withClass:[CavalryMan class] 
+        configuration:^(TyphoonDefinition *definition) {
+
         [definition injectProperty:@selector(quest) with:[self defaultQuest]];
         [definition injectProperty:@selector(damselsRescued) with:@(12)];
     }];
