@@ -61,3 +61,5 @@ We then have the MyAssembly interface conform to this protocol, so that we can i
 @end
 ```
 
+**Tip:** Backing your factory methods with a protocol means that your classes do not have a direct dependency on Typhoon, which is considered to be good practice. 
+
