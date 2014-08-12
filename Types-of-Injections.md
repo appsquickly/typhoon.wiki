@@ -94,8 +94,11 @@ Besides properties, methods with one or more parameters can be injected.
 ```objective-c
 - (Knight *)knightWithMethodInjection
 {
-    return [TyphoonDefinition withClass:[Knight class] configuration:^(TyphoonDefinition *definition) {
-        [definition injectMethod:@selector(setQuest:andDamselsRescued:) parameters:^(TyphoonMethod *method) {
+    return [TyphoonDefinition withClass:[Knight class] 
+        configuration:^(TyphoonDefinition *definition) {
+        [definition injectMethod:@selector(setQuest:andDamselsRescued:) 
+            parameters:^(TyphoonMethod *method) {
+
             [method injectParameterWith:[self defaultQuest]];
             [method injectParameterWith:@321];
         }];
@@ -109,7 +112,10 @@ Besides properties, methods with one or more parameters can be injected.
 Typhoon allows you to specify a method to be called before or after property or method injections. 
 
 ```objective-c
-definition.beforeInjections = @selector(applyAppTheme)]; //Useful for 3rd party frameworks, otherwise just use init
+
+//Useful for 3rd party frameworks, otherwise just use init
+definition.beforeInjections = @selector(applyAppTheme)]; 
+
 definition.afterInjections = @selector(checkStateAfterBuilt)];
 ```
 <br/>
@@ -190,13 +196,16 @@ Example:
 ```objective-c
 - (Knight *)knightWithCollections
 {
-    return [TyphoonDefinition withClass:[CavalryMan class] configuration:^(TyphoonDefinition *definition) {
+    return [TyphoonDefinition withClass:[CavalryMan class] 
+        configuration:^(TyphoonDefinition *definition) {
 
         [definition injectProperty:@selector(favoriteDamsels) with:@[
             @"Mary",
             @"Mary"
         ]];
-        [definition injectProperty:@selector(friends) with:[NSSet setWithObjects:[self knight], [self anotherKnight], nil]];
+        [definition injectProperty:@selector(friends) with:
+            [NSSet setWithObjects:[self knight], [self anotherKnight], nil]];
+
         [definition injectProperty:@selector(friendsDictionary) with:@{
             @"knight" : [self knight],
             @"anotherKnight" : [self anotherKnight]
