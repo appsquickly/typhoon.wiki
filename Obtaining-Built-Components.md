@@ -41,7 +41,8 @@ If you have a specific iPhone or iPad assembly, the following keys take preceden
     return [TyphoonDefinition withClass:[AppDelegate class] 
         configuration:^(TyphoonDefinition *definition)
         {
-            [definition injectProperty:@selector(rootController) with:[self rootController]];
+            [definition injectProperty:@selector(rootController)
+                 with:[self rootController]];
         }];
 }
 ```
