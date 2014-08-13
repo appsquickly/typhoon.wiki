@@ -1,6 +1,6 @@
 [Types of Injections](Types of Injections) | [What can be Injected](What can be Injected) | [[Modules]] | [[Scopes]] | **Obtaining-Built-Components** | [Integration Testing](Integration Testing) 
 
-#To obtain first components, first bootstrap Typhoon using either: 
+#First bootstrap Typhoon using either: 
 
 * Manually instantiation of a TyphoonComponentFactory anywhere within an app, command-line program or tests. 
 * Integration via your application's plist. 
