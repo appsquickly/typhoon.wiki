@@ -1,6 +1,51 @@
 [Types of Injections](Types of Injections) | [What can be Injected](What can be Injected) | [[Modules]] | [[Scopes]] | **Obtaining-Built-Components** | [[Bootstrapping]] | [Integration Testing](Integration Testing) 
 
-Built components can be obtained from Typhoon in the following ways: 
+#To obtain first components, first bootstrap Typhoon using either: 
+
+* Manually instantiation of a TyphoonComponentFactory anywhere within an app, command-line program or tests. 
+* Integration via your application's plist. 
+
+##Manual Instantiation 
+
+Manual instantiation works can be used anywhere a Typhoon assembly is required. 
+
+```objc
+TyphoonComponentFactory* factory = [[TyphoonBlockComponentFactory alloc] initWithAssemblies:@[
+    [MiddleAgesAssembly assembly]
+]];
+
+Knight* knight = [(MiddleAgesAssembly*) factory basicKnight];
+```
+
+##Plist integration 
+
+Tighter integration is available for an app that is fully Typhoon-powered. For iOS, the following process has some advantages over the manual steps above. 
+
+* Non-invasive : No references to Typhoon in your code-base, except for resolution of components via assembly interfaces. 
+* Supports UIStateRestoration in storyboards. 
+
+### Declare Typhoon Assemblies in App-info plist. 
+
+![Edit Plist](https://raw.githubusercontent.com/typhoon-framework/Typhoon/gh-pages/bootstrap-ios.png) 
+
+If you have a specific iPhone or iPad assembly, the following keys take precedence over 'TyphoonInitialAssemblies'
+
+* TyphoonInitialAssemblies(iPhone) 
+* TyphoonInitialAssemblies(iPad) 
+
+### Define injections for App Delegate
+
+```objc
+- (AppDelegate *)appDelegate
+{
+    return [TyphoonDefinition withClass:[AppDelegate class] configuration:^(TyphoonDefinition *definition)
+        {
+            [definition injectProperty:@selector(rootController) with:[self rootController]];
+        }];
+}
+```
+
+# Now built components can be obtained from Typhoon: 
 
 * <a href="#using-the-assembly-interface">Using a TyphoonAssembly sub-class's interface</a> 
 * <a href="#typhoonstoryboard">Using TyphoonStoryBoard</a> (iOS only)
@@ -9,12 +54,6 @@ Built components can be obtained from Typhoon in the following ways:
 * <a href="#making-a-component-factory-the-default">Obtaining an instance of the ***defaultFactory*** (not recommended for normal use)</a>
 
 #Using the assembly interface
-
-###When bootstrapping your application:
-
-For iOS and OSX applications, Typhoon is usually boot-strapped (ie we set up a TyphoonComponentFactory) within the AppDelegate. 
-
-Any of your TyphoonAssembly sub-classes, can pose in front of the TyphoonComponentFactory in order to resolve components. 
 
 **Example:**
 
@@ -31,9 +70,9 @@ MyAssembly* assembly = (MyAssembly) factory;
 Knight* anotherKnight = [assembly basicKnight];
 ```
 
-We can resolve further components from the factory above, however we'll typically proceed from one object graph to another, by injecting the assembly . . . 
+We can resolve further components from the factory above, however we'll typically proceed from one object graph to another, by injecting the assembly.
 
-###After boot-stropping your application:
+**Example:**
 
 By injecting an assembly on an object, we can proceed from one object-graph to another. 
 
@@ -52,11 +91,6 @@ WelcomeViewController* welcomeViewController = [self.assembly welcomeViewControl
 ```
 
 When you specify that one of your assemblies should be injected, we're actually injecting the TyphoonComponentFactory. As we've seen above, any of your TyphoonAssembly sub-classes can pose in front of the TyphoonComponentFactory, in order to make it easy to resolve components. 
-
-**By injecting the assembly itself:**
-
-* Its easy to provide a mock or stub in unit tests. 
-* We can easily provide a hand-rolled implementation if we wish to stop using Typhoon. 
 
 
 <br/>
