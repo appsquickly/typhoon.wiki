@@ -38,7 +38,8 @@ If you have a specific iPhone or iPad assembly, the following keys take preceden
 ```objc
 - (AppDelegate *)appDelegate
 {
-    return [TyphoonDefinition withClass:[AppDelegate class] configuration:^(TyphoonDefinition *definition)
+    return [TyphoonDefinition withClass:[AppDelegate class] 
+        configuration:^(TyphoonDefinition *definition)
         {
             [definition injectProperty:@selector(rootController) with:[self rootController]];
         }];
