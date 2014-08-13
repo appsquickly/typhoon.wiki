@@ -49,7 +49,7 @@ If you have a specific iPhone or iPad assembly, the following keys take preceden
 
 # Now built components can be obtained from Typhoon: 
 
-* <a href="#using-the-assembly-interface-(default)">Using a TyphoonAssembly sub-class's interface</a> 
+* <a href="#using-the-assembly-interface-(default)">Using a TyphoonAssembly sub-class's interface (default)</a> 
 * <a href="#typhoonstoryboard">Using TyphoonStoryBoard</a> (iOS only)
 * <a href="#using-the-typhooncomponentfactory-api">Falling back to the TyphoonComponentFactory API</a>
 * <a href="#instructing-typhoon-to-inject-a-pre-obtained-instance">Instructing Typhoon to inject a pre-built object</a>
