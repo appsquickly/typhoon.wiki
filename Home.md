@@ -11,7 +11,6 @@ Welcome to the ___Typhoon___ wiki!
 * [[Modules]] 
 * [[Scopes]] 
 * [Obtaining Built Components](Obtaining-Built-Components) 
-* [[Bootstrapping]]
 * [Integration Testing](Integration Testing) 
 
 # Advanced Topics
