@@ -98,6 +98,7 @@ When you specify that one of your assemblies should be injected, we're actually 
 **See also:**
 
 * <a href="https://github.com/typhoon-framework/Typhoon/wiki/What%20can%20be%20Injected#injecting-the-assembly-itself">Injecting the assembly</a>
+* <a href="https://github.com/typhoon-framework/Typhoon/wiki/Types%20of%20Injections#injection-with-run-time-arguments">Injections with runtime arguments</a>
 
 
 
