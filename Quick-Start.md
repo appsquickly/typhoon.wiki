@@ -52,8 +52,9 @@ TyphoonComponentFactory* factory = [[TyphoonBlockComponentFactory alloc]
 
     [MiddleAgesAssembly assembly]
 ]];
-  
-Knight* knight = [(MiddleAgesAssembly*) factory basicKnight]; //Code-completion + no 'magic strings'
+
+//Code-completion + no 'magic strings'  
+Knight* knight = [(MiddleAgesAssembly*) factory basicKnight]; 
 ```
 
 <br/>
