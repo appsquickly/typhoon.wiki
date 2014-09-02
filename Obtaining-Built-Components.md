@@ -60,12 +60,7 @@ If you have a specific iPhone or iPad assembly, the following keys take preceden
 **Example:**
 
 ```objective-c
-TyphoonComponentFactory* factory = [[TyphoonBlockComponentFactory alloc] 
-    initWithAssemblies:@[
-        [MYAssembly assembly],
-        [MYNetworkComponents assembly],
-        [MYPersistenceComponents assembly]
-    ]];
+TyphoonComponentFactory* factory = ...
 
 Knight* knight = [(MyAssembly*) factory basicKnight];
 //or this. . . 
