@@ -48,7 +48,9 @@ Add the method names in the header. This will allow compile-time checking and ID
 ###Resolve the component from the container as follows: 
 
 ```objective-c
-TyphoonComponentFactory* factory = [[TyphoonBlockComponentFactory alloc] initWithAssemblies:@[
+TyphoonComponentFactory* factory = [[TyphoonBlockComponentFactory alloc] 
+    initWithAssemblies:@[
+
     [MiddleAgesAssembly assembly]
 ]];
   
