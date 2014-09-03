@@ -60,8 +60,8 @@ If you have a specific iPhone or iPad assembly, the following keys take preceden
 Thanks to the power of runtime message forwarding, any of your assembly interfaces can pose in front of the TyphoonComponentFactory.  
 
 * At build-time they return instances of `TyphoonDefinition`, a blue-print for assembly. 
-* At run-time we place the `TyphoonAssembly` interface in front of the `TyphoonComponentFactory` and it will return built components. This supports all the flexibility of the most powerful DI libraries, at the same time avoiding the need for "magic strings" or a custom DSL language. 
-* If you wish you can have your TyphoonAssembly implement a protocol, therefore you application has zero dependency on Typhoon. 
+* At run-time we place the `TyphoonAssembly` interface in front of the `TyphoonComponentFactory` and it will return built components. This provides the flexibility of the most powerful DI libraries, at the same time avoiding the need for "magic strings" or a custom DSL language. 
+* If you wish you can have your TyphoonAssembly implement a protocol, therefore you application will have zero dependency on Typhoon. 
 
 **Example:**
 
