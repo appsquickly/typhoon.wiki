@@ -41,6 +41,8 @@ var assembly : ApplicationAssembly?
 
 ###Now let's perform an Initializer Injection
 
+* Edit  the ApplicationAssembly you defined above to include the following definitions: 
+
 ```swift 
     public dynamic func basicKnight() -> AnyObject {
         
@@ -62,7 +64,7 @@ var assembly : ApplicationAssembly?
     }
 ```
 
-###Resolve the component from the container as follows: 
+###Resolve the component from the Typhoon as follows: 
 
 ```Swift 
    func application(application: UIApplication, didFinishLaunchingWithOptions launchOptions: [NSObject: AnyObject]?) -> Bool {
@@ -83,7 +85,7 @@ And we're done!
 <br/>
 
 * The assembly interface can be injected on any class, not just the AppDelegate
-* Typhoon can also be manually bootstrapped, by instantiating a TyphoonComponentFactory. Note that in Objective-C you may cast the TyphoonComponentFactory to your Assembly interfaces for code completion and tight IDE integration. Not that in Swift, this is only possible if you inject the assembly onto a component, as shown above. 
+* Typhoon can also be manually bootstrapped, by instantiating a TyphoonComponentFactory. Note that in Objective-C you may have an assembly pose in front of your TyphoonComponentFactory by casting it to your Assemby interface. This provides completion, and allows the use of IDE refactoring tools. Not that in Swift, this is only possible if you inject the assembly onto a component, as shown above. 
 
 #User Guide
 
