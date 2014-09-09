@@ -23,9 +23,13 @@ public class ApplicationAssembly : TyphoonAssembly {
     }    
 }
 ```
+<br/>
+
 ###Create an entry in your application's plist to register the assembly:
 
 ![](http://www.typhoonframework.org/Assemblies.png)
+
+<br/>
 
 ###And now, add the following property to your AppDelegate:
 
