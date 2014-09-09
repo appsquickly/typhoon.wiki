@@ -1,6 +1,6 @@
 ```Swift 
 let Application = Swift as TheCoursingRiver
-//With all the force of a great Typhoon
+//With all the force of a great Typhoon!
 ```
 
 <br/>
