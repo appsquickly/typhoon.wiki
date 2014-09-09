@@ -82,6 +82,11 @@ var assembly : ApplicationAssembly?
 
 And we're done! 
 
+#Key Concept
+
+* At build-time our Assembly interface returns TyphoonDefinitions
+* At run-time we use this interface to resolve built components. 
+
 <br/>
 
 * The assembly interface can be injected on any class, not just the AppDelegate
