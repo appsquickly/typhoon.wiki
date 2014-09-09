@@ -67,7 +67,8 @@ var assembly : ApplicationAssembly?
 ###Resolve the component from the Typhoon as follows: 
 
 ```Swift 
-   func application(application: UIApplication, didFinishLaunchingWithOptions launchOptions: [NSObject: AnyObject]?) -> Bool {
+   func application(application: UIApplication, 
+       didFinishLaunchingWithOptions launchOptions: [NSObject: AnyObject]?) -> Bool {
         
         //Code-completion + no 'magic strings'  
         var knight : Knight = assembly.basicKnight()
