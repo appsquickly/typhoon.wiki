@@ -1,0 +1,85 @@
+Setting up a Dependency Injection container couldn't be more easy. 
+
+First, let's bootstrap Typhoon. Create a sub-class of TyphoonAssembly as follows:
+
+
+```swift
+public class ApplicationAssembly : TyphoonAssembly {
+    
+    public dynamic func appDelegate() -> AnyObject {
+        return TyphoonDefinition.withClass(AppDelegate.self) {
+            (definition) in
+            
+            definition.injectProperty("assembly", with: self)
+        }
+    }    
+}
+```
+###Create an entry in your application's plist to register the assembly
+
+![](http://www.typhoonframework.org/Assemblies.png)
+
+###And now, add the following property to your AppDelegate:
+
+```swift
+var assembly : ApplicationAssembly?
+```
+
+<br/>
+
+###Now let's perform an Initializer Injection
+
+```swift 
+    public dynamic func basicKnight() -> AnyObject {
+        
+        return TyphoonDefinition.withClass(Knight.self) {
+            (definition) in
+            
+            definition.useInitializer("initWithQuest:") {
+                (initializer) in
+                
+                initializer.injectParameterWith(self.defaultQuest())
+                
+            }
+        }
+    }
+    
+    public dynamic func defaultQuest() -> AnyObject {
+        
+        return TyphoonDefinition.withClass(CampaignQuest.self)
+    }
+```
+
+###Resolve the component from the container as follows: 
+
+```Swift 
+   func application(application: UIApplication, didFinishLaunchingWithOptions launchOptions: [NSObject: AnyObject]?) -> Bool {
+        
+        //Code-completion + no 'magic strings'  
+        var knight : Knight = assembly.basicKnight()
+        
+        // . . continue setting up App        
+
+        return true
+    }
+```
+
+<br/>
+
+And we're done! 
+
+<br/>
+
+* The assembly interface can be injected on any class, not just the AppDelegate
+* Typhoon can also be manually bootstrapped, by instantiating a TyphoonComponentFactory. Note that in Objective-C you may cast the TyphoonComponentFactory to your Assembly interfaces for code completion and tight IDE integration. Not that in Swift, this is only possible if you inject the assembly onto a component, as shown above. 
+
+#User Guide
+
+* [Types of Injections](Types of Injections) 
+* [What can be Injected](What can be Injected)
+* [[Modules]] 
+* [[Scopes]] 
+* [Obtaining Built Components](Obtaining-Built-Components) 
+* [Integration Testing](Integration Testing) 
+
+<br/>
