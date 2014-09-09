@@ -5,7 +5,7 @@ let Application = Swift as TheCoursingRiver
 
 <br/>
 
-Setting up a Dependency Injection for your Swift application is easy! 
+Setting up Dependency Injection for your Swift application is easy! 
 
 * First, let's bootstrap Typhoon. 
 * Create a sub-class of TyphoonAssembly, and define your AppDelegate, as follows: 
