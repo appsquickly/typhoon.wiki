@@ -1,6 +1,6 @@
 Setting up a Dependency Injection container couldn't be more easy. 
 
-First, let's bootstrap Typhoon. Create a sub-class of TyphoonAssembly as follows:
+First, let's bootstrap Typhoon. Create a sub-class of TyphoonAssembly, and define your AppDelegate, as follows: 
 
 
 ```swift
@@ -15,7 +15,7 @@ public class ApplicationAssembly : TyphoonAssembly {
     }    
 }
 ```
-###Create an entry in your application's plist to register the assembly
+###Create an entry in your application's plist to register the assembly:
 
 ![](http://www.typhoonframework.org/Assemblies.png)
 
