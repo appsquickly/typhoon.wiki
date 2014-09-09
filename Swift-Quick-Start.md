@@ -91,7 +91,8 @@ And we're done!
 #Other Notable Points
 
 * The assembly interface can be injected on any class, not just the AppDelegate
-* Typhoon can also be manually bootstrapped, by instantiating a TyphoonComponentFactory. This is when introducing Typhoon into a legacy application. (Hopefully your Swift applications aren't this yet ;) ). Note that in Objective-C you may have an assembly pose in front of your TyphoonComponentFactory by casting it to your Assemby interface. This provides completion, and allows the use of IDE refactoring tools. Not that in Swift, this is only possible if you inject the assembly onto a component, as shown above. 
+* Typhoon can also be manually bootstrapped, by instantiating a TyphoonComponentFactory. This is when introducing Typhoon into a legacy application. (Hopefully your Swift applications aren't this yet ;) ). 
+* If you've used Typhoon with Objective-C, you may be aware that you can cast your TyphoonComponentFactory to your assembly interfaces. This provides completion, and allows the use of IDE refactoring tools. In Swift, this is only possible if you inject the assembly onto a component, as shown above. 
 
 #User Guide
 
