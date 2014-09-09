@@ -96,6 +96,10 @@ And we're done!
 * Instead of registering the assemblies in the app's list, Typhoon can also be manually bootstrapped, by instantiating a TyphoonComponentFactory. This is useful when introducing Typhoon into a legacy application. (Hopefully your Swift applications aren't this yet ;) ). 
 * If you've used Typhoon with Objective-C, you probably know that you can cast your TyphoonComponentFactory to your assembly interfaces. This provides code-completion, and allows the use of IDE refactoring tools. Swift's strict type checking doesn't allow this, however you can inject the assembly onto any definition, as we did with the AppDelegate above. 
 
+#Sample Application
+
+* Here is a <a href="https://github.com/typhoon-framework/Typhoon-Swift-Example">Swift Sample Application</a> (in progress)
+
 #User Guide
 
 **(Swift user guide coming soon)**
