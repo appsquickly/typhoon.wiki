@@ -3,6 +3,13 @@ let Application = Swift as TheCoursingRiver
 //With all the force of a great Typhoon!
 ```
 
+**The features in this guide require:**
+```ruby
+pod 'Typhoon', :head
+```
+
+. . we'll be publishing a new Swift-ready version of Typhoon in the coming days. 
+
 <br/>
 
 Setting up Dependency Injection for your Swift application is easy! 
