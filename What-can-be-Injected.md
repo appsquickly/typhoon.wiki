@@ -92,14 +92,18 @@ If you wish, configuration information can also be extracted into a properties f
 
 ####Create a properties file with the values, as follows: 
 
-```properties
+```plist
 
-#for primitive values just write the property value
-damsels.rescued=12
-hasHorseWillTravel=no
-
-#for object instances, declare the required type:
-service.url=NSURL(http://my.backend.net/service-gateway)
+<plist version="1.0">
+<dict>
+	<key>service.url</key>
+	<string>NSURL(http://api.worldweatheronline.com/free/v1/weather.ashx)</string>
+	<key>api.key</key>
+	<string>$$YOUR_API_KEY_HERE$$</string>
+	<key>days.to.retrieve</key>
+	<string>5</string>
+</dict>
+</plist>
 ```
 
 ####Attach your properties as follows:
@@ -108,8 +112,8 @@ service.url=NSURL(http://my.backend.net/service-gateway)
 to attach a properties file **at run-time:**
 
 ```objective-c
-TyphoonConfigPostProcessor* configurer = [TyphoonConfigPostProcessor configurer];
-[configurer usePropertyStyleResource:[TyphoonBundleResource withName:@"SomeProperties.properties"]];
+TyphoonConfigPostProcessor* configurer = [[TyphoonConfigPostProcessor alloc] init];
+[configurer useResourceWithName:@"Configuration.properties"]];
 [factory attachPostProcessor:configurer];
 ```
 
