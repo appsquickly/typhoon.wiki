@@ -100,7 +100,7 @@ And we're done!
 #Other Notable Points
 
 * The assembly interface can be injected on any definition in the assembly, not just the AppDelegate
-* Instead of registering the assemblies in the app's list, Typhoon can also be manually bootstrapped, by instantiating a TyphoonComponentFactory. This is useful when introducing Typhoon into a legacy application. (Hopefully your Swift applications aren't this yet ;) ). 
+
 
 #Sample Application
 
