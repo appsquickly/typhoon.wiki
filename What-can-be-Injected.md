@@ -92,18 +92,13 @@ If you wish, configuration information can also be extracted into a properties f
 
 ####Create a properties file with the values, as follows: 
 
-```plist
+```properties
+#for primitive values just write the property value
+damsels.rescued=12
+hasHorseWillTravel=no
 
-<plist version="1.0">
-<dict>
-	<key>service.url</key>
-	<string>NSURL(http://api.worldweatheronline.com/free/v1/weather.ashx)</string>
-	<key>api.key</key>
-	<string>$$YOUR_API_KEY_HERE$$</string>
-	<key>days.to.retrieve</key>
-	<string>5</string>
-</dict>
-</plist>
+#for object instances, declare the required type:
+service.url=NSURL(http://my.backend.net/service-gateway)
 ```
 
 ####Attach your properties as follows:
@@ -123,11 +118,7 @@ TyphoonConfigPostProcessor* configurer = [[TyphoonConfigPostProcessor alloc] ini
 
 - (id)configurer
 {
-    return [TyphoonDefinition configDefinitionWithResources:@[
-        [TyphoonBundleResource withName:@"SomeProperties.properties"],
-        [TyphoonBundleResource withName:@"SomeOtherProperties.properties"]
-    ]];
-}
+    return [TyphoonDefinition configDefinitionWithName:@"Configuration.properties"];}
 ```
 
 . . And now reference a value as follows: 
@@ -137,31 +128,6 @@ TyphoonConfigPostProcessor* configurer = [[TyphoonConfigPostProcessor alloc] ini
     TyphoonConfig(@"service.url")
 ```
 
-In the properties file above, we declare the required type and define will convert our value for us. Typhoon contains pre-built type converters, or you can register your own, as follows: 
-
-Create a class that conforms to the following: 
-
-```objective-c
-@protocol TyphoonTypeConverter <NSObject>
-
-- (id)supportedType;
-
-- (id)convert:(NSString*)stringValue;
-
-@end
-```
-
-. . . And then register it with the container as follows:
-
-```objective-c
-- (id)myTypeConverter
-{
-    //Will participate as a type converter as it conforms to the required protocol. 
-    return [TyphoonDefinition withClass:[YourConverterClass class]];
-}
-```
-
-<br/>
 
 ####Supported formats for properties
 
@@ -189,6 +155,35 @@ Besides the .properties style of config shown above, the following formats are s
     }
 }
 ```
+
+###Registering Type Converters
+
+In the properties file above, we declare the required type and define will convert our value for us. Typhoon contains pre-built type converters, or you can register your own, as follows: 
+
+Create a class that conforms to the following: 
+
+```objective-c
+@protocol TyphoonTypeConverter <NSObject>
+
+- (id)supportedType;
+
+- (id)convert:(NSString*)stringValue;
+
+@end
+```
+
+. . . And then register it with the container as follows:
+
+```objective-c
+- (id)myTypeConverter
+{
+    //Will participate as a type converter as it conforms to the required protocol. 
+    return [TyphoonDefinition withClass:[YourConverterClass class]];
+}
+```
+
+<br/>
+
 
 
 <br/>
