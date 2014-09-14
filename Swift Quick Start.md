@@ -104,7 +104,7 @@ And we're done!
 
 #Sample Application
 
-* Here is a <a href="https://github.com/typhoon-framework/Typhoon-Swift-Example">Swift Sample Application</a> (in progress)
+* Here is a <a href="https://github.com/typhoon-framework/Typhoon-Swift-Example">Swift Sample Application</a> 
 
 #User Guide
 
