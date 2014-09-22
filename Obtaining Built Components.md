@@ -116,7 +116,8 @@ When you specify that one of your assemblies should be injected, we're actually 
     NSString *storyboardName = ...
     TyphoonComponentFactory *factory = ...
 
-    TyphoonStoryboard *storyboard = [TyphoonStoryboard storyboardWithName:storyboardName factory:factory bundle:nil];
+    TyphoonStoryboard *storyboard = [TyphoonStoryboard 
+        storyboardWithName:storyboardName factory:factory bundle:nil];
 
     self.window = ...
     self.window.rootViewController = [storyboard instantiateInitialViewController];
