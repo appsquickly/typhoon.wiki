@@ -111,8 +111,8 @@ When you specify that one of your assemblies should be injected, we're actually 
 #TyphoonStoryBoard
 
 ```objective-c
-- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
-{
+- (BOOL)application:(UIApplication *)application 
+    didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
     NSString *storyboardName = ...
     TyphoonComponentFactory *factory = ...
 
