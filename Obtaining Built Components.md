@@ -127,7 +127,7 @@ When you specify that one of your assemblies should be injected, we're actually 
     return YES;
 }
 ```
-Now all your viewControllers will be injected with properties (and methods) automatically (depending on ViewController's class)
+Now all your viewControllers will be injected with properties (and methods) automatically.
 
 Optionally, you can specify which definition should be used for each viewController. For that, use 'typhoonKey' runtime attribute in storyboard. Otherwise the definition matching the controller class will be used. Example:
 
