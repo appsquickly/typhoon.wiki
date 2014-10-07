@@ -221,7 +221,9 @@ Example:
 Sometimes its necessary to have a component that creates other components. For example a legacy singleton that produces objects you'd like to inject into other classes in your app. 
 
 ```objective-c
-- (SwordFactory *)swordFactory
+
+//Here we have to return the type id
+- (id)swordFactory
 {
     return [TyphoonDefinition withClass:[SwordFactory class]];
 }
@@ -237,6 +239,7 @@ Sometimes its necessary to have a component that creates other components. For e
     }
 }
 ```
+**NB:** To inject a property produced by another component, the producing component is returned as type `id`, so that we can invoke the `property` or `keypath` methods of `TyphoonDefinition`. A future version of Typhoon will allow simply `with:producingComponent.propertyName`. 
 
 We can also register in the assembly an object that is produced by another component. Example: 
 
