@@ -14,7 +14,7 @@ Indicates that a new instance should always be created by Typhoon, whenever this
 
 Indicates that Typhoon should retain the instance that exists for as long as the TyphoonComponentFactory exists. 
 
-##TyphoonScopeSingleton
+##TyphoonScopeLazySingleton
 
 This scope behaves the same as TyphoonScopeSingleton, but the object is not created unless or until it is needed. 
 
