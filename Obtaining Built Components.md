@@ -5,6 +5,8 @@
 * Integration via your application's plist. 
 * Manually instantiation of a TyphoonComponentFactory anywhere within an app, command-line program or tests. 
 
+<br/>
+
 ##Plist integration (fully Typhoon-powered apps). 
 
 Tight integration is available for an app that is fully Typhoon-powered. This has the following advantages: 
