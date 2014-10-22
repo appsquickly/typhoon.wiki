@@ -52,7 +52,6 @@ If you have a specific iPhone or iPad assembly, the following keys take preceden
 * <a href="#using-the-assembly-interface-(default)">Using a TyphoonAssembly sub-class's interface (default)</a> 
 * <a href="#typhoonstoryboard">Using TyphoonStoryBoard</a> (iOS only)
 * <a href="#instructing-typhoon-to-inject-a-pre-obtained-instance">Instructing Typhoon to inject a pre-built object</a>
-* <a href="#making-a-component-factory-the-default">Obtaining an instance of the ***defaultFactory*** (not recommended for normal use)</a>
 
 #Using the assembly interface (default)
 
