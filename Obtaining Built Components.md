@@ -50,17 +50,16 @@ If you have a specific iPhone or iPad assembly, the following keys take preceden
 
 # Now built components can be obtained from Typhoon: 
 
-* <a href="#using-the-assembly-interface-(default)">Using a TyphoonAssembly sub-class's interface (default)</a> 
+* <a href="#using-the-assembly-interface-(default)">Using a TyphoonAssembly sub-class's interface</a> 
 * <a href="#typhoonstoryboard">Using TyphoonStoryBoard</a> (iOS only)
 * <a href="#instructing-typhoon-to-inject-a-pre-obtained-instance">Instructing Typhoon to inject a pre-built object</a>
 
-#Using the assembly interface (default)
+#Using the assembly interface
 
-Thanks to the power of runtime message forwarding, any of your assembly interfaces can pose in front of the TyphoonComponentFactory.  
+Any of your assembly interfaces can pose in front of the TyphoonComponentFactory.  
 
-* At build-time they return instances of `TyphoonDefinition`, a blue-print for assembly. 
-* At run-time we place the `TyphoonAssembly` interface in front of the `TyphoonComponentFactory` and it will return built components. This provides the flexibility of the most powerful DI libraries, at the same time avoiding the need for "magic strings" or a custom DSL language. 
-* If you wish you can have your TyphoonAssembly implement a protocol, therefore you application will completely decoupled from Typhoon. 
+* At *build-time* they return instances of `TyphoonDefinition`, a blue-print for assembly. 
+* But at *run-time* after instantiating a TyphoonComponentFactory they will return built components! This provides the flexibility of the most powerful DI libraries, at the same time avoiding the need for "magic strings" or a custom DSL language. 
 
 **Example:**
 
