@@ -108,9 +108,9 @@ When you specify that one of your assemblies should be injected, we're actually 
 
 #TyphoonStoryboard 
 
-* Using plist integration described above, Typhoon will ensure that all Storyboards are `TyphoonStoryboard`s. This can be used exactly as with a normal Storyboard, with the added benefit that dependencies will also be injected according to the definitions in your TyphoonAssembly class(es). 
+* Using plist integration described above, Typhoon will ensure that all Storyboards are an instance of `TyphoonStoryboard`. Use exactly as you would a normal Storyboard, with the added benefit that dependencies will  be injected according to the definitions in your TyphoonAssembly class(es). 
 
-By default dependencies will be injected by matching the type of the UIViewController to a component in the assembly. Optionally, you can specify which definition should be used for each viewController using the 'typhoonKey' runtime attribute.  Example:
+By default Typhoon will inject by matching the type of the UIViewController to a component in the assembly. Optionally, you can specify which definition should be used for each viewController using the 'typhoonKey' runtime attribute.  Example:
 
 ![TyphoonStoryBoard](http://www.typhoonframework.org/typhoon-storyboard.png) 
 
