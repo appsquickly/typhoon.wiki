@@ -2,25 +2,12 @@
 
 #First bootstrap Typhoon using either: 
 
-* Manually instantiation of a TyphoonComponentFactory anywhere within an app, command-line program or tests. 
 * Integration via your application's plist. 
+* Manually instantiation of a TyphoonComponentFactory anywhere within an app, command-line program or tests. 
 
-##Manual Instantiation 
+##Plist integration (fully Typhoon-powered apps). 
 
-Manual instantiation works can be used anywhere a Typhoon assembly is required. 
-
-```objc
-TyphoonComponentFactory* factory = [[TyphoonBlockComponentFactory alloc] 
-    initWithAssemblies:@[
-      [MiddleAgesAssembly assembly]
-]];
-
-Knight* knight = [(MiddleAgesAssembly*) factory basicKnight];
-```
-
-##Plist integration 
-
-Tighter integration is available for an app that is fully Typhoon-powered. For iOS, the following process has some advantages over the manual steps above. 
+Tight integration is available for an app that is fully Typhoon-powered. This has the following advantages: 
 
 * Non-invasive : No references to Typhoon in your code-base, except for resolution of components via assembly interfaces. 
 * Supports UIStateRestoration in storyboards. 
@@ -33,6 +20,21 @@ If you have a specific iPhone or iPad assembly, the following keys take preceden
 
 * TyphoonInitialAssemblies(iPhone) 
 * TyphoonInitialAssemblies(iPad) 
+
+
+##Manual Instantiation (cmd-line apps, librarires, tests, etc). 
+
+Manual instantiation can be used anywhere a Typhoon assembly is required. 
+
+```objc
+TyphoonComponentFactory* factory = [[TyphoonBlockComponentFactory alloc] 
+    initWithAssemblies:@[
+      [MiddleAgesAssembly assembly]
+]];
+
+Knight* knight = [(MiddleAgesAssembly*) factory basicKnight];
+```
+
 
 ### Define injections for App Delegate
 
@@ -108,7 +110,9 @@ When you specify that one of your assemblies should be injected, we're actually 
 
 #TyphoonStoryboard 
 
-* Using plist integration described above, Typhoon will ensure that all Storyboards are an instance of `TyphoonStoryboard`. Use exactly as you would a normal Storyboard, with the added benefit that dependencies will  be injected according to the definitions in your TyphoonAssembly class(es). 
+By using plist integration as described above, along with a `UILaunchStoryboardName` and `UIMainStoryboardFile`, Typhoon will ensure that all Storyboards are an instance of `TyphoonStoryboard`. Use exactly as you would a normal Storyboard, with the added benefit that dependencies will  be injected according to the definitions in your TyphoonAssembly class(es). 
+
+The TyphoonComponentFactory will be retained by the storyboard, and so persists throughout the life-cycle of your application. 
 
 By default Typhoon will inject by matching the type of the UIViewController to a component in the assembly. Optionally, you can specify which definition should be used for each viewController using the 'typhoonKey' runtime attribute.  Example:
 
