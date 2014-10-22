@@ -116,39 +116,8 @@ By default dependencies will be injected by matching the type of the UIViewContr
 
 ![TyphoonStoryBoard](http://www.typhoonframework.org/typhoon-storyboard.png) 
 
-#Using the TyphoonComponentFactory API
-
-Normally it should be enough to have your TyphoonAssembly class's interface pose in front of the TyphoonComponentFactory. Its also possible, to fall back to the TyphoonComponentFactory API directly: 
-
-
-### Resolving by key
-
-The container allows retrieving an instance with its key (if it has one). 
-
-```objective-c
-TyphoonComponentFactory* componentFactory = (TyphoonComponentFactory*) assembly;
-Knight* knight = [componentFactory objectForKey:@"knight"];
-```
-
-**NB:** By default (this may change in future version of Typhoon), the key for a component matches the selector name in the assembly. However, we generally don't recommend relying strongly on string/key-based resolution. 
-
-<br/>
-
-### Resolving by type
-
-The container allows retrieving an instance with its type (either class or a conforming protocol). Note that 
-multiple objects can match a given protocol and/or class.  
-
-```objective-c
-TyphoonComponentFactory* componentFactory = (TyphoonComponentFactory*) assembly;
-Knight* knight = [componentFactory componentForType:[Knight class];
-id<Quest> quest = [componentFactory componentForType:@protocol(Quest)];
-NSArray* quests = [componentFactory allComponentsForType:@protocol(Quest)];
-```
 <br/>
 <br/>
-
-
 
 #Instructing Typhoon to Inject a Pre-obtained Instance
 
@@ -163,17 +132,3 @@ Knight* knight = ...
 <br/>
 
 
-#Making a component factory the default
-
-Its possible to save a static instance of a TyphoonComponentFactory as the default (it can be cast to any assembly interface). This is useful when integrating Typhoon into legacy applications.  
-
-```objective-c
-    [componentFactory makeDefault];
-```
-
-**Warning:**
-
-The defaultFactory feature is designed only to get access to Typhoon in legacy applications. It will create a global binding to Typhoon, and so has drawbacks.  If possible, you should **inject** an assembly interface, which will: 
-
-* Create a loose coupling to the assembly - making it possible to inject another implementation. 
-* Make your application not strongly bound to Typhoon. (You could provide your own implementation of an assembly, should you wish). 
