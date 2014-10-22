@@ -108,28 +108,11 @@ When you specify that one of your assemblies should be injected, we're actually 
 
 
 
-#TyphoonStoryBoard
+#TyphoonStoryboard 
 
-```objective-c
-- (BOOL)application:(UIApplication *)application 
-    didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
+* Using plist integration described above, Typhoon will ensure that all Storyboards are `TyphoonStoryboard`s. This can be used exactly as with a normal Storyboard, with the added benefit that dependencies will also be injected according to the definitions in your TyphoonAssembly class(es). 
 
-    NSString *storyboardName = ...
-    TyphoonComponentFactory *factory = ...
-
-    TyphoonStoryboard *storyboard = [TyphoonStoryboard 
-        storyboardWithName:storyboardName factory:factory bundle:nil];
-
-    self.window = ...
-    self.window.rootViewController = [storyboard instantiateInitialViewController];
-    [self.window makeKeyAndVisible];
-
-    return YES;
-}
-```
-Now all your viewControllers will be injected with properties (and methods) automatically.
-
-Optionally, you can specify which definition should be used for each viewController. For that, use 'typhoonKey' runtime attribute in storyboard. Otherwise the definition matching the controller class will be used. Example:
+By default dependencies will be injected by matching the type of the UIViewController to a component in the assembly. Optionally, you can specify which definition should be used for each viewController using the 'typhoonKey' runtime attribute.  Example:
 
 ![TyphoonStoryBoard](http://www.typhoonframework.org/typhoon-storyboard.png) 
 
