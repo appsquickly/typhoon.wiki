@@ -21,6 +21,22 @@ If you have a specific iPhone or iPad assembly, the following keys take preceden
 * TyphoonInitialAssemblies(iPhone) 
 * TyphoonInitialAssemblies(iPad) 
 
+### Define injections for App Delegate
+
+```objc
+- (AppDelegate *)appDelegate
+{
+    return [TyphoonDefinition withClass:[AppDelegate class] 
+        configuration:^(TyphoonDefinition *definition)
+        {
+            [definition injectProperty:@selector(rootController)
+                 with:[self rootController]];
+        }];
+}
+```
+
+<br/>
+<br/>
 
 ##Manual Instantiation (cmd-line apps, librarires, tests, etc). 
 
@@ -36,19 +52,7 @@ Knight* knight = [(MiddleAgesAssembly*) factory basicKnight];
 ```
 
 
-### Define injections for App Delegate
 
-```objc
-- (AppDelegate *)appDelegate
-{
-    return [TyphoonDefinition withClass:[AppDelegate class] 
-        configuration:^(TyphoonDefinition *definition)
-        {
-            [definition injectProperty:@selector(rootController)
-                 with:[self rootController]];
-        }];
-}
-```
 
 # Now built components can be obtained from Typhoon: 
 
