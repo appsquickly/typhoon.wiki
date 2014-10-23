@@ -8,6 +8,12 @@ let Application = Swift as TheCoursingRiver
 pod 'Typhoon', :head
 ```
 
+Create a ```YOURPROJECTNAME-Bridging-Header.h``` if it does not already exist and import the Typhoon Objective-C header there to use it in your Swift project.
+
+```objc
+#import "Typhoon.h"
+```
+
 . . we'll be publishing a new Swift-ready version of Typhoon in the coming days. 
 
 <br/>
