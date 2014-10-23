@@ -227,10 +227,13 @@ As an alternative, if you're not worried about your class having a direct depend
 
 - (void)typhoonSetFactory:(id)theFactory
 {
-    //_factory is of type TyphoonComponentFactory, but can be cast to any of your TyphoonAssembly sub-classes, if desired. 
+    //_factory is of type TyphoonComponentFactory, but can be cast to any of your 
+    //TyphoonAssembly sub-classes, if desired. 
     _factory = theFactory;
 }
 ```
+
+When you inject the assembly itself you may declare a property of type `TyphoonComponentFactory` or matching any of your `TyphoonAssembly` sub-classes. It will work either way. 
 
 <br/>
 <br/>
