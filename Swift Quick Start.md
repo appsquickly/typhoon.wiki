@@ -26,7 +26,7 @@ Two following steps are required to use Dependency Injection with Typhoon:
 
 ## Initial setup and configuration
 
-Create a sub-class of TyphoonAssembly, and define your AppDelegate, as follows: 
+Create a sub-class of TyphoonAssembly, and define your class that should have a property inject (in this case we are injecting the assembly itself into the `AppDelegate`)
 
 ```swift
 class ApplicationAssembly : TyphoonAssembly {
@@ -41,7 +41,7 @@ class ApplicationAssembly : TyphoonAssembly {
 }
 ```
 
-Then create an entry _TyphoonInitialAssemblies_ of type _Array_ in your `Info.plist` file to register the assembly:
+Then create an entry _TyphoonInitialAssemblies_ of type _Array_ in your `Info.plist` and add your assembly subclass name to register the assembly:
 
 ![](http://www.typhoonframework.org/Assemblies.png)
 
@@ -56,7 +56,7 @@ var assembly : ApplicationAssembly?
 Edit the `ApplicationAssembly` you defined above to include the following definitions. (You may need to create the classes and protocols or adjust them to your current project)
 
 ```swift 
-    public dynamic func basicKnight() -> AnyObject {
+    dynamic func basicKnight() -> AnyObject {
         
         return TyphoonDefinition.withClass(Knight.self) {
             (definition) in
@@ -70,7 +70,7 @@ Edit the `ApplicationAssembly` you defined above to include the following defini
         }
     }
     
-    public dynamic func defaultQuest() -> AnyObject {
+    dynamic func defaultQuest() -> AnyObject {
         return TyphoonDefinition.withClass(CampaignQuest.self)
     }
 ```
