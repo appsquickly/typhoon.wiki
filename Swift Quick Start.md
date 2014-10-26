@@ -3,7 +3,10 @@ let Application = Swift as TheCoursingRiver
 //With all the force of a great Typhoon!
 ```
 
-**The features in this guide require:**
+# Requirements
+
+Typhoon can be installed via CocoaPods easily. Add this to your Podfile:
+
 ```ruby
 pod 'Typhoon', :head
 ```
@@ -14,20 +17,21 @@ Create a ```YOURPROJECTNAME-Bridging-Header.h``` if it does not already exist an
 #import "Typhoon.h"
 ```
 
-. . we'll be publishing a new Swift-ready version of Typhoon in the coming days. 
+# Setup Dependency Injection
 
-<br/>
+Two following steps are required to use Dependency Injection with Typhoon:
 
-Setting up Dependency Injection for your Swift application is easy! 
+1. Configure `TyphoonAssembly` subclass(es)
+2. Use `TyphoonDefinitions` to tell the framework which classes should be considered for Dependency Injection
 
-* First, let's bootstrap Typhoon. 
-* Create a sub-class of TyphoonAssembly, and define your AppDelegate, as follows: 
+## Initial setup and configuration
 
+Create a sub-class of TyphoonAssembly, and define your AppDelegate, as follows: 
 
 ```swift
-public class ApplicationAssembly : TyphoonAssembly {
+class ApplicationAssembly : TyphoonAssembly {
     
-    public dynamic func appDelegate() -> AnyObject {
+    dynamic func appDelegate() -> AnyObject {
         return TyphoonDefinition.withClass(AppDelegate.self) {
             (definition) in
             
@@ -36,25 +40,20 @@ public class ApplicationAssembly : TyphoonAssembly {
     }    
 }
 ```
-<br/>
 
-###Create an entry in your application's plist to register the assembly:
+Then create an entry _TyphoonInitialAssemblies_ of type _Array_ in your `Info.plist` file to register the assembly:
 
 ![](http://www.typhoonframework.org/Assemblies.png)
 
-<br/>
-
-###And now, add the following property to your AppDelegate:
+Then, add the following property to your AppDelegate:
 
 ```swift
 var assembly : ApplicationAssembly?
 ```
 
-<br/>
+## Definition of what should be injected into which class
 
-###Now let's perform an Initializer Injection
-
-* Edit  the ApplicationAssembly you defined above to include the following definitions: 
+Edit the `ApplicationAssembly` you defined above to include the following definitions. (You may need to create the classes and protocols or adjust them to your current project)
 
 ```swift 
     public dynamic func basicKnight() -> AnyObject {
@@ -72,12 +71,11 @@ var assembly : ApplicationAssembly?
     }
     
     public dynamic func defaultQuest() -> AnyObject {
-        
         return TyphoonDefinition.withClass(CampaignQuest.self)
     }
 ```
 
-###Resolve the component from the Typhoon as follows: 
+Now you can access the `ApplicationAssembly` in the AppDelegate:
 
 ```Swift 
    func application(application: UIApplication, 
@@ -93,34 +91,19 @@ var assembly : ApplicationAssembly?
     }
 ```
 
-<br/>
+That's it!
 
-And we're done! 
-
-#Key Concept
+# Key Concept
 
 * At build-time our Assembly interface returns TyphoonDefinitions
 * At run-time we use this interface to resolve built components. 
 
-<br/>
-#Other Notable Points
+# Other Notable Points
 
-* The assembly interface can be injected on any definition in the assembly, not just the AppDelegate
+* You don't need to inject the assembly into the app delegate. In fact, you can inject anything anywhere you want
+* Most of the times you will not inject the assembly itself but your classes (e.g. inject a `CityDao` into the `CitiesListViewController` or similar) to have a _real_ Dependency Injection as it was intended
+* **IMPORTANT!** Every class you need to inject needs to be a sub-class of `NSObject` in some way (either by subclassing or adding `@objc` modifier). Also if you define a `var` of a protocol type (e.g. `var cityDao: CityDao?`) the protocol must also have the `@objc` modifier). See the sample project for more information.
 
-
-#Sample Application
+# Sample Application
 
 * Here is a <a href="https://github.com/typhoon-framework/Typhoon-Swift-Example">Swift Sample Application</a> 
-
-#User Guide
-
-**(Swift user guide coming soon)**
-
-* [Types of Injections](Types of Injections) 
-* [What can be Injected](What can be Injected)
-* [[Modules]] 
-* [[Scopes]] 
-* [Obtaining Built Components](Obtaining-Built-Components) 
-* [Integration Testing](Integration Testing) 
-
-<br/>
