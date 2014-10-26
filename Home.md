@@ -1,8 +1,9 @@
 Welcome to the ___Typhoon___ wiki!
 
-# Quick Start
+# Getting started
 
-* [[Quick-Start]]
+* [[Getting started (Objective-C)|Quick-Start]]
+* [[Getting started (Swift)|Swift-Quick-Start]]
 
 # Main Track
 
