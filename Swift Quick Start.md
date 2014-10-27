@@ -26,7 +26,7 @@ Two following steps are required to use Dependency Injection with Typhoon:
 
 ## Initial setup and configuration
 
-Create a sub-class of TyphoonAssembly, and define your class that should have a property inject (in this case we are injecting the assembly itself into the `AppDelegate`)
+Create a sub-class of TyphoonAssembly, and define your class that should have a property injected (in this case we are injecting the assembly itself into the `AppDelegate`)
 
 ```swift
 class ApplicationAssembly : TyphoonAssembly {
