@@ -131,7 +131,7 @@ UIStoryboard *board = [TyphoonStoryboard storyboardWithName:@"AStoryBoardName"
     factory:factory bundle:[NSBundle mainBundle]];
 ```
 
-where 'factory' is obtained using the the approach described in [[Proceeding from one object graph to another]]
+where 'factory' is obtained using the the approach described in <a href="https://github.com/typhoon-framework/Typhoon/wiki/Obtaining-Built-Components#proceeding-from-one-object-graph-to-another">proceeding from one object graph to another</a>
 
 <br/>
 <br/>
