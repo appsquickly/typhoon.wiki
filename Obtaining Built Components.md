@@ -124,6 +124,15 @@ By default Typhoon will inject by matching the type of the UIViewController to a
 
 ![TyphoonStoryBoard](http://www.typhoonframework.org/typhoon-storyboard.png) 
 
+###Creating a new Storyboard Programmatically
+
+```Objective-C
+UIStoryboard *board = [TyphoonStoryboard storyboardWithName:@"AStoryBoardName" 
+    factory:factory bundle:[NSBundle mainBundle]];
+```
+
+where 'factory' is obtained using the the approach described in [[Proceeding from one object graph to another]]
+
 <br/>
 <br/>
 
