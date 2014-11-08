@@ -46,7 +46,7 @@ An example is shown below:
 }
 ```
 
-In the example above, the view has a circular dependency back to the controller in the delegate property. Because the components have ObjectGraph scope, this refers to the same instance. 
+In the example above, the view's delegate property is a circular dependency back to the controller. Because the components have ObjectGraph scope, this refers to the same instance. 
 
 
 ##TyphoonScopePrototype
