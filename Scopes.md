@@ -6,7 +6,7 @@ Typhoon provides the following scopes:
 
 This scope is essential (and unique to Typhoon) for mobile and desktop applications. When a component is resolved, any dependencies with the object-graph scope will be treated as shared instances during resolution. Once resolution is complete they are not retained by the TyphoonComponentFactory. This allows instantiating an entire object graph for a use-case (say for a ViewController), and then discarding it when that use-case has completed. 
 
-A simple example is shown below: 
+An example is shown below: 
 
 ```Objective-C
 - (GiftDeliveryAddressController *)giftDeliveryControllerWithGift:(Gift *)gift 
