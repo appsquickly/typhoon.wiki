@@ -233,7 +233,9 @@ As an alternative, if you're not worried about your class having a direct depend
 }
 ```
 
-When you inject the assembly itself you may declare a property of type `TyphoonComponentFactory` or matching any of your `TyphoonAssembly` sub-classes. It will work either way. 
+**Use `TyphoonComponentFactory` directly or pose as an assembly:**
+
+You may use `TyphoonComponentFactory` directly or have one of your assembly interfaces pose in front of it. In other words, when injecting `self`, you may declare a property of type `TyphoonComponentFactory` or any of your `TyphoonAssembly` sub-classes.
 
 <br/>
 <br/>
