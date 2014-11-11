@@ -138,7 +138,7 @@ where 'factory' is obtained using the the approach described in <a href="https:/
 
 #Instructing Typhoon to Inject a Pre-obtained Instance
 
-The container allows injecting properties on a pre-allocated object, using pre-defined configurations in an assembly. This is useful when an object is created by external library. 
+The container allows injecting properties on a pre-allocated object, using pre-defined configurations in an assembly. This is useful when an object is created by external library, such as Core Data or your network client, giving "rich" domain objects. 
 
 ```objective-c
 Knight* knight = ...
