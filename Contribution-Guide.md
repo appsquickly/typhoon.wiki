@@ -153,3 +153,28 @@ void GlobalFunction(id a, id b, id c);
 ```
 
 In case of any doubt, the best thing is looking the code around the point that you are editing, and keep the style consistent.
+
+
+# Core Team
+
+* <a href="http://ph.linkedin.com/pub/jasper-blues/8/163/778/">Jasper Blues</a> (Founder / Project Lead) - <a href="mailto:jasper@appsquick.ly?Subject=Typhoon">jasper@appsquick.ly</a>  
+* <a href="https://github.com/alexgarbarev">Aleksey Garbarev</a>, Principal Developer
+* <a href="https://github.com/rhgills">Robert Gilliam</a> - <a href="mailto:robert@robertgilliam.org?Subject=Typhoon">robert@robertgilliam.org</a>
+* <a href="https://github.com/drodriguez">Daniel Rodríguez Troitiño</a> 
+* <a href="https://github.com/eriksundin">Erik Sundin</a> 
+
+         
+### With contributions from: 
+
+* <a href="https://github.com/cesteban">César Estébanez Tascón</a> : Circular Dependencies fixes. 
+* <a href="https://github.com/BrynCooke">Bryn Cooke</a> : Late injections & story board integration. 
+* <a href="http://www.linkedin.com/in/jeffreydroberts">Jeffrey Roberts</a>, Mobile Software Engineer at 
+<a href="http://www.riotgames.com/">Riot Games</a>, previous contributor to Swiz for ActionScript : Advice, feedback and testing. 
+* <a href="http://es.linkedin.com/in/josegonzalezgomez/">José González Gómez</a>, Mobile and cloud developer at OPEN input : Feedback; testing, support for property placeholders in initializers. 
+* <a href="https://github.com/sergiou87">Sergio Padrino Recio</a> : Performance improvements.
+* <a href="https://github.com/jervine10">Josh Ervine</a> : Feedback and support for TyphoonFactoryProviders.
+* ___Your name here!!!!!!!___ 
+
+*(If you've sent a pull request and didn't get a mention. . . sorry! Please let us know and we'll correct it).*
+
+****
