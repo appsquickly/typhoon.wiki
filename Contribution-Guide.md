@@ -8,14 +8,6 @@ All of Typhoon is Licensed under Apache v2.0. By contributing to Typhoon you agr
 * That you have the right to assign this license - this is your original work, or you have permission from the owners to contribute.  
 
 
-## Dependencies
-
-We recommend using bundler to install all ruby dependencies, such as cocoapods.
-
-```sh
-bundle
-```
-
 ## Attribution and Copyright
 
 All files MUST include the copyright header found in the repository: [Copyright-Header.txt](https://github.com/typhoon-framework/Typhoon/blob/master/Copyright-Header.txt). Your help replacing any incorrect headers with this canonical one, as we propagate this requirement across the codebase, is greatly appreciated. We recommend the use of a code snippet with the abbreviation 'typhoon_header' to automate the insertion of this notice.
@@ -49,7 +41,7 @@ NB: Xcode 4.3+ requires command-line tools to be installed separately.
 . . and now run
 
 ```sh
-ant
+build.sh
 ```
 
 This performs:
@@ -57,7 +49,6 @@ This performs:
 * iOS tests
 * OSX tests
 * generates test coverage report
-* generates api docs
 ### Code Style
 
 The AppCode project included in the repository has a complete set of code styles that AppCode will help you to follow. There is also a `StyleSettings.plist` for [ObjClean](http://objclean.com/), but the Build Step is not in the project. You can execute the following command from the Typhoon main directory if you want to manually check:
