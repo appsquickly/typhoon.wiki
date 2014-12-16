@@ -23,7 +23,7 @@ This two config entries register the filter that will add the right header for y
 
 Builds unit tests, integration tests and code coverage reports. Please run this script before committing your work or sending requests. This is the same script the build server runs, so running locally will minimize the chance of breakage and any subsequent impact on the productivity of your fellow developers. 
 
-### Dependencies
+**Dependencies:**
 
 We recommended installing CLI build dependencies using HomeBrew (http://brew.sh) or MacPorts (https://www.macports.org/) and Ruby gems. 
 
@@ -41,11 +41,7 @@ gem install xcpretty
 build.sh
 ```
 
-This performs:
-
-* iOS tests
-* OSX tests
-* generates test coverage report
+![Build Script Output](http://www.typhoonframework.org/build-script-out.png)
 
 
 
