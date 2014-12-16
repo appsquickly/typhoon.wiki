@@ -19,13 +19,13 @@ git config filter.typhoonheader.clean '`git rev-parse --git-dir`/../Scripts/typh
 
 This two config entries register the filter that will add the right header for you.
 
-## Command-Line Build (Optional) 
+## Command-Line Build
 
-Builds unit tests, integration tests and code coverage reports. Installs Typhoon documentation into Xcode.
+Builds unit tests, integration tests and code coverage reports. Please run this script before committing your work or sending requests. This is the same script the build server runs, so running locally will minimize the chance of breakage and any subsequent impact on the productivity of your fellow developers. 
 
 ### Dependencies
 
-We recommended installing CLI build dependencies using HomeBrew (http://brew.sh) and Ruby gems. 
+We recommended installing CLI build dependencies using HomeBrew (http://brew.sh) or MacPorts (https://www.macports.org/) and Ruby gems. 
 
 ```sh
 brew install lcov
@@ -34,8 +34,6 @@ brew install doxygen
 brew install graphviz
 gem install xcpretty
 ```
-
-NB: Xcode 4.3+ requires command-line tools to be installed separately. 
 
 . . and now run
 
@@ -48,6 +46,9 @@ This performs:
 * iOS tests
 * OSX tests
 * generates test coverage report
+
+
+
 ### Code Style
 
 The AppCode project included in the repository has a complete set of code styles that AppCode will help you to follow. There is also a `StyleSettings.plist` for [ObjClean](http://objclean.com/), but the Build Step is not in the project. You can execute the following command from the Typhoon main directory if you want to manually check:
