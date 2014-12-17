@@ -14,7 +14,7 @@ If you want, you can use a filter that will automatically check the header prese
 
 ```sh
 git config filter.typhoonheader.smudge 'cat'
-git config filter.typhoonheader.clean '`git rev-parse --git-dir`/../Scripts/typhoonheader'
+git config filter.typhoonheader.clean '`git rev-parse --git-dir`/../Resources/typhoonheader'
 ```
 
 This two config entries register the filter that will add the right header for you.
