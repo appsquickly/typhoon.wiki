@@ -187,7 +187,7 @@ UserDetailsViewController* detailsController =
 Typhoon will inject collections - NSArray, NSSet, NSDictionary and their mutable counterparts using the following special treatment: 
 
 * References to other TyphoonDefinitions are resolved to the built instances. 
-* References to the TyphoonAssembly or collaborating assemblies are resolved to the TyphoonComponentFactory (and any of your assembly interfaces can pose in front of this).  
+* `self` or any other collaborating `TyphoonAssembly` will result in Typhoon injecting itself. 
 * Everything else is passed through as is. 
 
 Example: 
