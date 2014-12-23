@@ -4,20 +4,15 @@
 
 * Assemblies return instances of `TyphoonDefinition`
 
-##After activation . . . 
-
-* Assemblies return instances built according to the relationships, configuration and scopes that the assembly describes. 
-
 ##Activation is done by either . . .
 
 * [[Plist Integration]]
-* [[Manual Instantiation]] 
+* [[Manual Instantiation]]
 
-<br/>
+##After activation . . . 
 
-
-## Now built instances can be obtained using the Assembly Interface
-
+* Assemblies return instances built according to the relationships, configuration and scopes that the assembly describes. 
+ 
 **Example:**
 
 ```objective-c
