@@ -13,10 +13,11 @@ We create an assembly that’s going to use the interface from another assembly
 ```objective-c
 @interface UIAssembly : TyphoonAssembly
 
-//Typhoon will fill these in at runtime
+//Tells Typhoon that this assembly will consume dependencies produced by another assembly
 @property(nonatomic, strong, readonly) NetworkComponents* networkComponents;
 @property(nonatomic, strong, readonly) PersistenceComponents* persistenceComponents;
 
+//Things this assembly will build using local or other assembly produced instances 
 - (RootViewController *)rootViewController;
 
 - (SignUpViewController *)signUpViewController;
@@ -26,19 +27,12 @@ We create an assembly that’s going to use the interface from another assembly
 @end
 ```
 <br/>
-Notice in the header how we provide the following: 
 
-```objective-c
-@property(nonatomic, strong, readonly) NetworkComponents* networkComponents;
-@property(nonatomic, strong, readonly) PersistenceComponents* persistenceComponents;
-```
-
-<br/>
 
 ```objective-c
 @implementation UIAssembly
 
-//Refers to another assembly
+//Depends on something from another assembly
 - (SignUpViewController *)signUpViewController
 {
     return [TyphoonDefinition withClass:[SignUpViewController class] 
@@ -72,9 +66,9 @@ Notice in the header how we provide the following:
 @end
 ```
 
-###Integrating
+###Activating
 
-Its possible to provide a different realization of the NetworkComponents or PersistenceComponents when [activating the assembly](Activating Assemblies) as long as the objects they build conform to the same class or protocol. 
+We can provide a different realization of the NetworkComponents or PersistenceComponents when [activating the assembly](Activating Assemblies) as long as the objects they build conform to the same class or protocol. 
 
 ```objective-c
 TyphoonComponentFactory* factory = [[TyphoonBlockComponentFactory alloc] initWithAssemblies:@[
