@@ -11,7 +11,7 @@
 
 ##After activation . . . 
 
-* Assemblies return instances built according to the relationships, configuration and scopes that the assembly describes. 
+Assemblies return instances built according to the relationships, configuration and scopes that the assembly describes. 
  
 **Example:**
 
