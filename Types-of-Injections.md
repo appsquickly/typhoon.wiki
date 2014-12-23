@@ -109,9 +109,9 @@ Typhoon allows you to specify a method to be called before or after property or 
 ```objective-c
 
 //Useful for 3rd party frameworks, otherwise just use init
-definition.beforeInjections = @selector(applyAppTheme)]; 
+definition.performBeforeInjections = @selector(applyAppTheme)]; 
 
-definition.afterInjections = @selector(checkStateAfterBuilt)];
+definition.performAfterInjections = @selector(checkStateAfterBuilt)];
 ```
 <br/>
 
