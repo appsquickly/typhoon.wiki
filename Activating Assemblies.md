@@ -11,7 +11,7 @@
 ##Activation is done by either . . .
 
 * [[Plist Integration]]
-* Manually instantiation of a TyphoonComponentFactory anywhere within an app, command-line program or tests. 
+* [[Manual Instantiation]] 
 
 <br/>
 
