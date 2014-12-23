@@ -36,3 +36,8 @@ Note that we do not include the id type or brackets, (ie `id <ImageProvider>`) i
 
 * When you wish to avoid coupling your class to any Typhoon APIs. Define injections in a `TyphoonAssembly` instead. 
 * When you wish to document an applications assembly in a centralized fashion. 
+
+<br/>
+<br/>
+
+**NB:** If you wish you can mix auto-wiring and along with a definition in the assembly. All of the auto-wiring injections will be applied along with ones defined in the assembly definition. If an assembly's wiring duplicates an auto-wiring it will override the auto-wiring. 
