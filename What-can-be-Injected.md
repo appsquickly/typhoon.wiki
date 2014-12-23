@@ -26,7 +26,7 @@ For properties, the Objective-C run-time provides type-introspection. Therefore,
 
 . . Typhoon will find the component that matches the required type. 
 
-**see also:** [[Autowiring]]
+**see also:** [[Autowiring (Objective-C)]]
 
 ### By Reference
 
