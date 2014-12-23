@@ -10,7 +10,7 @@
 
 ##Activation is done by either . . .
 
-* Declaring your `TyphoonAssembly` classes in your application's plist (iOS only) 
+* [[Plist Integration]]
 * Manually instantiation of a TyphoonComponentFactory anywhere within an app, command-line program or tests. 
 
 <br/>
