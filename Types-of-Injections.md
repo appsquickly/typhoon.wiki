@@ -10,7 +10,7 @@
 * <a href="#injection-call-backs">Injection call-backs</a>
 * <a href="#injection-with-run-time-arguments">Injections with run-time arguments</a>
 * <a href="#injecting-collections">Injecting collections</a>
-* <a href="#factory-defintions">Factory Definitions</a>
+* <a href="#factory-definitions">Factory Definitions</a>
 * <a href="#circular-dependencies">Circular dependencies</a>
 * <a href="#abstract-and-base-definitions">Abstract and Base Definitions</a>
 
