@@ -35,17 +35,17 @@ Injection can be done by reference. This is useful in the common requirement you
 ```objective-c
 - (Knight *)knight
 {
-    return [TyphoonDefinition withClass:[Knight class] configuration:^(TyphoonDefinition *definition) {
-        [definition injectProperty:@selector(quest) with:[self defaultQuest]];
+    return [TyphoonDefinition withClass:[Knight class] 
+        configuration:^(TyphoonDefinition *definition) {
+        [definition injectProperty:@selector(quest) with:[self quest]];
     }];
 }
 
-- (Knight *)knightWithQuestFromAnotherModule
+- (id<Quest>)defaultQuest
 {
-    return [TyphoonDefinition withClass:[Knight class] configuration:^(TyphoonDefinition *definition) {
-        [definition injectProperty:@selector(quest) with:[_questModule scaryQuest]];
-    }];
+    return [TyphoonDefinition withClass:[SaveTheKingdomQuestImpl class]];
 }
+
 
 ```
 
