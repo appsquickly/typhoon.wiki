@@ -1,3 +1,5 @@
+[Types of Injections](Types of Injections) | [What can be Injected](What can be Injected) | [Modularizing Assemblies](Modules) | [[Scopes]] | [[Activating Assemblies]] | **Storyboards** | [Integration Testing](Integration Testing) 
+
 By using [[plist integration]], Typhoon will ensure that all Storyboards are an instance of `TyphoonStoryboard`. Use exactly as you would a normal Storyboard, with the added benefit that dependencies will  be injected according to the definitions in your TyphoonAssembly class(es). 
 
 The TyphoonComponentFactory will be retained by the storyboard, and so persists throughout the life-cycle of your application. 
