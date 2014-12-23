@@ -17,10 +17,12 @@ Use Typhoon auto-injection to:
 
 ###Auto-injecting Protocols
 
+Note that we do not include the id type or brackets, (ie `id <ImageProvider>`) in the protocol name. This is implied:
+
 ```objective-c
 @interface CollectOffersController : UIViewController 
 
-@property(nonatomic, strong) InjectedProtocol(INFImageProvider) imageProvider;
+@property(nonatomic, strong) InjectedProtocol(ImageProvider) imageProvider;
 
 @end
 ```
