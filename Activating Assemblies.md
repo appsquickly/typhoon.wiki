@@ -1,4 +1,4 @@
-[Types of Injections](Types of Injections) | [What can be Injected](What can be Injected) | [Modularizing Assemblies](Modules) | [[Scopes]] | **Building an Assembly** | [Integration Testing](Integration Testing) 
+[Types of Injections](Types of Injections) | [What can be Injected](What can be Injected) | [Modularizing Assemblies](Modules) | [[Scopes]] | **Activating Assemblies** | [Integration Testing](Integration Testing) 
 
 ##Before activation . . . 
 
@@ -8,9 +8,7 @@
 
 * Assemblies return instances built according to the relationships, configuration and scopes that the assembly describes. 
 
-##Activation is done by . . 
-
-Either of the following approaches: 
+##Activation is done by either . . .
 
 * Declaring your `TyphoonAssembly` classes in your application's plist (iOS only) 
 * Manually instantiation of a TyphoonComponentFactory anywhere within an app, command-line program or tests. 
