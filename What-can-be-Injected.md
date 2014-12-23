@@ -3,8 +3,9 @@
 An application component is assembled in the following ways: 
 
 * <a href="#injecting-other-components-from-the-assembly">By linking instances of collaborating classes together</a>
+* <a href="#injecting-the-assembly-itself">By injecting Typhoon itself</a> 
 * <a href="#injecting-configuration">By injecting simple objects and primitive values, in order to perform ***configuration***</a>
-* <a href="#injecting-the-assembly-itself">By injecting the assembly itself, in order to proceed from one object-graph to another.</a> 
+
 
 #Injecting Built Definitions
 
@@ -55,6 +56,56 @@ Injection can be done by reference. This is useful in the common requirement you
 *NB: By focusing on 'by type' style injection, other DI containers incorrectly assume that all objects of a given type will be configured the same way,  requiring a lot of configuration when this is not the case. Typhoon, on the other hand, makes this easy, at the same time as supporting IDE checks and code-copmletion, and without using 'magic strings'*
 
 <br/>
+
+#Injecting Typhoon Itself
+
+Typhoon can inject itself. This is useful in order to proceed from one object-graph to another, for example, loading a new view controller to proceed to from the existing one. When injecting Typhoon itself, the property or method parameter can be of type `TyphoonComponentFactory`, any one of your assembly interfaces or a protocol representing one of your assembly interfaces. (So there's no worry about coupling your application directly to Typhoon). 
+
+<br/>
+
+```objective-c
+- (RootViewController *)rootController
+{
+    return [TyphoonDefinition withClass:[RootViewController class] configuration:^(TyphoonDefinition* definition)
+    {
+        [definition injectProperty:@selector(assembly)];
+    }];
+}
+```
+
+The assembly can be injected either by type, as shown above, or explicitly: 
+
+```objective-c
+[definition injectProperty:@selector(assembly) with:self];
+```
+
+Injecting a collaborating assembly: (see [[Modules]])
+
+```objective-c
+[definition injectProperty:@selector(assembly) with:self.networkComponents];
+```
+
+
+. . similarly, the assembly can be injected into initializers, properties or methods. 
+
+<br/>
+
+As an alternative, if you're not worried about your class having a direct dependency on Typhoon, you can also do the following:
+
+```objective-c
+#import Typhoon.h
+
+- (void)typhoonSetFactory:(id)theFactory
+{
+    //_factory is of type TyphoonComponentFactory, but can be cast to any of your 
+    //TyphoonAssembly sub-classes, if desired. 
+    _factory = theFactory;
+}
+```
+
+<br/>
+<br/>
+
 
 
 #Injecting Configuration
@@ -189,51 +240,3 @@ Create a class that conforms to the following:
 <br/>
 <br/>
 
-#Injecting Typhoon Itself
-
-Typhoon can inject itself. This is useful in order to proceed from one object-graph to another, for example, loading a new view controller to proceed to from the existing one. When injecting Typhoon itself, the property or method parameter can be of type `TyphoonComponentFactory`, any one of your assembly interfaces or a protocol representing one of your assembly interfaces. (So there's no worry about coupling your application directly to Typhoon). 
-
-<br/>
-
-```objective-c
-- (RootViewController *)rootController
-{
-    return [TyphoonDefinition withClass:[RootViewController class] configuration:^(TyphoonDefinition* definition)
-    {
-        [definition injectProperty:@selector(assembly)];
-    }];
-}
-```
-
-The assembly can be injected either by type, as shown above, or explicitly: 
-
-```objective-c
-[definition injectProperty:@selector(assembly) with:self];
-```
-
-Injecting a collaborating assembly: (see [[Modules]])
-
-```objective-c
-[definition injectProperty:@selector(assembly) with:self.networkComponents];
-```
-
-
-. . similarly, the assembly can be injected into initializers, properties or methods. 
-
-<br/>
-
-As an alternative, if you're not worried about your class having a direct dependency on Typhoon, you can also do the following:
-
-```objective-c
-#import Typhoon.h
-
-- (void)typhoonSetFactory:(id)theFactory
-{
-    //_factory is of type TyphoonComponentFactory, but can be cast to any of your 
-    //TyphoonAssembly sub-classes, if desired. 
-    _factory = theFactory;
-}
-```
-
-<br/>
-<br/>
