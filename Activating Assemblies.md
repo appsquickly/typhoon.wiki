@@ -16,13 +16,7 @@
 <br/>
 
 
-# Now built instances can be obtained from Typhoon: 
-
-* <a href="#using-the-assembly-interface-(default)">Using a TyphoonAssembly sub-class's interface</a> 
-* <a href="#typhoonstoryboard">Using TyphoonStoryBoard</a> (iOS only)
-* <a href="#instructing-typhoon-to-inject-a-pre-obtained-instance">Instructing Typhoon to inject a pre-built object</a>
-
-#Using the assembly interface
+## Now built instances can be obtained using the Assembly Interface
 
 Any of your assembly interfaces can pose in front of the TyphoonComponentFactory.  
 
