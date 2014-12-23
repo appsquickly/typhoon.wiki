@@ -191,7 +191,9 @@ Create a class that conforms to the following:
 
 #Injecting Typhoon Itself
 
-Typhoon can inject itself. This is useful in order to proceed from one object-graph to another, for example, loading a new view controller to proceed to from the existing one.
+Typhoon can inject itself. This is useful in order to proceed from one object-graph to another, for example, loading a new view controller to proceed to from the existing one. When injecting Typhoon itself, the property or method parameter can be of type `TyphoonComponentFactory`, any one of your assembly interfaces or a protocol representing one of your assembly interfaces. (So there's no worry about coupling your application directly to Typhoon). 
+
+<br/>
 
 ```objective-c
 - (RootViewController *)rootController
@@ -232,10 +234,6 @@ As an alternative, if you're not worried about your class having a direct depend
     _factory = theFactory;
 }
 ```
-
-**Use `TyphoonComponentFactory` directly or pose as an assembly:**
-
- When injecting Typhoon the property or method parameter can be of type `TyphoonComponentFactory` or any one of your assembly interfaces. 
 
 <br/>
 <br/>
