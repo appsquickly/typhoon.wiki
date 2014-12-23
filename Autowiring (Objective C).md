@@ -27,12 +27,25 @@ Note that we do not include the id type or brackets, (ie `id <ImageProvider>`) i
 @end
 ```
 
+###Auto-injecting Classes
+
+Note that we do not include '*' character (ie HttpWebService *service). This is implied. 
+
+```objective-c
+@interface ChannelBrowserController : UIViewController 
+
+@property (nonatomic, strong) InjectedClass(HttpWebService) webService;
+
+@end
+```
+
+
 ##Use Auto-injection . . .
 
 * When you'd like to save time. 
 * When you'd like to document a classes dependency information in its header file. 
 
-##Don't Use Auto-injection . . 
+##Don't use Auto-injection . . 
 
 * When you wish to avoid coupling your class to any Typhoon APIs. Define injections in a `TyphoonAssembly` instead. 
 * When you wish to document an applications assembly in a centralized fashion. 
