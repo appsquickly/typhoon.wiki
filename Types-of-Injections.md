@@ -26,7 +26,7 @@ All injections are defined within one or more TyphoonAssembly sub-classes.
 @end
 ```
 
-**Key Concept:** Before [activation](Activating Assemblies) assembly methods return `TyphoonDefinition`s, however after activation we'll use the same interface to return built instances. You can declare the return type as the type being built (Objective-C) or `AnyObject` (Swift).  
+**Key Concept:** Before [activation](Activating Assemblies) assembly methods return a `TyphoonDefinition`. After activation we'll use the same interface to return built instances. You can declare the return type as the type being built (Objective-C) or `AnyObject` (Swift).  
 
 #Initializer / Class Method Injection
 
