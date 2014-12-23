@@ -1,15 +1,15 @@
 [Types of Injections](Types of Injections) | **What can be Injected** | [[Modularizing Assemblies]] | [[Scopes]] | [[Activating Assemblies]] | [[Storyboards]] | [Integration Testing](Integration Testing) 
 
-An application component is assembled in the following ways: 
+A definition can be injected with: 
 
-* <a href="#injecting-other-components-from-the-assembly">By linking instances of collaborating classes together</a>
-* <a href="#injecting-the-assembly-itself">By injecting Typhoon itself</a> 
-* <a href="#injecting-configuration">By injecting simple objects and primitive values, in order to perform ***configuration***</a>
+* <a href="#injecting-other-components-from-the-assembly">Other Definitions</a>
+* <a href="#injecting-the-assembly-itself">Typhoon itself</a> 
+* <a href="#injecting-configuration">Configuration</a>
 
 
-#Injecting Built Definitions
+#Other Definitions
 
-The most common scenario is of course that a definition wishes to be injected with the built instance produced by another definition. 
+The most common scenario is of course that a definition wishes to be injected with the built instance of another definition. 
 
 ### By Type
 
