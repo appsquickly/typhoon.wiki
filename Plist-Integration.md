@@ -28,7 +28,7 @@ If you have a specific iPhone or iPad assembly, the following keys take preceden
 }
 ```
 
-##Storyboards**
+##Storyboards
 
 If your application has Storyboards and your plist contains a `UILaunchStoryboardName` and `UIMainStoryboardFile` then Typhoon's [[Storyboards]] support will be available. 
 
