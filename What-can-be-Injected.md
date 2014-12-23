@@ -1,5 +1,3 @@
-[Types of Injections](Types of Injections) | **What can be Injected** | [[Modularizing Assemblies]] | [[Scopes]] | [[Activating Assemblies]] | [[Storyboards]] | [Integration Testing](Integration Testing) 
-
 ##A definition can be injected with . . . 
 
 * <a href="#injecting-other-components-from-the-assembly">Other Definitions</a>
