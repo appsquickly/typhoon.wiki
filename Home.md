@@ -11,8 +11,9 @@ Welcome to the ___Typhoon___ wiki!
 * [What can be Injected](What can be Injected) 
 * [[Modularizing Assemblies]] 
 * [[Scopes]] 
-* [Obtaining Built Components](Obtaining-Built-Components) 
-* [Integration Testing](Integration Testing) 
+* [[Activating Assemblies]]
+* [[Storyboards]]
+* [[Integration Testing]]
 
 # Advanced Topics
 
