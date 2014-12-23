@@ -32,24 +32,12 @@ Notice in the header how we provide the following:
 @property(nonatomic, strong, readonly) PersistenceComponents* persistenceComponents;
 ```
 
-. . . we can fill these in at runtime with any TyphoonAssembly that responds to the same messages - an alternative implementation or a sub-class. 
-
 <br/>
 
 ```objective-c
 @implementation UIAssembly
 
-
-- (RootViewController *)rootViewController
-{
-    return [TyphoonDefinition withClass:[RootViewController class] 
-        configuration:^(TyphoonDefinition* definition)
-    {
-        definition.scope = TyphoonScopeSingleton;
-    }];
-}
-
-
+//Refers to another assembly
 - (SignUpViewController *)signUpViewController
 {
     return [TyphoonDefinition withClass:[SignUpViewController class] 
@@ -59,16 +47,11 @@ Notice in the header how we provide the following:
     }];
 }
 
-- (StoreViewController *)storeViewController
-{
-    //etc. . . 
-}
-
 @end
 ```
 
 
-###Define a collaborating assembly
+###Define another assembly
 
 
 ```objective-c
@@ -77,7 +60,8 @@ Notice in the header how we provide the following:
 
 - (id<SignUpClient>)httpClient
 {
-    return [TyphoonDefinition withClass:[HttpClient class] configuration:^(TyphoonDefinition* definition)
+    return [TyphoonDefinition withClass:[HttpClient class] 
+        configuration:^(TyphoonDefinition* definition)
     {
         //etc. . . 
     }];
@@ -87,9 +71,9 @@ Notice in the header how we provide the following:
 @end
 ```
 
-###Assembling 
+###Integrating
 
-Its possible to provide a different realization of the NetworkComponents or PersistenceComponents when [activating the assembly](Activating Assemblies) as long as the objects they build respond to the same messages. 
+Its possible to provide a different realization of the NetworkComponents or PersistenceComponents when [activating the assembly](Activating Assemblies) as long as the objects they build conform to the same class or protocol. 
 
 ```objective-c
 TyphoonComponentFactory* factory = [[TyphoonBlockComponentFactory alloc] initWithAssemblies:@[
