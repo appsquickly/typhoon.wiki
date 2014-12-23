@@ -22,7 +22,7 @@ This scope behaves the same as TyphoonScopeSingleton, but the object is not crea
 
 Indicates that a shared instance should be created as long as necessary. When your application's classes stop referencing this component it will be deallocated until needed again. 
 
-#Setting Scope for a Component:
+#Setting Scope:
 
 ```objective-c
 - (RootViewController *)rootController
