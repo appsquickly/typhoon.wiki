@@ -1,5 +1,3 @@
-[Types of Injections](Types of Injections) | [What can be Injected](What can be Injected) | **Modularizing Assemblies** | [[Scopes]] | [[Activating Assemblies]] | [[Storyboards]] | [Integration Testing](Integration Testing) 
-
 Typhoon allows you to group related components together under a TyphoonAssembly sub-class. This allows you provide a different assembly for different scenarios, for example one for deployment, and one for integration testing. 
 
 ###Why?
