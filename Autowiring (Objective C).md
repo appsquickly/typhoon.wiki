@@ -1,6 +1,12 @@
 ##(Typhoon 3.0 Preview)
 
-Typhoon is capable of performing [all kinds of injections](types of injections). Name it, Typhoon can probably inject the hell out of it. This power and flexibility is invariably needed at certain points in the majority of apps. Often, however, all this is required is simple property injection. In these cases, auto-wiring can save time.  
+Typhoon is capable of performing [all kinds of injections](types of injections). This power and flexibility is invariably needed at certain points in the majority of apps. Often, however, all this is required is simple property injection. In these cases, auto-wiring can save time.  
+
+Use Typhoon auto-injection to: 
+
+* Avoid having to register a definition in an assembly (this is nice with [[Storyboards]])
+* Inject built instances of a protocol declared in the assembly
+* Inject built instances of a class declared in the assembly. 
 
 ###Import the TyphoonAutoInjection header
 
@@ -9,7 +15,16 @@ Typhoon is capable of performing [all kinds of injections](types of injections).
 #import "TyphoonAutoInjection.h" 
 ```
 
-###Auto-injecting Classes
+###Auto-injecting Protocols
 
+```objective-c
+@interface CollectOffersController : UIViewController 
+
+@property(nonatomic, strong) InjectedProtocol(INFImageProvider) imageProvider;
+
+@end
+```
+
+##Auto-injecting Classes
 
 **NB:** If you wish to avoid coupling your class to any Typhoon APIs, then define injections in a `TyphoonAssembly` instead. 
