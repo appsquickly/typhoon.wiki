@@ -24,7 +24,7 @@ For properties, the Objective-C run-time provides type-introspection. Therefore,
 } 
 ```
 
-*NB: When injecting by type, Typhoon searches within the bounds of the TyphoonComponentFactory, so it can match components declared in [other modules](Modules)*
+*NB: When injecting by type, Typhoon searches within the bounds of the TyphoonComponentFactory, so it can match components declared in [other assemblies](Modularizing Assemblies)*
 
 . . Typhoon will find the component that matches the required type. 
 
@@ -51,7 +51,7 @@ Injection can be done by reference. This is useful in the common requirement you
 
 ```
 
-**see also:** [[Modules]]
+**see also:** [[Modularizing Assemblies]]
 
 *NB: By focusing on 'by type' style injection, other DI containers incorrectly assume that all objects of a given type will be configured the same way,  requiring a lot of configuration when this is not the case. Typhoon, on the other hand, makes this easy, at the same time as supporting IDE checks and code-copmletion, and without using 'magic strings'*
 
