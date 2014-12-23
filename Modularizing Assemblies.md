@@ -42,7 +42,8 @@ Notice in the header how we provide the following:
 
 - (RootViewController *)rootViewController
 {
-    return [TyphoonDefinition withClass:[RootViewController class] configuration:^(TyphoonDefinition* definition)
+    return [TyphoonDefinition withClass:[RootViewController class] 
+        configuration:^(TyphoonDefinition* definition)
     {
         definition.scope = TyphoonScopeSingleton;
     }];
@@ -51,9 +52,10 @@ Notice in the header how we provide the following:
 
 - (SignUpViewController *)signUpViewController
 {
-    return [TyphoonDefinition withClass:[SignUpViewController class] configuration:^(TyphoonInitializer* initializer)
+    return [TyphoonDefinition withClass:[SignUpViewController class] 
+        configuration:^(TyphoonInitializer* initializer)
     {        
-        [definition injectProperty:@selector(client) with:[_networkComponents signUpClient]];
+        [definition injectProperty:@selector(client) with:[_networkComponents httpClient]];
     }];
 }
 
@@ -73,56 +75,26 @@ Notice in the header how we provide the following:
 @implementation NetworkComponents
 
 
-- (id<SignUpClient>)signUpClient
+- (id<SignUpClient>)httpClient
 {
-    return [TyphoonDefinition withClass:[SignUpClientDefaultImpl class] configuration:^(TyphoonDefinition* definition)
+    return [TyphoonDefinition withClass:[HttpClient class] configuration:^(TyphoonDefinition* definition)
     {
-        definition.parent = [self abstractClient];
+        //etc. . . 
     }];
 }
 
-- (id<StoreClient>)storeClient
-{
-    return [TyphoonDefinition withClass:[StoreClientDefaultImpl class] configuration:^(TyphoonDefinition* definition)
-    {
-        definition.parent = [self abstractClient];
-        [definition injectProperty:@selector(storeDao) withDefinition:[_persistenceComponents storeDao]];
-    }];
-}
-
-
-- (ClientBase *)abstractClient
-{
-    return [TyphoonDefinition withClass:[ClientBase class] configuration:^(TyphoonDefinition* definition)
-    {
-        [definition injectProperty:@selector(serviceUrl) with:[NSURL URLWithString:@"https://service.company.net"]];
-        [definition injectProperty:@selector(networkMonitor) with:([self internetMonitor])];
-        [definition injectProperty:@selector(allowInvalidSSLCertificates) with:@(YES)];
-        [definition injectProperty:@selector(logRequests) with:@(YES)];
-        [definition injectProperty:@selector(logResponses) with:@(YES)];
-    }];
-}
-
-
-- (Reachability *)networkMonitor
-{
-    return [TyphoonDefinition withClass:[Reachability class] initialization:^(TyphoonInitializer* initializer)
-    {
-        initializer.selector = @selector(reachabilityForInternetConnection);
-    }];
-}
 
 @end
 ```
 
-###Resolve the modules at runtime
+###Assembling 
 
-We could provide a different realization of the NetworkComponents or PersistenceComponents when we assemble our application at runtime. 
+Its possible to provide a different realization of the NetworkComponents or PersistenceComponents when [activating the assembly](Activating Assemblies) as long as the objects they build respond to the same messages. 
 
 ```objective-c
 TyphoonComponentFactory* factory = [[TyphoonBlockComponentFactory alloc] initWithAssemblies:@[
         [UIAssembly assembly],
-        [NetworkComponents assembly],
+        [TestNetworkComponents assembly],
         [PersistenceComponents assembly]
     ]];
   
