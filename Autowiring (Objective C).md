@@ -27,14 +27,12 @@ Note that we do not include the id type or brackets, (ie `id <ImageProvider>`) i
 @end
 ```
 
-##When to Use Auto-injection
+##Use Auto-injection . . .
 
-* You'd like to save time. 
-* You'd like to document a classes dependency information in its header file. 
+* When you'd like to save time. 
+* When you'd like to document a classes dependency information in its header file. 
 
-##When Not To Use Auto-injection
+##Don't Use Auto-injection . . 
 
-Don't use auto-injection if: 
-
-* You wish to avoid coupling your class to any Typhoon APIs, then define injections in a `TyphoonAssembly` instead. 
-* You wish to document an applications assembly in a centralized fashion. 
+* When you wish to avoid coupling your class to any Typhoon APIs. Define injections in a `TyphoonAssembly` instead. 
+* When you wish to document an applications assembly in a centralized fashion. 
