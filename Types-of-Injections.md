@@ -10,7 +10,7 @@
 * <a href="#injection-call-backs">Injection call-backs</a>
 * <a href="#injection-with-run-time-arguments">Injections with run-time arguments</a>
 * <a href="#injecting-collections">Injecting collections</a>
-* <a href="#injecting-objects-produced-by-other-components">Injecting objects produced by other components</a>
+* <a href="#factory-defintions">Factory Definitions</a>
 * <a href="#circular-dependencies">Circular dependencies</a>
 * <a href="#abstract-and-base-definitions">Abstract and Base Definitions</a>
 
@@ -213,9 +213,9 @@ Example:
 }
 ```
 
-#Injecting objects produced by other components
+#Factory Definitions
 
-Sometimes its necessary to have a component that creates other components. For example a legacy singleton that produces objects you'd like to inject into other classes in your app. 
+Sometimes its necessary to register a definition that produces other definitions. For example a legacy singleton that produces objects you'd like to inject into other classes in your app. 
 
 ```objective-c
 
@@ -225,20 +225,6 @@ Sometimes its necessary to have a component that creates other components. For e
     return [TyphoonDefinition withClass:[SwordFactory class]];
 }
 
-- (Knight *)knightWithEquipment
-{
-    return [TyphoonDefinition withClass:[Knight class] configuration:^(TyphoonDefinition* definition)
-    {
-        [definition injectProperty:@selector(weapon) with:[[self swordFactory]
-            property:@selector(blueSword)];
-        [definition injectProperty:@selector(weapon) with:[[self swordFactory] 
-            keyPath:@"shop.dailySpecial"];
-    }
-}
-```
-**NB:** To inject a property produced by another component, the producing component is returned as type `id`, so that we can invoke the `property` or `keypath` methods of `TyphoonDefinition`. A future version of Typhoon will allow simply `with:producingComponent.propertyName`. 
-
-We can also register in the assembly an object that is produced by another component. Example: 
 
 ```objective-c
 - (SwordFactory *)swordFactory
