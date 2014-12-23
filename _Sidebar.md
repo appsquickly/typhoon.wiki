@@ -1,7 +1,7 @@
-# Quick Start
+# 2 Minute Quick Start
 
-* [[Getting started (Objective-C)|Quick-Start]]
-* [[Getting started (Swift)|Swift-Quick-Start]]
+* [[Objective-C|Quick-Start]]
+* [[Swift|Swift-Quick-Start]]
 
 # Main Track
 
