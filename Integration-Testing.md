@@ -1,4 +1,4 @@
-[Types of Injections](Types of Injections) | [What can be Injected](What can be Injected) | [[Modules]] | [[Scopes]] | [Obtaining Built Components](Obtaining-Built-Components) | **Integration Testing**
+[Types of Injections](Types of Injections) | [What can be Injected](What can be Injected) | **Modularizing Assemblies** | [[Scopes]] | [Obtaining Built Components](Obtaining-Built-Components) | **Integration Testing**
 
 * <a href="#supported-test-frameworks">Supported test frameworks</a> (the short answer is any ;) )
 * <a href="#patching-out-a-component">Patching out components</a>
