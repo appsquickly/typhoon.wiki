@@ -30,7 +30,7 @@ All injections are defined within one or more TyphoonAssembly sub-classes.
 @end
 ```
 
-**Key concept:** At ***build-time*** an assembly returns definitions, however at ***run-time*** we'll use the same interface to return Typhoon-built components. 
+**Key concept:** Before activation an assembly returns `TyphoonDefinition`s, however after activation we'll use the same interface to return built instances. 
 
 
 
@@ -186,7 +186,7 @@ UserDetailsViewController* detailsController =
 
 Typhoon will inject collections - NSArray, NSSet, NSDictionary and their mutable counterparts using the following special treatment: 
 
-* References to other TyphoonDefinitions are resolved to the built components. 
+* References to other TyphoonDefinitions are resolved to the built instances. 
 * References to the TyphoonAssembly or collaborating assemblies are resolved to the TyphoonComponentFactory (and any of your assembly interfaces can pose in front of this).  
 * Everything else is passed through as is. 
 
@@ -248,7 +248,7 @@ Sometimes its necessary to register a definition that produces other definitions
 
 #Circular Dependencies
 
-Sometimes you wish to define components that depend on each other. For example a ViewController that is injected with a view, and a View that is injected with the ViewController as a delegate. 
+Sometimes you wish to define objects that depend on each other. For example a ViewController that is injected with a view, and a View that is injected with the ViewController as a delegate. 
 
 Typhoon supports circular dependencies in properties and methods. 
 
@@ -285,7 +285,7 @@ Typhoon supports circular dependencies in properties and methods.
 
 #Abstract and Base Definitions
 
-If you wish to encapsulate configuration that will be shared among a number of derived components, you can do so as follows. 
+If you wish to encapsulate configuration that will be shared among a number of derived definitions, you can do so as follows. 
 
 **Define the base definition:**
 
