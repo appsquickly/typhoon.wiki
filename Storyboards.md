@@ -6,7 +6,6 @@ By default Typhoon will inject by matching the type of the UIViewController to a
 
 ![TyphoonStoryBoard](http://www.typhoonframework.org/typhoon-storyboard.png) 
 
-**See also:** Storyboards work well in conjunction with [[Autowiring]]
 
 ###Creating a new Storyboard Programmatically
 
@@ -19,3 +18,5 @@ where 'factory' is obtained using the the approach described in <a href="https:/
 
 <br/>
 <br/>
+
+**See also:** Storyboards work well in conjunction with [[Autowiring]]
