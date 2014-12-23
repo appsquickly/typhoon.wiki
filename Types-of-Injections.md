@@ -21,9 +21,9 @@ All injections are defined within one or more TyphoonAssembly sub-classes.
 ```objective-c
 @interface YourApplicationAssembly : TyphoonAssembly
 
-- (Knight *)firstComponent
+- (Knight *)knight
 
-- (id<Quest>)anotherComponent;
+- (id<Quest>)quest;
 
 //etc. . . 
 
