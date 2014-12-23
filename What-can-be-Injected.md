@@ -6,9 +6,9 @@ An application component is assembled in the following ways:
 * <a href="#injecting-configuration">By injecting simple objects and primitive values, in order to perform ***configuration***</a>
 * <a href="#injecting-the-assembly-itself">By injecting the assembly itself, in order to proceed from one object-graph to another.</a> 
 
-#Injecting Other Components From the Assembly
+#Injecting Built Definitions
 
-Typhoon can be used for injecting built components, in the following two ways: 
+The most common scenario is of course that a definition wishes to be injected with the built instance produced by another definition. 
 
 ### By Type
 
@@ -189,9 +189,11 @@ Create a class that conforms to the following:
 <br/>
 <br/>
 
-#Injecting the Assembly Itself
+#Injecting Typhoon Itself
 
-The assembly itself can be injected. This is useful in order to proceed from one object-graph to another, for example, loading a new view controller to proceed to from the existing one. 
+Typhoon can inject itself. This is useful in order to proceed from one object-graph to another, for example, loading a new view controller to proceed to from the existing one. 
+
+* When injecting Typhoon the property or method parameter can be of type `TyphoonComponentFactory` or any one of your assembly interfaces. 
 
 ```objective-c
 - (RootViewController *)rootController
