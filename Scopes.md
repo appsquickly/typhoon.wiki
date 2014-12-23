@@ -4,58 +4,15 @@ Typhoon provides the following scopes:
 
 ##TyphoonScopeObjectGraph (default)
 
-This scope is essential (and unique to Typhoon) for mobile and desktop applications. When a component is resolved, any dependencies with the object-graph scope will be treated as shared instances during resolution. Once resolution is complete they are not retained by the TyphoonComponentFactory. This allows instantiating an entire object graph for a use-case (say for a ViewController), and then discarding it when that use-case has completed. 
-
-An example is shown below: 
-
-```Objective-C
-- (GiftDeliveryAddressController *)giftDeliveryControllerWithGift:(Gift *)gift 
-    backgroundImage:(UIImage *)image
-
-{
-    return [TyphoonDefinition withClass:[GiftDeliveryAddressController class] 
-        configuration:^(TyphoonDefinition *definition) {
-
-        [definition useInitializer:@selector(initWithView:offerDao:client:) 
-             parameters:^(TyphoonMethod *initializer) {
-
-            [initializer injectParameterWith:[self giftDeliveryAddressView:gift backgroundImage:image]];
-            [initializer injectParameterWith:[_persistenceComponents offerDao]];
-            [initializer injectParameterWith:[_networkComponents httpClient]];
-        }];
-        [definition injectProperty:@selector(title) with:@"REDEEM"];
-    }];
-}
-
-- (GiftDeliveryAddressView *)giftDeliveryAddressView:(Gift *)gift backgroundImage:(UIImage *)image
-{
-    return [TyphoonDefinition withClass:[GiftDeliveryAddressView class] 
-        configuration:^(TyphoonDefinition *definition) {
-
-        [definition useInitializer:@selector(initWithGift:backgroundImage:) 
-            parameters:^(TyphoonMethod *initializer) {
-
-            [initializer injectParameterWith:gift];
-            [initializer injectParameterWith:image];
-        }];
-
-        //Components with object-graph scope refer to the same instance during resolution
-        [definition injectProperty:@selector(delegate) 
-            with:[self giftDeliveryControllerWithGift:gift backgroundImage:image]];
-    }];
-}
-```
-
-In the example above, the view's delegate property is a circular dependency back to the controller. Because the components have ObjectGraph scope, this refers to the same instance. 
-
+This scope means that when a `TyphoonDefinition` is assembled, any dependencies will be treated as shared instances ***during assembly***. Once resolution is complete they are not retained by Typhoon. This allows instantiating an entire object graph, for a use-case (say for a ViewController), and then discarding it when that use-case has completed. 
 
 ##TyphoonScopePrototype
 
-Indicates that a new instance should always be created by Typhoon, whenever this component is obtained from an assembly or referenced by another component. 
+Indicates that a new instance should always be created by Typhoon, whenever specified as a dependency to another definition. 
 
 ##TyphoonScopeSingleton
 
-Indicates that Typhoon should retain the instance that exists for as long as the TyphoonComponentFactory exists. 
+Indicates that Typhoon should retain the instance effectively creating a singleton, at least as long as the `TyphoonComponentFactory` that holds it remains.  
 
 ##TyphoonScopeLazySingleton
 
