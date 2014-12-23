@@ -4,15 +4,15 @@ Infrastructure components are _special_ in the sense that they, if defined, are 
 
 The current infrastructure components recognised by Typhoon are: 
 
-###<a href="http://www.typhoonframework.org/docs/latest/api/protocol_typhoon_component_factory_post_processor-p.html">TyphoonComponentFactoryPostProcessor</a>
+###<a href="http://typhoonframework.org/docs/latest/api/protocol_typhoon_definition_post_processor-p.html">TyphoonDefinitionPostProcessor</a>
 
-Use this if you want to process the factory after it has been loaded. It can be useful if you for some reason want to mutate the TyphoonDefinition's registered with the container.
+Use this if you want to process reconfigure or mutate definitions after they've been loaded, but before instantiation.  As shown in the documentation link above, Typhoon uses several of these post-processors internally. If required you may register one ore more of your own. 
 
 The <a href=http://www.typhoonframework.org/docs/latest/api/interface_typhoon_config_post_processor.html">TyphoonConfigPostProcessor</a> is an example of an implementation.
 
-###TyphoonComponentPostProcessor
+###TyphoonInstanceProcessor
 
-Use this if you want to process a component after it has been instantiated by the container.
+Use this if you want to process a instance after it has been instantiated by the container, for example you could wrap in instance in a proxy that evaluates permissions before making network requests. 
 
 #### Ordering post processors
 
