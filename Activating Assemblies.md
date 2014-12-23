@@ -1,12 +1,16 @@
 [Types of Injections](Types of Injections) | [What can be Injected](What can be Injected) | [Modularizing Assemblies](Modules) | [[Scopes]] | **Building an Assembly** | [Integration Testing](Integration Testing) 
 
-#Building an assembly means: 
+##Before activation . . . 
 
-* Definitions are processed by Typhoon, and the relationships between objects described in your `TyphoonAssembly` classes are understood. 
-* Any definitions with the `TyphoonScopeSingleton` are built. 
-* Typhoon is ready to emit instances of other objects via either a `TyphoonComponentFactory` or by using one of your `TyphoonAssembly` interfaces. 
+* Assemblies return instances of `TyphoonDefinition`
 
-An assembly can be built by: 
+##After activation . . . 
+
+* Assemblies return instances built according to the relationships, configuration and scopes that the assembly describes. 
+
+##Activation is done by . . 
+
+Either of the following approaches: 
 
 * Declaring your `TyphoonAssembly` classes in your application's plist (iOS only) 
 * Manually instantiation of a TyphoonComponentFactory anywhere within an app, command-line program or tests. 
@@ -62,7 +66,7 @@ Knight* knight = [(MiddleAgesAssembly*) factory basicKnight];
 
 
 
-# Now built components can be obtained from Typhoon: 
+# Now built instances can be obtained from Typhoon: 
 
 * <a href="#using-the-assembly-interface-(default)">Using a TyphoonAssembly sub-class's interface</a> 
 * <a href="#typhoonstoryboard">Using TyphoonStoryBoard</a> (iOS only)
