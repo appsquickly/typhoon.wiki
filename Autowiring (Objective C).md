@@ -5,7 +5,8 @@ Typhoon is capable of performing [all kinds of injections](types of injections).
 ###Import the TyphoonAutoInjection header
 
 ```Objective-C
-#import "TyphoonAutoInjection.h" //This is also included in the umbrella Typhoon.h
+//This is also included in the umbrella Typhoon.h
+#import "TyphoonAutoInjection.h" 
 ```
 
 ###Auto-injecting Classes
