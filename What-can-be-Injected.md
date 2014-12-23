@@ -51,8 +51,6 @@ Injection can be done by reference. This is useful in the common requirement you
 
 **see also:** [[Modularizing Assemblies]]
 
-*NB: By focusing on 'by type' style injection, other DI containers incorrectly assume that all objects of a given type will be configured the same way,  requiring a lot of configuration when this is not the case. Typhoon, on the other hand, makes this easy, at the same time as supporting IDE checks and code-copmletion, and without using 'magic strings'*
-
 <br/>
 
 #Injecting Typhoon Itself
