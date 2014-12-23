@@ -1,8 +1,14 @@
-[Types of Injections](Types of Injections) | [What can be Injected](What can be Injected) | [Modularizing Assemblies](Modules) | [[Scopes]] | **Obtaining-Built-Components** | [Integration Testing](Integration Testing) 
+[Types of Injections](Types of Injections) | [What can be Injected](What can be Injected) | [Modularizing Assemblies](Modules) | [[Scopes]] | **Building an Assembly** | [Integration Testing](Integration Testing) 
 
-#First bootstrap Typhoon using either: 
+#Building an assembly means: 
 
-* Integration via your application's plist. 
+* Definitions are processed by Typhoon, and the relationships between objects described in your `TyphoonAssembly` classes are understood. 
+* Any definitions with the `TyphoonScopeSingleton` are built. 
+* Typhoon is ready to emit instances of other objects via either a `TyphoonComponentFactory` or by using one of your `TyphoonAssembly` interfaces. 
+
+An assembly can be built by: 
+
+* Declaring your `TyphoonAssembly` classes in your application's plist (iOS only) 
 * Manually instantiation of a TyphoonComponentFactory anywhere within an app, command-line program or tests. 
 
 <br/>
