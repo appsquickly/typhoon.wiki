@@ -1,0 +1,8 @@
+##(Typhoon 3.0 Preview)
+
+Typhoon is capable of performing [all kinds of injections](types of injections). Name it, Typhoon can probably inject the hell out of it. This power and flexibility is invariably needed at certain points in the majority of apps. Often, however, all this is required is simple property injection. In these cases, auto-wiring can save time.  
+
+
+
+
+
