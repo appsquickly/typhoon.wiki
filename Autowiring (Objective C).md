@@ -53,4 +53,4 @@ Note that we do not include '*' character (ie HttpWebService *service). This is 
 <br/>
 <br/>
 
-**NB:** If you wish you can mix auto-wiring and along with a definition in the assembly. All of the auto-wiring injections will be applied along with ones defined in the assembly definition. If an assembly's wiring duplicates an auto-wiring it will override the auto-wiring. 
+**NB:** If you wish you can mix auto-wiring and along with a definition in the assembly. All of the auto-wiring injections will be applied along with ones defined in the assembly definition. When duplication occurs the manual rules defined in the assembly win. 
