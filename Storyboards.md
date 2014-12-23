@@ -19,4 +19,4 @@ where 'factory' is obtained using the the approach described in <a href="https:/
 <br/>
 <br/>
 
-**See also:** Storyboards work well in conjunction with [[Autowiring]]
+**See also:** Storyboards work well in conjunction with [Autowiring](Autowiring (Objective-C))
