@@ -18,11 +18,6 @@
 
 ## Now built instances can be obtained using the Assembly Interface
 
-Any of your assembly interfaces can pose in front of the TyphoonComponentFactory.  
-
-* At *build-time* they return instances of `TyphoonDefinition`, a blue-print for assembly. 
-* But at *run-time* after instantiating a TyphoonComponentFactory they will return built components! This provides the flexibility of the most powerful DI libraries, at the same time avoiding the need for "magic strings" or a custom DSL language. 
-
 **Example:**
 
 ```objective-c
