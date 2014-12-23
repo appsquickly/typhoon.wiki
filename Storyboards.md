@@ -6,6 +6,8 @@ By default Typhoon will inject by matching the type of the UIViewController to a
 
 ![TyphoonStoryBoard](http://www.typhoonframework.org/typhoon-storyboard.png) 
 
+**See also:** Storyboards work well in conjunction with [[Autowiring]]
+
 ###Creating a new Storyboard Programmatically
 
 ```Objective-C
