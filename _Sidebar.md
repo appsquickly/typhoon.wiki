@@ -1,4 +1,6 @@
-# Quick Start! (2 mins)
+# Quick Start! 
+
+Get started in two minutes. 
 
 * [[Objective-C|Quick-Start]]
 * [[Swift|Swift-Quick-Start]]
