@@ -7,6 +7,8 @@ Get started in two minutes.
 
 # Main Track
 
+Learn these to build great apps.
+
 * [Types of Injections](Types of Injections) 
 * [What can be Injected](What can be Injected) 
 * [[Autowiring (Objective-C)]]
@@ -15,6 +17,8 @@ Get started in two minutes.
 * [[Activating Assemblies]]
 
 # Advanced Topics
+
+Become a Typhoon expert. 
 
 * [[Modularizing Assemblies]] 
 * [[Infrastructure-Components]]
