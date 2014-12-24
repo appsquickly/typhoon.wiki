@@ -10,7 +10,6 @@ Get started in two minutes.
 * [Types of Injections](Types of Injections) 
 * [What can be Injected](What can be Injected) 
 * [[Autowiring (Objective-C)]]
-* [[Modularizing Assemblies]] 
 * [[Scopes]] 
 * [[Activating Assemblies]]
 * [[Storyboards]]
@@ -18,6 +17,7 @@ Get started in two minutes.
 
 # Advanced Topics
 
+* [[Modularizing Assemblies]] 
 * [[Infrastructure-Components]]
 
 
