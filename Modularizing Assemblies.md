@@ -38,7 +38,8 @@ We create an assembly that’s going to use the interface from another assembly
     return [TyphoonDefinition withClass:[SignUpViewController class] 
         configuration:^(TyphoonInitializer* initializer)
     {        
-        [definition injectProperty:@selector(client) with:[_networkComponents httpClient]];
+        [definition injectProperty:@selector(client) 
+            with:[_networkComponents httpClient]];
     }];
 }
 
@@ -71,7 +72,8 @@ We create an assembly that’s going to use the interface from another assembly
 We can provide a different realization of the NetworkComponents or PersistenceComponents when [activating the assembly](Activating Assemblies) as long as the objects they build conform to the same class or protocol. 
 
 ```objective-c
-TyphoonComponentFactory* factory = [[TyphoonBlockComponentFactory alloc] initWithAssemblies:@[
+TyphoonComponentFactory* factory = [[TyphoonBlockComponentFactory alloc] 
+    initWithAssemblies:@[
         [UIAssembly assembly],
         [TestNetworkComponents assembly],
         [PersistenceComponents assembly]
