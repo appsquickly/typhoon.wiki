@@ -36,14 +36,7 @@ SignUpViewController* controller = [self.assembly signUpViewController];
 WelcomeViewController* welcomeViewController = [self.assembly welcomeViewControllerWithUser:user];
 ```
 
-When you specify that one of your assemblies should be injected, we're actually injecting the TyphoonComponentFactory. As we've seen above, any of your TyphoonAssembly sub-classes can pose in front of the TyphoonComponentFactory, in order to make it easy to resolve components. 
-
-**See also:**
-
-* <a href="https://github.com/typhoon-framework/Typhoon/wiki/What%20can%20be%20Injected#injecting-the-assembly-itself">Injecting the assembly</a>
-* <a href="https://github.com/typhoon-framework/Typhoon/wiki/Types%20of%20Injections#injection-with-run-time-arguments">Injections with runtime arguments</a>
-
-
+**See also:** [Typhoon Injects Itself](What can be Injected#injecting-typhoon-itself)
 
 <br/>
 <br/>
