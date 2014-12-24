@@ -7,7 +7,7 @@ Get started in two minutes.
 
 # Main Track
 
-Learn these to build great apps.
+Get familiar with Typhoon.
 
 * [Types of Injections](Types of Injections) 
 * [What can be Injected](What can be Injected) 
