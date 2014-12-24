@@ -24,12 +24,6 @@ Knight* anotherKnight = [assembly basicKnight];
 
 We can resolve further components from the factory above, however we'll typically proceed from one object graph to another, by injecting the assembly.
 
-###Proceeding from one object graph to another:
-
-By injecting an assembly on an object, we can proceed from one object-graph to another. 
-
-In your TyphoonAssembly sub-class:
-
 ```objective-c
 [definition injectProperty:@selector(assembly) with:self];
 ```
