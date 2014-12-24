@@ -222,7 +222,6 @@ Sometimes its necessary to register a definition that produces other definitions
 }
 
 
-```objective-c
 - (SwordFactory *)swordFactory
 {
     return [TyphoonDefinition withClass:[SwordFactory class]];
