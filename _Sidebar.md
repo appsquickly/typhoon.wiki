@@ -11,15 +11,14 @@ Get started in two minutes.
 * [What can be Injected](What can be Injected) 
 * [[Autowiring (Objective-C)]]
 * [[Scopes]] 
-* [[Activating Assemblies]]
 * [[Storyboards]]
-* [[Integration Testing]]
+* [[Activating Assemblies]]
 
 # Advanced Topics
 
 * [[Modularizing Assemblies]] 
 * [[Infrastructure-Components]]
-
+* [[Integration Testing]]
 
 # Contributing
 
