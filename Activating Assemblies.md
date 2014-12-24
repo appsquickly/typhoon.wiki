@@ -36,7 +36,7 @@ SignUpViewController* controller = [self.assembly signUpViewController];
 WelcomeViewController* welcomeViewController = [self.assembly welcomeViewControllerWithUser:user];
 ```
 
-**See also:** [Typhoon Injects Itself](What can be Injected#injecting-typhoon-itself)
+**See also:** [Typhoon Injects Itself](What can be Injected#injecting-typhoon-itself), [run-time arguments](Types of Injections#injection-with-run-time-arguments)
 
 <br/>
 <br/>
