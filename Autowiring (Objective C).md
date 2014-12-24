@@ -1,9 +1,10 @@
 ##(Typhoon 3.0 Preview)
 
-Typhoon is capable of performing [all kinds of injections](types of injections). This power and flexibility is invariably needed at certain points in the majority of apps. Often, however, all this is required is simple property injection. In these cases, auto-wiring can save time.  
+Typhoon is capable of performing [all kinds of injections](types of injections). This power and flexibility is invariably needed at some point. Often, however, all that's required is simple *property injection*. In these cases, auto-wiring can save time.  
 
 Use Typhoon auto-injection to: 
 
+* Quickly perform property injection, matching by type. 
 * Avoid having to register a definition in an assembly (this is nice with [[Storyboards]])
 * Inject built instances of a protocol declared in the assembly
 * Inject built instances of a class declared in the assembly. 
