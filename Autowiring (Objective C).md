@@ -16,8 +16,6 @@ Use Typhoon auto-injection to:
 
 ###Auto-injecting Protocols
 
-Note that we do not include the id type or brackets, (ie `id <ImageProvider>`) in the protocol name. This is implied:
-
 ```objective-c
 @interface CollectOffersController : UIViewController 
 
@@ -26,9 +24,10 @@ Note that we do not include the id type or brackets, (ie `id <ImageProvider>`) i
 @end
 ```
 
-###Auto-injecting Classes
+Note that we do not include the id type or brackets, (ie `id <ImageProvider>`) in the protocol name. This is implied.
 
-Note that we do not include '*' character (ie HttpWebService *service). This is implied. 
+
+###Auto-injecting Classes
 
 ```objective-c
 @interface ChannelBrowserController : UIViewController 
@@ -37,6 +36,8 @@ Note that we do not include '*' character (ie HttpWebService *service). This is 
 
 @end
 ```
+
+Note that we do not include '*' character (ie HttpWebService *service). This is implied. 
 
 
 ##Use Auto-injection . . .
