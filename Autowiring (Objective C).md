@@ -4,10 +4,8 @@ Typhoon is capable of performing [all kinds of injections](types of injections).
 
 Use Typhoon auto-injection to: 
 
-* Quickly perform property injection, matching by type. 
+* Quickly perform property injection of classes or protocols, matching by type. 
 * Avoid having to register a definition in an assembly (this is nice with [[Storyboards]])
-* Inject built instances of a protocol declared in the assembly
-* Inject built instances of a class declared in the assembly. 
 
 ###Import the TyphoonAutoInjection header
 
