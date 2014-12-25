@@ -172,7 +172,7 @@ service.url=NSURL(http://my.backend.net/service-gateway)
 {
     "config": {
         "damsels.rescued": 12,
-        "service.url": NSURL(http://my.backend.net/service-gateway)
+        "service.url": "NSURL(http://my.backend.net/service-gateway)"
     }
 }
 ```
