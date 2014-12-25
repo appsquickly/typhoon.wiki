@@ -80,7 +80,7 @@ The assembly can be injected either by type, as shown above, or explicitly:
 [definition injectProperty:@selector(assembly) with:self];
 ```
 
-Injecting a collaborating assembly: (see [[Modules]])
+Injecting a collaborating assembly: (see [[Modularizing Assemblies]])
 
 ```objective-c
 [definition injectProperty:@selector(assembly) with:self.networkComponents];
