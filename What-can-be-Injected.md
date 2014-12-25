@@ -142,18 +142,7 @@ More examples of injecting primitives with NSValue: [[wrap-primitive-values-into
 
 If you wish, configuration information can also be extracted into a properties, plist or json file that can be stored locally or resolved dynamically. 
 
-####Create a properties file with the values, as follows: 
-
-```properties
-#for primitive values just write the property value
-damsels.rescued=12
-hasHorseWillTravel=no
-
-#for object instances, declare the required type:
-service.url=NSURL(http://my.backend.net/service-gateway)
-```
-
-####Or plist format . . . 
+####Create a plist file with the values, as follows: 
 
 ```plist
 <plist version="1.0">
@@ -164,6 +153,17 @@ service.url=NSURL(http://my.backend.net/service-gateway)
 		<string>NSURL(http://my.backend.net/service-gateway)</string>
 	</dict>
 </plist>
+```
+
+####Or properties format. . . 
+
+```properties
+#for primitive values just write the property value
+damsels.rescued=12
+hasHorseWillTravel=no
+
+#for object instances, declare the required type:
+service.url=NSURL(http://my.backend.net/service-gateway)
 ```
 
 ####Or json format . . . 
