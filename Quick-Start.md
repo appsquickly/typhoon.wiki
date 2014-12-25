@@ -66,13 +66,6 @@ And we're done!
 * Having obtained our initial component we can proceed from one object graph to another, <a href="https://github.com/typhoon-framework/Typhoon/wiki/What%20can%20be%20Injected#injecting-the-assembly-itself">by injecting the assembly.</a>
 * We can have our initial component(s) injected into our app's delegate using <a href="https://github.com/typhoon-framework/Typhoon/wiki/Obtaining-Built-Components#plist-integration">plist integration</a>
 
-#User Guide
 
-* [Types of Injections](Types of Injections) 
-* [What can be Injected](What can be Injected)
-* [[Modules]] 
-* [[Scopes]] 
-* [Obtaining Built Components](Obtaining-Built-Components) 
-* [Integration Testing](Integration Testing) 
 
 <br/>
