@@ -205,7 +205,7 @@ TyphoonConfigPostProcessor* configurer = [[TyphoonConfigPostProcessor alloc] ini
 
 ###Registering Type Converters
 
-Notice in the example above how `service.url` is declared as `NSURL(http://my.backend.net/service-gateway), and Typhoon injects as `NSURL` for us. Typhoon contains pre-built type converters, or you can register your own, as follows: 
+Notice in the example above how `service.url` is declared as `NSURL(http://my.backend.net/service-gateway)`, and Typhoon injects as `NSURL` for us. Typhoon contains pre-built type converters, or you can register your own, as follows: 
 
 Create a class that conforms to the following: 
 
