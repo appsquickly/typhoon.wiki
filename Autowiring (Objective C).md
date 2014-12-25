@@ -1,6 +1,6 @@
 ##(Typhoon 3.0 Preview)
 
-Typhoon is capable of performing [all kinds of injections](types of injections). This power and flexibility is invariably needed at some point. Often, however, all that's required is simple *property injection*. In these cases, auto-wiring can save time.  
+With a strong foundation, Typhoon is capable of performing [all kinds of injections](types of injections). This power and flexibility is invariably needed at some point. Often, however, all that's required is simple *property injection*. In these cases, auto-wiring can save time.  
 
 Use Typhoon auto-injection to: 
 
@@ -42,7 +42,7 @@ Note that we do not include '*' character (ie HttpWebService *service). This is 
 
 ##Use Auto-injection . . .
 
-* When you'd like to save time. 
+* When you'd like to save time.
 * When you'd like to document a classes dependency information in its header file. 
 
 ##Don't use Auto-injection . . 
