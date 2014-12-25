@@ -113,7 +113,7 @@ definition.performAfterInjections = @selector(checkStateAfterBuilt)];
 
 //Call-back methods can also have arguments, eg:
 definition.performAfterInjections = @selector(registerWithSubscriber:) 
-    parameters:^(TyphoonMethod *method)^{
+    parameters:^(TyphoonMethod *method) {
 
     [method injectParameterWith:[self eventSubscriber];
 }];
