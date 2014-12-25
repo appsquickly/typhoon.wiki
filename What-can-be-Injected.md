@@ -183,7 +183,8 @@ service.url=NSURL(http://my.backend.net/service-gateway)
 ```objective-c
 - (id)configurer
 {
-    return [TyphoonDefinition configDefinitionWithName:@"Configuration.properties"];}
+    return [TyphoonDefinition configDefinitionWithName:@"Configuration.properties"];
+}
 ```
 
 ####Or attach it at runtime . . . 
