@@ -119,8 +119,7 @@ That's it!
 
 # Key Concept
 
-* At build-time our Assembly interface returns TyphoonDefinitions
-* At run-time we use this interface to resolve built components. 
+Before activation each method returns a `TyphoonDefinition`. After activation we'll use the same interface to return built instances. You can declare the return type as or AnyObject. 
 
 # Other Notable Points
 
