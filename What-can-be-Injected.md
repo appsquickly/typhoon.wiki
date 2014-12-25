@@ -153,26 +153,45 @@ hasHorseWillTravel=no
 service.url=NSURL(http://my.backend.net/service-gateway)
 ```
 
-**See also:** Supported config file formats, below. 
+####Or plist format . . . 
 
-####Attach your properties as follows:
+```plist
+<plist version="1.0">
+	<dict>
+		<key>damsels.rescued</key>
+		<integer>12</integer>
+		<key>service.url</key>
+		<string>NSURL(http://my.backend.net/service-gateway)</string>
+	</dict>
+</plist>
+```
+
+####Or json format . . . 
+
+```json
+{
+    "config": {
+        "damsels.rescued": 12,
+        "service.url": NSURL(http://my.backend.net/service-gateway)
+    }
+}
+```
 
 
-to attach a properties file **at run-time:**
+####Attach your config to your assembly:
+
+```objective-c
+- (id)configurer
+{
+    return [TyphoonDefinition configDefinitionWithName:@"Configuration.properties"];}
+```
+
+####Or attach it at runtime . . . 
 
 ```objective-c
 TyphoonConfigPostProcessor* configurer = [[TyphoonConfigPostProcessor alloc] init];
 [configurer useResourceWithName:@"Configuration.properties"]];
 [factory attachPostProcessor:configurer];
-```
-
-. . to attach a properties file **at build-time**
-
-```objective-c
-
-- (id)configurer
-{
-    return [TyphoonDefinition configDefinitionWithName:@"Configuration.properties"];}
 ```
 
 . . And now reference a value as follows: 
@@ -183,36 +202,9 @@ TyphoonConfigPostProcessor* configurer = [[TyphoonConfigPostProcessor alloc] ini
 ```
 
 
-####Supported formats for properties
-
-Besides the .properties style of config shown above, the following formats are supported. 
-
-**Plist (ie native Cocoa):**
-
-```xml
-<plist version="1.0">
-    <dict>
-        <key>hasHorse</key>
-        <true/>
-        <key>damsels</key>
-        <integer>28</integer>
-    </dict>
-</plist>
-```
-**Json:**
-
-```json
-{
-    "config": {
-        "damsels_rescued": 42,
-        "hasHorseWillTravel": true
-    }
-}
-```
-
 ###Registering Type Converters
 
-In the properties file above, we declare the required type and define will convert our value for us. Typhoon contains pre-built type converters, or you can register your own, as follows: 
+Notice in the example above how `service.url` is declared as `NSURL(http://my.backend.net/service-gateway), and Typhoon injects as `NSURL` for us. Typhoon contains pre-built type converters, or you can register your own, as follows: 
 
 Create a class that conforms to the following: 
 
