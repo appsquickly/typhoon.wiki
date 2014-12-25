@@ -98,8 +98,8 @@ As an alternative, if you're not worried about your class having a direct depend
 
 - (void)typhoonSetFactory:(id)theFactory
 {
-    //_factory is of type TyphoonComponentFactory, but can be cast to any of your 
-    //TyphoonAssembly sub-classes, if desired. 
+    //_factory is can be of type TyphoonComponentFactory . . . 
+    //. . .  or any of your TyphoonAssembly sub-classes. 
     _factory = theFactory;
 }
 ```
