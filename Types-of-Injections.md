@@ -110,6 +110,14 @@ Typhoon allows you to specify a method to be called before or after property or 
 definition.performBeforeInjections = @selector(applyAppTheme)]; 
 
 definition.performAfterInjections = @selector(checkStateAfterBuilt)];
+
+//Call-back methods can also have arguments, eg:
+definition.performAfterInjections = @selector(registerWithSubscriber:) 
+    parameters:^(TyphoonMethod *method)^{
+
+    [method injectParameterWith:[self eventSubscriber];
+}];
+
 ```
 <br/>
 
