@@ -153,6 +153,8 @@ hasHorseWillTravel=no
 service.url=NSURL(http://my.backend.net/service-gateway)
 ```
 
+**See also:** Supported config file formats, below. 
+
 ####Attach your properties as follows:
 
 
