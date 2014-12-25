@@ -41,7 +41,7 @@ Injection can be done by reference. This is useful in the common requirement you
     }];
 }
 
-- (id<Quest>)defaultQuest
+- (id<Quest>)quest
 {
     return [TyphoonDefinition withClass:[SaveTheKingdomQuestImpl class]];
 }
