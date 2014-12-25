@@ -57,8 +57,10 @@ Injection can be done by reference. This is useful in the common requirement you
 
 Typhoon can inject itself. This is useful in order to proceed from one object-graph to another, for example, loading a new view controller to proceed to from the existing one. 
 
-* When injecting Typhoon itself, the property or method parameter can be of type `TyphoonComponentFactory`
-* When injecting Typhoon itself the property can be any one of your `TyphoonAssembly` sub-classes (or perhaps even a protocol that represents these). 
+### When injecting Typhoon . . . 
+
+* The property or method parameter can be of type `TyphoonComponentFactory`
+* The property can be any one of your `TyphoonAssembly` sub-classes (or if you wish, a protocol that represents these). 
 
 <br/>
 
