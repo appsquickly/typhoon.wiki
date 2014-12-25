@@ -140,7 +140,7 @@ More examples of injecting primitives with NSValue: [[wrap-primitive-values-into
 
 ##Typhoon Config
 
-If you wish, configuration information can also be extracted into a properties file that can be stored locally or resolved dynamically. 
+If you wish, configuration information can also be extracted into a properties, plist or json file that can be stored locally or resolved dynamically. 
 
 ####Create a properties file with the values, as follows: 
 
