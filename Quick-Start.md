@@ -15,7 +15,7 @@ First, create a sub-class of TyphoonAssembly as follows:
 @end
 ```
 
-Add the method names in the header. This will allow compile-time checking and IDE code-completion. Now simply define the components: 
+Add the method names in the header. This will allow compile-time checking and IDE code-completion. Now simply define instances to be built: 
 
 <br/>
 
@@ -44,7 +44,7 @@ Add the method names in the header. This will allow compile-time checking and ID
 
 ```
 
-###Resolve the component from the container as follows: 
+###Obtain built instances from the container as follows: 
 
 ```objective-c
 TyphoonComponentFactory* factory = [[TyphoonBlockComponentFactory alloc] 
@@ -63,8 +63,8 @@ And we're done!
 
 <br/>
 
-* Having obtained our initial component we can proceed from one object graph to another, <a href="https://github.com/typhoon-framework/Typhoon/wiki/What%20can%20be%20Injected#injecting-the-assembly-itself">by injecting the assembly.</a>
-* We can have our initial component(s) injected into our app's delegate using <a href="https://github.com/typhoon-framework/Typhoon/wiki/Obtaining-Built-Components#plist-integration">plist integration</a>
+* We can proceed from one object graph to another, <a href="https://github.com/typhoon-framework/Typhoon/wiki/What%20can%20be%20Injected#injecting-the-assembly-itself">by injecting the assembly.</a>
+* We can have our classes injected into our app's delegate using <a href="https://github.com/typhoon-framework/Typhoon/wiki/Obtaining-Built-Components#plist-integration">plist integration</a>
 
 
 
