@@ -102,7 +102,7 @@ Methods with one or more parameters can be injected.
 
 #Injection call-backs: 
 
-Typhoon allows you to specify a method to be called before or injections. 
+Typhoon allows you to specify a method to be called before injections. 
 
 ```objective-c
 
