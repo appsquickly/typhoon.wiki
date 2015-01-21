@@ -82,7 +82,7 @@ Initializer injections can also be mixed with the kinds that follow. . .
 
 #Method Injection
 
-Besides properties, methods with one or more parameters can be injected. 
+Methods with one or more parameters can be injected. 
 
 ```objective-c
 - (Knight *)knightWithMethodInjection
