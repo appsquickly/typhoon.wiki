@@ -222,14 +222,6 @@ Example:
 Sometimes its necessary to register a definition that produces other definitions. For example a legacy singleton that produces objects you'd like to inject into other classes in your app. 
 
 ```objective-c
-
-//Here we have to return the type id
-- (id)swordFactory
-{
-    return [TyphoonDefinition withClass:[SwordFactory class]];
-}
-
-
 - (SwordFactory *)swordFactory
 {
     return [TyphoonDefinition withClass:[SwordFactory class]];
