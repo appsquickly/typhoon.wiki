@@ -119,7 +119,7 @@ That's it!
 
 # Key Concept
 
-Before activation each method returns a `TyphoonDefinition`. After activation we'll use the same interface to return built instances. You can declare the return type as or AnyObject. 
+Before activation each method returns a `TyphoonDefinition`. After activation we'll use the same interface to return built instances. **In Swift, the return type of TyphoonAssembly methods must be AnyObject, to satisfy its strict type checking both before and after activation.**
 
 # Other Notable Points
 
