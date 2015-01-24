@@ -89,7 +89,7 @@ SignUpViewController* viewController = [(UIAssembly*) factory signUpViewControll
 
 Try to avoid heavy coupling between your modules. A good rule-of-thumb is to aim for a layered architecture, as shown below. We have infrastructure components at the bottom, with increasing levels of abstraction until we reach our top-level application assembly. Visibility between the layers can point downwards, preferably to the layer immediately below, but should not point upwards. 
 
-![Typhoon](http://www.typhoonframework.org/modules.png)
+![Typhoon](http://www.typhoonframework.org/modules.svg)
 
 <br/>
 
