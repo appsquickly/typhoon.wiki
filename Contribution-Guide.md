@@ -5,6 +5,15 @@ All of Typhoon is Licensed under Apache v2.0. By contributing to Typhoon you agr
 * To license the work under Apache v2.0.
 * That you have the right to assign this license - this is your original work, or you have permission from the owners to contribute.  
 
+## Code of Conduct
+
+Of course, this usually goes without saying, but just to be sure. 
+
+We're committed to maintaining a harassment-free experience. We provide a friendly environment that welcomes everyone, regardless of gender, age, disability, physical appearance, race, religion, national origin, sexual orientation or gender identity.
+
+We do not tolerate harassment of contributors or users in any form. To be clear: Racist, sexist or exclusionary behavior and language are not appropriate.
+
+Users and contributors who do not follow this policy will be asked to stop immediately, suspended or expelled from participation.
 
 ## Attribution and Copyright
 
