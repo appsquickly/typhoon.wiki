@@ -91,6 +91,8 @@ Try to avoid heavy coupling between your modules. A good rule-of-thumb is to aim
 
 ![Typhoon](http://www.typhoonframework.org/modules.png)
 
+<br/>
+
 **See also:** The <a href="https://github.com/typhoon-framework/Typhoon-example">The Typhoon Sample Application</a> for an example showing the use of modularized assemblies. 
 
 **See also:** <a href="http://www.typhoonframework.org/docs/latest/api/interface_typhoon_patcher.html">TyphoonPatcher</a>, as described in [[Integration Testing]] is another approach to swapping out components for another implementation. 
