@@ -1,6 +1,4 @@
-Typhoon allows you to group related components together under a TyphoonAssembly sub-class. This allows you provide a different assembly for different scenarios, for example one for deployment, and one for integration testing. 
-
-###Why?
+Typhoon allows you to group related components together under a TyphoonAssembly sub-class. 
 
 * Keep things organized and group related parts of an application assembly. 
 * Expose an interface containing the public component(s) to be produced. The internal details need not be exposed. 
