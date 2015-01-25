@@ -69,3 +69,5 @@ And we're done!
 
 
 <br/>
+
+Key Concept: Before [[activation]] each method returns a TyphoonDefinition. After activation we'll use the same interface to return built instances. To avoid casting you can declare the return type as the type being built.
