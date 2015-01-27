@@ -7,7 +7,7 @@ All of Typhoon is Licensed under Apache v2.0. By contributing to Typhoon you agr
 
 ## Code of Conduct
 
-Of course this stuff should go without saying just in case you're wondering . . .
+Of course this stuff should go without saying, but just in case you're wondering . . .
 
 We provide a friendly environment that welcomes everyone, regardless of gender, age, disability, physical appearance, race, religion, national origin, sexual orientation or gender identity.
 
