@@ -7,13 +7,11 @@ All of Typhoon is Licensed under Apache v2.0. By contributing to Typhoon you agr
 
 ## Code of Conduct
 
-Of course, this usually goes without saying, but just to be sure. 
+Of course this stuff should go without saying just in case you're wondering . . .
 
-We're committed to maintaining a harassment-free experience. We provide a friendly environment that welcomes everyone, regardless of gender, age, disability, physical appearance, race, religion, national origin, sexual orientation or gender identity.
+We provide a friendly environment that welcomes everyone, regardless of gender, age, disability, physical appearance, race, religion, national origin, sexual orientation or gender identity.
 
-We do not tolerate harassment of contributors or users in any form. To be clear: Racist, sexist or exclusionary behavior and language are not appropriate.
-
-Users and contributors who do not follow this policy will be asked to stop immediately, suspended or expelled from participation.
+Please be respectful of and welcoming to your fellow Typhoon users and contributors. Doing so confers the right to participation. 
 
 ## Attribution and Copyright
 
