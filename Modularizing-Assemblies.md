@@ -16,7 +16,7 @@ Suppose we had a `signUpViewController` in `UIAssembly` that submits user inform
 ```objective-c
 @interface UIAssembly : TyphoonAssembly
 
-// Typhoon will automatically inject the two foreign assemblies (NetworkComponents and PersistenceComponents here.
+// Typhoon will automatically inject the two foreign assemblies (NetworkComponents and PersistenceComponents) here.
 @property(nonatomic, strong, readonly) NetworkComponents* networkComponents;
 @property(nonatomic, strong, readonly) PersistenceComponents* persistenceComponents;
 
@@ -26,12 +26,11 @@ Suppose we had a `signUpViewController` in `UIAssembly` that submits user inform
 - (SignUpViewController *)signUpViewController;
 
 - (StoreViewController *)storeViewController;
-
 @end
 
 @implementation UIAssembly
 
-// An example of signUpViewController consuming the httpClient component from the foreign assembly 'NetworkComponents'
+// signUpViewController consumes httpClient component from 'NetworkComponents'
 
 - (SignUpViewController *)signUpViewController
 {
@@ -42,12 +41,12 @@ Suppose we had a `signUpViewController` in `UIAssembly` that submits user inform
     }];
 }
 
-...
+... // Other UIAssembly components here
 
 @end
 ```
 
-Make sure that any foreign assemblies that you reference have been [activated](Activating assemblies). — otherwise Typhoon will simply fail to resolve them when you run your application.
+When you do this, you must make sure that any foreign assemblies that you reference are [activated](Activating assemblies) — otherwise Typhoon will simply fail to resolve them when you run your application.
 
 
 ###Define another assembly
