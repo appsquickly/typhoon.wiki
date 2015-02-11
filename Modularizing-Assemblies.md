@@ -11,11 +11,11 @@ We create an assembly that’s going to use the interface from another assembly
 ```objective-c
 @interface UIAssembly : TyphoonAssembly
 
-//Tells Typhoon that this assembly will consume dependencies produced by another assembly
+// Typhoon will automatically inject the two foreign assemblies (NetworkComponents and PersistenceComponents here.
 @property(nonatomic, strong, readonly) NetworkComponents* networkComponents;
 @property(nonatomic, strong, readonly) PersistenceComponents* persistenceComponents;
 
-//Things this assembly will build using local or other assembly produced instances 
+// Local components that require components from foreign assemblies ... 
 - (RootViewController *)rootViewController;
 
 - (SignUpViewController *)signUpViewController;
@@ -23,26 +23,26 @@ We create an assembly that’s going to use the interface from another assembly
 - (StoreViewController *)storeViewController;
 
 @end
-```
-<br/>
 
-
-```objective-c
 @implementation UIAssembly
 
-//Depends on something from another assembly
+// An example of signUpViewController consuming the httpClient component from the foreign assembly 'NetworkComponents'
+
 - (SignUpViewController *)signUpViewController
 {
     return [TyphoonDefinition withClass:[SignUpViewController class] 
         configuration:^(TyphoonInitializer* initializer)
     {        
-        [definition injectProperty:@selector(client) 
-            with:[_networkComponents httpClient]];
+        [definition injectProperty:@selector(client) with:[_networkComponents httpClient]];
     }];
 }
 
+...
+
 @end
 ```
+
+Make sure that any foreign assemblies that you reference have been [activated](Activating assemblies). — otherwise Typhoon will simply fail to resolve them when you run your application.
 
 
 ###Define another assembly
