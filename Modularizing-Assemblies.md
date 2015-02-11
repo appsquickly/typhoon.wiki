@@ -11,16 +11,33 @@ While grouping components together in logical, modular `TyphoonAssembly` units i
 
 Let's say you have separate `TyphoonAssembly`s for each of your application's three main concerns: UI (`UIAssembly`), network operations (`NetworkComponents`) and persistence (`PersistenceComponents`).
 
-Suppose we had a `signUpViewController` in `UIAssembly` that submits user information to the backend once someone signs up using `NetworkComponents`.  No problem:
+In `NetworkComponents` you might have a `httpClient` that handles RESTful API calls, like so:
+
+```objc
+@implementation NetworkComponents
+
+- (id<SignUpClient>)httpClient
+{
+    return [TyphoonDefinition withClass:[HttpClient class] 
+        configuration:^(TyphoonDefinition* definition)
+    {
+        //etc. . . 
+    }];
+}
+
+@end
+```
+
+Now let's suppose we have a `signUpViewController` in `UIAssembly` that takes a new user's credential information and needs `httpClient` to submit the information onto the backend.  No problem:
 
 ```objective-c
 @interface UIAssembly : TyphoonAssembly
 
-// Typhoon will automatically inject the two foreign assemblies (NetworkComponents and PersistenceComponents) here.
+// Typhoon will automatically inject the two collaborating assemblies (NetworkComponents and PersistenceComponents) here.
 @property(nonatomic, strong, readonly) NetworkComponents* networkComponents;
 @property(nonatomic, strong, readonly) PersistenceComponents* persistenceComponents;
 
-// Local components that require components from foreign assemblies ... 
+// Local components that require components from collaborating assemblies ... 
 - (RootViewController *)rootViewController;
 
 - (SignUpViewController *)signUpViewController;
@@ -46,28 +63,10 @@ Suppose we had a `signUpViewController` in `UIAssembly` that submits user inform
 @end
 ```
 
-When you do this, you must make sure that any foreign assemblies that you reference are [activated](Activating assemblies) — otherwise Typhoon will simply fail to resolve them when you run your application.
+Viola.
 
+NOTE: all collaborating assemblies need to be [activated](Activating assemblies) — just like any other assembly — for this to work. Otherwise, Typhoon will simply fail to resolve references to their components when you run the application.
 
-###Define another assembly
-
-
-```objective-c
-@implementation NetworkComponents
-
-
-- (id<SignUpClient>)httpClient
-{
-    return [TyphoonDefinition withClass:[HttpClient class] 
-        configuration:^(TyphoonDefinition* definition)
-    {
-        //etc. . . 
-    }];
-}
-
-
-@end
-```
 
 ###Activating
 
