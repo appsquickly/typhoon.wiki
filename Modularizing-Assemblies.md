@@ -4,9 +4,14 @@ Typhoon allows you to group related components together under a TyphoonAssembly 
 * Expose an interface containing the public component(s) to be produced. The internal details need not be exposed. 
 * Allow plugging in different implementations of an assembly when [activating](Activating assemblies).
 
-###To modularize assemblies . . . 
 
-We create an assembly that’s going to use the interface from another assembly
+### How do I make one assembly use components from another?
+
+While grouping components together in logical, modular `TyphoonAssembly` units is great, they're not very useful if they are all isolated from each other.
+
+Let's say you have separate `TyphoonAssembly`s for each of your application's three main concerns: UI (`UIAssembly`), network operations (`NetworkComponents`) and persistence (`PersistenceComponents`).
+
+You have a `signUpViewController` that lives in `UIAssembly` that needs to use the network with components found in `NetworkComponents`. No problem:
 
 ```objective-c
 @interface UIAssembly : TyphoonAssembly
