@@ -3,43 +3,17 @@ let Application = Swift as TheCoursingRiver
 //With all the force of a great Typhoon!
 ```
 
-1. Configure `TyphoonAssembly` subclass(es)
-2. Use `TyphoonDefinitions` to tell the framework which classes should be considered for Dependency Injection
+Setting up a Dependency Injection container couldn't be more easy. 
 
-## Initial setup and configuration
+First, create a sub-class of TyphoonAssembly as follows:
 
-Create a sub-class of TyphoonAssembly, and define your class that should have a property injected (in this case we are injecting the assembly itself into the `AppDelegate`)
 
 ```swift
-class ApplicationAssembly : TyphoonAssembly {
+public class SwiftMiddleAgesAssembly : TyphoonAssembly {
     
-    dynamic func appDelegate() -> AnyObject {
-        return TyphoonDefinition.withClass(AppDelegate.self) {
-            (definition) in
-            
-            definition.injectProperty("assembly", with: self)
-        }
-    }    
-}
-```
-
-Then create an entry _TyphoonInitialAssemblies_ of type _Array_ in your `Info.plist` and add your assembly subclass name to register the assembly:
-
-![](http://www.typhoonframework.org/Assemblies.png)
-
-Then, add the following property to your AppDelegate:
-
-```swift
-var assembly : ApplicationAssembly?
-```
-
-## Definition of what should be injected into which class
-
-Edit the `ApplicationAssembly` you defined above to include the following definitions. (You may need to create the classes and protocols or adjust them to your current project)
-
-```swift 
-    dynamic func basicKnight() -> AnyObject {
+    public dynamic func basicKnight() -> AnyObject {
         
+        //Perform an initializer injection 
         return TyphoonDefinition.withClass(Knight.self) {
             (definition) in
             
@@ -52,31 +26,36 @@ Edit the `ApplicationAssembly` you defined above to include the following defini
         }
     }
     
-    dynamic func defaultQuest() -> AnyObject {
+    public dynamic func defaultQuest() -> AnyObject {
         return TyphoonDefinition.withClass(CampaignQuest.self)
     }
+    
+}
 ```
 
-Now you can access the `ApplicationAssembly` in the AppDelegate:
 
-```Swift 
-   func application(application: UIApplication, 
-       didFinishLaunchingWithOptions launchOptions: [NSObject: AnyObject]?) 
-       -> Bool {
-        
-        //Code-completion + no 'magic strings'  
-        var knight : Knight = assembly.basicKnight()
-        
-        // . . continue setting up App        
+###Obtain built instances from the container as follows: 
 
-        return true
-    }
+```swift
+let assembly = SwiftMiddleAgesAssembly()
+TyphoonAssemblyActivator.withAssembly(assembly).activate()
+let knight = assembly.basicKnight() as Knight 
 ```
 
-That's it!
+<br/>
 
-Key Concept: Before activation each method returns a `TyphoonDefinition`. After activation we'll use the same interface to return built instances. 
+And we're done! 
 
+<br/>
+
+* We can proceed from one object graph to another, <a href="https://github.com/typhoon-framework/Typhoon/wiki/What%20can%20be%20Injected#injecting-the-assembly-itself">by injecting the assembly.</a>
+* We can have our classes injected into our app's delegate using <a href="https://github.com/typhoon-framework/Typhoon/wiki/Obtaining-Built-Components#plist-integration">plist integration</a>
+
+
+
+<br/>
+
+Key Concept: Before [activation](Activating-Assemblies) each method returns in a TyphoonAssembly returns a TyphoonDefinition. After activation we'll use the same interface to return built instances. Since the main use for your assembly interfaces will be emitting built components, you can declare the return type as the type being built.
 
 * **IMPORTANT!** Every class you want to inject has to be a subclass of `NSObject` in some way (either by subclassing or adding `@objc` modifier). Also if you define a protocol property in your class (e.g. `var cityDao: CityDao?`), that protocol must also have the `@objc` modifier). Otherwise injection will not work. See the sample project for more information.
 
