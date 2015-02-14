@@ -3,8 +3,6 @@ let Application = Swift as TheCoursingRiver
 //With all the force of a great Typhoon!
 ```
 
-# Requirements
-
 # Setup Dependency Injection
 
 Two following steps are required to use Dependency Injection with Typhoon:
