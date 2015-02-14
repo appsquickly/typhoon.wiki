@@ -47,14 +47,10 @@ Add the method names in the header. This will allow compile-time checking and ID
 ###Obtain built instances from the container as follows: 
 
 ```objective-c
-TyphoonComponentFactory* factory = [[TyphoonBlockComponentFactory alloc] 
-    initWithAssemblies:@[
 
-    [MiddleAgesAssembly assembly]
-]];
-
-//Code-completion + no 'magic strings'  
-Knight* knight = [(MiddleAgesAssembly*) factory basicKnight]; 
+MiddleAgesAssembly *assembly = [MiddleAgesAssembly assembly];
+[[TyphoonAssemblyActivator withAssembly:assembly] activate];
+Knight* knight = [assembly basicKnight]; 
 ```
 
 <br/>
