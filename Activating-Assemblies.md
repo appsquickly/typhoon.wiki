@@ -56,14 +56,16 @@ Knight* knight = ... //Obtained from somewhere
 
 #Default Factory
 
-Its possible to set an instance of `TyphoonComponentFactory` into a static / global context. While we don't normally recommend this, it can be useful int the following situations: 
+Its possible to set an instance of `TyphoonAssembly` into a static / global context. While we don't normally recommend this, it can be useful int the following situations: 
 
-* Incorporating Typhoon into a legacy application, where we need to get in instance of `TyphoonComponentComponentFactory` in order in order to obtain a built instance of a class and its dependencies. (In a fully Typhoon powered application we can just inject the dependency or inject the TyphoonComponentFactory). 
-* Getting a hook to the instance of `TyphoonComponentFactory` that the app is using from test cases. 
+* Incorporating Typhoon into a legacy application, where we need to get in instance of `TyphoonAssembly` in order in order to obtain a built instance of a class and its dependencies. (In a fully Typhoon powered application we can just inject the dependency or inject the TyphoonAssembly as a dependency on an object that will proceed to another object graph). 
+* Getting a hook to the instance of `TyphoonAssembly` that the app is using from test cases. 
 
 ```objc
-TyphoonComponentFactory *factory;
-[factory makeDefault];
+TyphoonAssembly *assembly;
+[assembly makeDefault];
 ```
+
+*NB:* Activated assemblies are actually an instance of TyphoonComponentFactory posing as an assembly. This means if you instantiated Typhoon with three assemblies, then `defaultAssembly` can be cast to any of these assemblies. 
 
 
