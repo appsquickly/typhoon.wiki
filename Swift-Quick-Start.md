@@ -19,21 +19,18 @@ Create a ```YOURPROJECTNAME-Bridging-Header.h``` if it does not already exist an
 ```
 
 ## Dynamic framework install
-Typhoon can be linked against as a Dynamic Framework. Unlike the CocoaPods install, linking against
-Typhoon as a Dynamic Framework allows you to link in Apps *and* Dynamic Frameworks. Dynamic Frameworks
-have been around forever (Foundation, UIKit, everything Apple is a Dynamic Framework). Apple recently
-updated Xcode (version 6) with support to build Dynamic Framework targets (this was very difficult
-in the past). Dynamic Frameworks are the defacto way to ship Swift libraries, however, tooling
-for Dynamic Frameworks [does not exist yet](https://github.com/CocoaPods/CocoaPods/pull/2835). Currently
-the best approach is to include Typhoon as a git submodule:
+Typhoon can be linked against as a Dynamic Framework. 
 
-1. Add Typhoon as a git submodule: `git submodule add https://github.com/typhoon-framework/Typhoon.git`
-2. Open your project or workspace and drag and drop the `Typhoon.xcodeproj` into the **Project Navigator**
-3. Under your projects **Build Phases**, add the `Typhoon.framework` under the **Target Dependencies**
-4. Under your projects **Build Phases**, click the **+** button and create a **New Copy Files Phase**
-5. Name the new phase **Copy Frameworks**
-6. Set the destination to **Frameworks**
-7. Click the **+** and add `Typhoon.framework` to your new copy framework phase
+```ruby
+# platform *must* be atleast 8.0
+platform :ios, '8.0'
+
+# flag makes all dependencies build as frameworks
+use_frameworks!
+
+# framework dependencies
+pod 'Typhoon', '2.3.3'
+```
 
 Simply import the Typhoon module in any Swift file that uses the framework:
 
