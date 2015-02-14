@@ -5,39 +5,6 @@ let Application = Swift as TheCoursingRiver
 
 # Requirements
 
-## CocoaPods install
-Typhoon can be installed via CocoaPods easily. Add this to your Podfile:
-
-```ruby
-pod 'Typhoon', :head
-```
-
-Create a ```YOURPROJECTNAME-Bridging-Header.h``` if it does not already exist and import the Typhoon Objective-C header there to use it in your Swift project.
-
-```objc
-#import "Typhoon.h"
-```
-
-## Dynamic framework install
-Typhoon can be linked against as a Dynamic Framework. 
-
-```ruby
-# platform *must* be atleast 8.0
-platform :ios, '8.0'
-
-# flag makes all dependencies build as frameworks
-use_frameworks!
-
-# framework dependencies
-pod 'Typhoon', '2.3.3'
-```
-
-Simply import the Typhoon module in any Swift file that uses the framework:
-
-```swift
-import Typhoon
-```
-
 # Setup Dependency Injection
 
 Two following steps are required to use Dependency Injection with Typhoon:
