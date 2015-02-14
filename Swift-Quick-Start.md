@@ -1,8 +1,3 @@
-```Swift 
-let Application = Swift as TheCoursingRiver
-//With all the force of a great Typhoon!
-```
-
 Setting up a Dependency Injection container couldn't be more easy. 
 
 First, create a sub-class of TyphoonAssembly as follows:
