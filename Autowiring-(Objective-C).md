@@ -1,5 +1,3 @@
-##(Typhoon 3.0 Preview)
-
 With a strong foundation, Typhoon is capable of performing [all kinds of injections](types of injections). This power and flexibility is invariably needed at some point. Often, however, all that's required is simple *property injection*. In these cases, auto-wiring can save time.  
 
 Use Typhoon auto-injection to: 
