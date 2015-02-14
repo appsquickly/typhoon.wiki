@@ -3,7 +3,8 @@
 Manual instantiation can be used anywhere a Typhoon assembly is required. 
 
 ```objc
-MiddleAgesAssembly *assembly = [MiddleAgesAssembly assembly];
-[[TyphoonAssemblyActivator withAssemblies:@[assembly]] activate];
-Knight* knight = [assembly basicKnight]; 
+MiddleAgesAssembly *mainAssembly = [MiddleAgesAssembly assembly];
+QuestsAssembly *quests = [QuestsAssembly assembly];
+[[TyphoonAssemblyActivator withAssemblies:@[mainAssembly, quests]] activate];
+Knight* knight = [mainAssembly basicKnight]; 
 ```
