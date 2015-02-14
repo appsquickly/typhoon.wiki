@@ -116,12 +116,10 @@ That's it!
 
 # Key Concept
 
-Before activation each method returns a `TyphoonDefinition`. After activation we'll use the same interface to return built instances. **In Swift, the return type of TyphoonAssembly methods must be AnyObject, to satisfy its strict type checking both before and after activation.**
+Before activation each method returns a `TyphoonDefinition`. After activation we'll use the same interface to return built instances. 
 
 # Other Notable Points
 
-* You don't need to inject the assembly into the app delegate. In fact, you can inject anything anywhere you want
-* Most of the times you will not inject the assembly itself but your classes (e.g. inject an implementation of `CityDao` protocol into the `CitiesListViewController` or similar) to have a _real_ Dependency Injection as it was intended
 * **IMPORTANT!** Every class you want to inject has to be a subclass of `NSObject` in some way (either by subclassing or adding `@objc` modifier). Also if you define a protocol property in your class (e.g. `var cityDao: CityDao?`), that protocol must also have the `@objc` modifier). Otherwise injection will not work. See the sample project for more information.
 
 # Sample Application
