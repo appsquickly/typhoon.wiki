@@ -75,11 +75,8 @@ Now you can access the `ApplicationAssembly` in the AppDelegate:
 
 That's it!
 
-# Key Concept
+Key Concept: Before activation each method returns a `TyphoonDefinition`. After activation we'll use the same interface to return built instances. 
 
-Before activation each method returns a `TyphoonDefinition`. After activation we'll use the same interface to return built instances. 
-
-# Other Notable Points
 
 * **IMPORTANT!** Every class you want to inject has to be a subclass of `NSObject` in some way (either by subclassing or adding `@objc` modifier). Also if you define a protocol property in your class (e.g. `var cityDao: CityDao?`), that protocol must also have the `@objc` modifier). Otherwise injection will not work. See the sample project for more information.
 
