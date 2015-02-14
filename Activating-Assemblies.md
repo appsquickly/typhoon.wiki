@@ -10,19 +10,14 @@
 ##After activation . . . 
 
 Assemblies return instances built according to the relationships, configuration and scopes that the assembly describes. 
- 
-**Example:**
 
 ```objective-c
-TyphoonComponentFactory* factory = ...
-
-Knight* knight = [(MyAssembly*) factory basicKnight];
-//or this. . . 
-MyAssembly* assembly = (MyAssembly) factory;
-Knight* anotherKnight = [assembly basicKnight];
+MiddleAgesAssembly *assembly = [MiddleAgesAssembly assembly];
+[[TyphoonAssemblyActivator withAssemblies:@[assembly]] activate];
+Knight* knight = [assembly basicKnight]; 
 ```
-
-We can resolve further components from the factory above, however we'll typically proceed from one object graph to another, by injecting the assembly.
+ 
+We can proceed from one object graph to another, by injecting the assembly.
 
 ```objective-c
 [definition injectProperty:@selector(assembly) with:self];
