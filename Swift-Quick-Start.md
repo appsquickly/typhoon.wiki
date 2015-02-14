@@ -3,10 +3,6 @@ let Application = Swift as TheCoursingRiver
 //With all the force of a great Typhoon!
 ```
 
-# Setup Dependency Injection
-
-Two following steps are required to use Dependency Injection with Typhoon:
-
 1. Configure `TyphoonAssembly` subclass(es)
 2. Use `TyphoonDefinitions` to tell the framework which classes should be considered for Dependency Injection
 
