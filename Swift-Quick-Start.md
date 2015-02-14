@@ -1,6 +1,6 @@
 Setting up a Dependency Injection container couldn't be more easy. 
 
-First, create a sub-class of TyphoonAssembly as follows:
+First, create a sub-class of TyphoonAssembly:
 
 
 ```swift
