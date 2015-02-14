@@ -11,7 +11,7 @@ Get familiar with Typhoon.
 
 * [Types of Injections](Types of Injections) 
 * [What can be Injected](What can be Injected) 
-* [[Autowiring (Objective-C)]]
+* [[Auto-injection (Objective-C)]]
 * [[Scopes]] 
 * [[Storyboards]]
 * [[Activating Assemblies]]
