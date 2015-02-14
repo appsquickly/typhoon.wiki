@@ -66,6 +66,6 @@ TyphoonAssembly *assembly;
 [assembly makeDefault];
 ```
 
-*NB:* Activated assemblies are actually an instance of TyphoonComponentFactory posing as an assembly. This means if you instantiated Typhoon with three assemblies, then `defaultAssembly` can be cast to any of these assemblies. 
+**NB:** Activated assemblies are actually an instance of `TyphoonComponentFactory` posing as an assembly. This means if you instantiated Typhoon with three assemblies, then `defaultAssembly` can be cast to any of these assemblies. 
 
 
