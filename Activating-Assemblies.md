@@ -44,9 +44,12 @@ WelcomeViewController* welcomeViewController = [self.assembly welcomeViewControl
 The container allows injecting properties on a pre-allocated object, using pre-defined configurations in an assembly. This is useful when an object is created by external library, such as Core Data or your network client, giving "rich" domain objects. 
 
 ```objective-c
-Knight* knight = ...
-[componentFactory inject:knight]; //Matches by type
-[componentFactory inject:knight withDefinition:@selector(selectorInAssembly)];
+MiddleAgesAssembly *assembly = [MiddleAgesAssembly assembly];
+[[TyphoonAssemblyActivator withAssemblies:@[assembly]] activate];
+
+Knight* knight = ... //Obtained from somewhere
+[assembly inject:knight]; //Matches by type
+[assembly inject:knight withSelector:@selector(selectorInAssembly)];
 ```
 <br/>
 <br/>
