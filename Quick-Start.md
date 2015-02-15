@@ -1,3 +1,7 @@
+Looking for the [[Swift]] Quick Start? 
+
+<br/>
+
 Setting up a Dependency Injection container couldn't be more easy. 
 
 First, create a sub-class of TyphoonAssembly:
