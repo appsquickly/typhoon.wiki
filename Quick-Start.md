@@ -1,4 +1,4 @@
-Looking for the [[Swift]] Quick Start? 
+Swift? Here's the [[Swift Quick Start|Swift-Quick-Start]].
 
 <br/>
 
