@@ -41,6 +41,8 @@ Note that we do not include the id type or brackets, (ie `id <ImageProvider>`) i
 @end
 ```
 
+The `ChannelBrowserController` above will be injected with an instance defined in the assembly that matches is a kind of `HttpWebService`. 
+
 Note that we do not include '*' character (ie HttpWebService *service). This is implied. 
 
 
