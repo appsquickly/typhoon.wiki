@@ -60,7 +60,7 @@ And we're done!
 <br/>
 
 * We can proceed from one object graph to another, <a href="https://github.com/typhoon-framework/Typhoon/wiki/What%20can%20be%20Injected#injecting-the-assembly-itself">by injecting the assembly.</a>
-* We can have our classes injected into our app's delegate using <a href="https://github.com/typhoon-framework/Typhoon/wiki/Obtaining-Built-Components#plist-integration">plist integration</a>
+* For fully Typhoon-powered apps we can bootstrap using <a href="https://github.com/typhoon-framework/Typhoon/wiki/Obtaining-Built-Components#plist-integration">plist integration</a>. This gives AppDelegate injection and tight Storyboard integration, including the use of [[Auto-injection]] macros on view controllers.  
 
 
 
