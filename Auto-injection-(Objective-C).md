@@ -5,6 +5,10 @@ Use Typhoon auto-injection to:
 * Quickly perform property injection of classes or protocols, matching by type. 
 * Avoid having to register a definition in an assembly (this is nice with [[Storyboards]])
 
+###Bootstrap
+
+Bootstrap your Typhoon-powered application using [[plist integration]]. 
+
 ###Import the TyphoonAutoInjection header (or Typhoon.h)
 
 ```Objective-C
@@ -21,6 +25,8 @@ Use Typhoon auto-injection to:
 
 @end
 ```
+
+The `CollectOffersController` will be injected with an instance defined in the assembly that matches the protocol `id<ImageProvider>`.
 
 Note that we do not include the id type or brackets, (ie `id <ImageProvider>`) in the protocol name. This is implied.
 
