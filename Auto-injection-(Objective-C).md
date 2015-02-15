@@ -5,7 +5,7 @@ Use Typhoon auto-injection to:
 * Quickly perform property injection of classes or protocols, matching by type. 
 * Avoid having to register a definition in an assembly (this is nice with [[Storyboards]])
 
-###Import the TyphoonAutoInjection header
+###Import the TyphoonAutoInjection header (or Typhoon.h)
 
 ```Objective-C
 //This is also included in the umbrella Typhoon.h
