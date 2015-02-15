@@ -7,7 +7,7 @@ Use Typhoon auto-injection to:
 
 ###Bootstrap
 
-Bootstrap your Typhoon-powered application using [[plist integration]]. 
+Bootstrap your Typhoon-powered application using [[plist integration]], refer to the <a href="https://github.com/appsquickly/Typhoon-example">Typhoon Sample Application</a> for an example. 
 
 ###Import the TyphoonAutoInjection header (or Typhoon.h)
 
