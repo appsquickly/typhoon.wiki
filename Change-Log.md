@@ -11,4 +11,4 @@
 * Introduces TyphoonAssemblyActivator and adds new TyphoonComppnentFactory ***protocol*** to the TyphoonAssembly interface. This simplifies usage by making the TyphoonComponentFactory ***class***, essentially private. Also provides a consistent way to bootstrap Typhoon between Swift and Objective-C applications. 
 * Introduces auto-wiring Macros for Objective-C
 * Allows to use TyphoonConfig as runtime argument (and all other injections)
-* Swift bugfixies, general bug-fixes and improvements. 
+* Swift bug fixies, general bug-fixes and improvements. 
