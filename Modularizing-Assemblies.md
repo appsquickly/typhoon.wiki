@@ -65,22 +65,23 @@ Now let's suppose we have a `signUpViewController` in `UIAssembly` that takes a 
 
 Viola.
 
-NOTE: all collaborating assemblies need to be [activated](Activating assemblies) — just like any other assembly — for this to work. Otherwise, Typhoon will simply fail to resolve references to their components when you run the application.
-
+NOTE: For each collaborating assembly that is declared, one that fulfills this role must be provided during [activation](Activating assemblies). It can be the declared class, a subclass or even a protocol that fulfills the role. This gives plenty of flexibility, for example, to patch out the network components for stubs in integration tests. If an assembly fulfilling the role of the collaborator is not provided during activation, Typhoon will fail at start-up. 
 
 ###Activating
 
 We can provide a different realization of the NetworkComponents or PersistenceComponents when [activating the assembly](Activating Assemblies) as long as the objects they build conform to the same class or protocol. 
 
 ```objective-c
-TyphoonComponentFactory* factory = [[TyphoonBlockComponentFactory alloc] 
-    initWithAssemblies:@[
-        [UIAssembly assembly],
-        [TestNetworkComponents assembly],
-        [PersistenceComponents assembly]
-    ]];
+
+UIAssembly *uiAssembly = [UIAssembly assembly];
+NetworkComponents *networkComponents = [TestNetworkComponents assembly];
+PersistenceComponents *persistenceComponents = [PersistenceComponents assembly];
+[[TyphoonAssemblyActivator withAssemblies:@[
+    uiAssembly, 
+    networkComponents, 
+    persistenceComponents]] activate];
   
-SignUpViewController* viewController = [(UIAssembly*) factory signUpViewController];
+SignUpViewController* viewController = [uiAssembly signUpViewController];
 ```
 
 <br/>
