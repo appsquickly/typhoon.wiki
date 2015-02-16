@@ -1,9 +1,9 @@
-Typhoon version 2.0.0 introduces API stability and backward compatibility. 
-Typhoon version 3.0.0 begins a formal change log. 
+* Typhoon version 2.0.0 introduces API stability and backward compatibility. 
+* Typhoon version 3.0.0 begins a formal change log. 
 
 # Version 3.0.1
 
-Corrects .gitmodule url for OCLogTemplate dependency
+* Corrects .gitmodule url for OCLogTemplate dependency
 
 
 # Version 3.0.0
