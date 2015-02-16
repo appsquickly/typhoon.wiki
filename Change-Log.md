@@ -8,6 +8,6 @@
 
 # Version 3.0.0
 
-* Introduces TyphoonAssemblyActivator and adds new <TyphoonComppnentFactory> protocol to the TyphoonAssembly interface. This simplifies usage by making the TyphoonComponentFactory *class*, essentially private. Also provides a consistent way to bootstrap Typhoon between Swift and Objective-C applications. 
+* Introduces TyphoonAssemblyActivator and adds new TyphoonComppnentFactory ***protocol*** to the TyphoonAssembly interface. This simplifies usage by making the TyphoonComponentFactory ***class***, essentially private. Also provides a consistent way to bootstrap Typhoon between Swift and Objective-C applications. 
 * Introduces auto-wiring Macros for Objective-C
 * Bug-fixes and improvements. 
