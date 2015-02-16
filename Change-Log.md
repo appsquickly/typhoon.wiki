@@ -1,3 +1,4 @@
+Typhoon version 2.0.0 introduces API stability and backward compatibility. 
 Typhoon version 3.0.0 begins a formal change log. 
 
 # Version 3.0.1
