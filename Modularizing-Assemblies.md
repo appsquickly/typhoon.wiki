@@ -76,6 +76,7 @@ We can provide a different realization of the NetworkComponents or PersistenceCo
 UIAssembly *uiAssembly = [UIAssembly assembly];
 NetworkComponents *networkComponents = [TestNetworkComponents assembly];
 PersistenceComponents *persistenceComponents = [PersistenceComponents assembly];
+
 [[TyphoonAssemblyActivator withAssemblies:@[
     uiAssembly, 
     networkComponents, 
