@@ -12,3 +12,8 @@
 * Introduces auto-wiring Macros for Objective-C
 * Allows to use TyphoonConfig as runtime argument (and all other injections)
 * Swift bug fixies, general bug-fixes and improvements. 
+
+(Pending documentation)
+
+* Typhoon matcher
+* Typhoon injected xib view
