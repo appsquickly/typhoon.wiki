@@ -58,6 +58,14 @@ The AppCode project included in the repository has a complete set of code styles
 
 In case of any doubt, the best thing is looking the code around the point that you are editing, and keep the style consistent.
 
+# Change Log
+
+* We regularly release bug-fixes and improvements (micro versions) as soon as they are available. 
+* Minor version when significantly value-adding features are available. 
+* A major version indicates significant new features. 
+
+From version 3.0.0 we maintain a formal <a href="https://github.com/appsquickly/Typhoon/wiki/Change-Log">Change Log</a>.
+
 # Thanks
 
 A warm thanks to all of the Typhoon contributors! Whether it be to the core framework, sample apps, documentation, supporting users on stack-overflow or sending feedback, you've helped create a great library that our fellow software developers can freely enjoy. 
