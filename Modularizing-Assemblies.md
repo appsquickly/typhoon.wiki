@@ -65,11 +65,11 @@ Now let's suppose we have a `signUpViewController` in `UIAssembly` that takes a 
 
 Viola.
 
-NOTE: For each collaborating assembly that is declared, one that fulfills this role must be provided during [activation](Activating assemblies). It can be the declared class, a subclass or even a protocol that fulfills the role. This gives plenty of flexibility, for example, to patch out the network components for stubs in integration tests. If an assembly fulfilling the role of the collaborator is not provided during activation, Typhoon will fail at start-up. 
-
 ###Activating
 
-We can provide a different realization of the NetworkComponents or PersistenceComponents when [activating the assembly](Activating Assemblies) as long as the objects they build conform to the same class or protocol. 
+We can provide a different realization of the NetworkComponents or PersistenceComponents when [activating the assembly](Activating Assemblies) as long as the objects they build conform to the same class or protocol. This gives plenty of flexibility, for example, to patch out the network components for stubs in integration tests. 
+
+For each collaborating assembly that is declared, one that fulfills this role must be provided during activation, or Typhoon will fail to assemble the component. 
 
 ```objective-c
 
