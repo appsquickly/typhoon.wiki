@@ -54,7 +54,7 @@ Knight* knight = ... //Obtained from somewhere
 <br/>
 <br/>
 
-#Default Factory
+#Default Assembly
 
 Its possible to set an instance of `TyphoonAssembly` into a static / global context. While we don't normally recommend this, it can be useful int the following situations: 
 
