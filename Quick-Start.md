@@ -44,7 +44,7 @@ Add the method names in the header. This will allow compile-time checking and ID
 
 ```
 
-###Obtain built instances from the container as follows: 
+###Obtain built instances from the assembly as follows: 
 
 ```objective-c
 
