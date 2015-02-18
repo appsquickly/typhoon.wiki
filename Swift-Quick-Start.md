@@ -29,7 +29,7 @@ public class SwiftMiddleAgesAssembly : TyphoonAssembly {
 ```
 
 
-###Obtain built instances from the container as follows: 
+###Obtain built instances from the assembly as follows: 
 
 ```swift
 let assembly = SwiftMiddleAgesAssembly()
