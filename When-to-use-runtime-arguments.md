@@ -23,7 +23,7 @@ Here's a concrete example: Imagine having two view controllers with the followin
 
 Clearly, if we want `FriendListViewController` to instantiate `UserDetailsViewController`, then it's lacking a dependency: `PhotoService`.
 
-We could force `FriendListViewController` to take a `PhotoService` into its initializer, thereby creating an artificial dependency. This approach presents a lot of problems, such as a "dependency explosion" - the early instantiation of all of `PhotoService`'s dependencies, leading to excessive memory consumption, and so on.
+To solve this, one way would be to make `FriendListViewController` accept a `PhotoService` as a parameter to its initializer, thereby creating an artificial dependency. This is not the best approach as it might cause a "dependency explosion" — the early instantiation of all of `PhotoService`'s dependencies, which could lead to excessive memory consumption, for instance.
 
 The best solution is to let `FriendListViewController` use a factory that when invoked that returns an instance of `UserDetailsViewController` for some specific user.
 
