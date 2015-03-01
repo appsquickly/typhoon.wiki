@@ -33,7 +33,7 @@ Now let's suppose we have a `signUpViewController` in `UIAssembly` that takes a 
 ```objective-c
 @interface UIAssembly : TyphoonAssembly
 
-// Typhoon will automatically inject the two collaborating assemblies 
+// Typhoon will automatically proxy the two collaborating assemblies 
 //(NetworkComponents and TyphoonAssembly<PersistenceComponents>) here.
 @property(nonatomic, strong, readonly) NetworkComponents* networkComponents;
 
