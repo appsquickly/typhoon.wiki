@@ -53,9 +53,9 @@ Now let's suppose we have a `signUpViewController` in `UIAssembly` that takes a 
 - (StoreViewController *)storeViewController;
 @end
 ```
-
+<br/>
 And now to use a definition from another assembly . . . 
-
+<br/>
 ```objective-c
 @implementation UIAssembly
 
