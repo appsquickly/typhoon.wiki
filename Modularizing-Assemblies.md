@@ -38,9 +38,10 @@ Now let's suppose we have a `signUpViewController` in `UIAssembly` that takes a 
 @property(nonatomic, strong, readonly) NetworkComponents* networkComponents;
 
 //If you wish, collaborating assemblies can be backed by a protocol. Here we 
-//declare the type as TyphoonAssembly<MyProtocol> to indicate to Typhoon that 
-//this is a collaborating assembly. In the app's own classes no further coupling
-//to Typhoon is necessary, and we may declare a property as type id<MyProtocol> 
+//declare the type as TyphoonAssembly<MyProtocol> to indicate to Typhoon
+//that this is a collaborating assembly. In the app's own classes no further
+//coupling to Typhoon is necessary, and we may declare a property as type 
+//id<MyProtocol> 
 @property(nonatomic, strong, readonly) TyphoonAssembly<PersistenceComponents> persistenceComponents;
 
 
