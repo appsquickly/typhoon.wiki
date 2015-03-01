@@ -41,7 +41,9 @@ Now let's suppose we have a `signUpViewController` in `UIAssembly` that takes a 
 //declare the type as TyphoonAssembly<MyProtocol> to indicate to Typhoon
 //that this is a collaborating assembly. In the app's own classes no further
 //coupling to Typhoon is necessary, and we may declare a property as type 
-//id<MyProtocol> 
+//id<MyProtocol>. This means that the only classes that need to be Typhoon-
+//aware are the assemblies themselves, thus we can have a very clean 
+//architecture. 
 @property(nonatomic, strong, readonly) TyphoonAssembly<PersistenceComponents> persistenceComponents;
 
 
