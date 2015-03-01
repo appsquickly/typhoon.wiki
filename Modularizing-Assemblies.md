@@ -68,7 +68,8 @@ And now to use a definition from another assembly . . .
     return [TyphoonDefinition withClass:[SignUpViewController class] 
         configuration:^(TyphoonInitializer* initializer)
     {        
-        [definition injectProperty:@selector(client) with:[_networkComponents httpClient]];
+        [definition injectProperty:@selector(client) 
+            with:[_networkComponents httpClient]];
     }];
 }
 
