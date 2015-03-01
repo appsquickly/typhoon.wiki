@@ -52,7 +52,9 @@ Now let's suppose we have a `signUpViewController` in `UIAssembly` that takes a 
 
 - (StoreViewController *)storeViewController;
 @end
+```
 
+```objective-c
 @implementation UIAssembly
 
 // signUpViewController consumes httpClient component from 'NetworkComponents'
