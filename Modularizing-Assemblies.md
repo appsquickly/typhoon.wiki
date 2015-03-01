@@ -54,6 +54,8 @@ Now let's suppose we have a `signUpViewController` in `UIAssembly` that takes a 
 @end
 ```
 
+And now to use a definition from another assembly . . . 
+
 ```objective-c
 @implementation UIAssembly
 
