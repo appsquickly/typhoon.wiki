@@ -33,7 +33,7 @@ public class SwiftMiddleAgesAssembly : TyphoonAssembly {
 
 ```swift
 let assembly = SwiftMiddleAgesAssembly()
-TyphoonAssemblyActivator.withAssembly(assembly).activate()
+TyphoonAssemblyActivator.withAssemblies([assembly]).activate()
 let knight = assembly.basicKnight() as Knight 
 ```
 
