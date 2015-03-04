@@ -28,7 +28,8 @@ And now, somewhere in your app:
 ```objective-c
 SignUpViewController* controller = [self.assembly signUpViewController];
 //or perhaps with arguments
-WelcomeViewController* welcomeViewController = [self.assembly welcomeViewControllerWithUser:user];
+WelcomeViewController* welcomeViewController = [self.assembly 
+    welcomeViewControllerWithUser:user];
 ```
 
 **See also:** [Typhoon Injects Itself](What can be Injected#injecting-typhoon-itself), [run-time arguments](Types of Injections#injection-with-run-time-arguments)
