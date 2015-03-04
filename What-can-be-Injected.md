@@ -1,7 +1,7 @@
 ##A definition can be injected with . . . 
 
 * <a href="#injecting-other-components-from-the-assembly">Other Definitions</a>
-* <a href="#injecting-typhoon-itself">Typhoon itself</a> 
+* <a href="#injecting-the-assembly-itself">The assembly itself</a> 
 * <a href="#injecting-configuration">Configuration</a>
 
 
