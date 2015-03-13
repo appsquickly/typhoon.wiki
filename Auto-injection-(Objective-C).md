@@ -58,7 +58,7 @@ Note that we do not include '*' character (ie HttpWebService *service). This is 
 
 ##Recommendation 
 
-* Wire infrastructure definitions explicitly to document application assembly
+* Wire infrastructure definitions explicitly to document application assembly.
 * Use auto-injection for top-level components, eg view controllers. 
 
 <br/>
