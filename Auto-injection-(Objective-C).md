@@ -56,6 +56,11 @@ Note that we do not include '*' character (ie HttpWebService *service). This is 
 * When you wish to avoid coupling your class to any Typhoon APIs. Define injections in a `TyphoonAssembly` instead. 
 * When you wish to document an applications assembly in a centralized fashion. 
 
+##Recommendation 
+
+* Wire infrastructure definitions explicitly to document application assembly
+* Use auto-injection for top-level components, eg view controllers. 
+
 <br/>
 <br/>
 
