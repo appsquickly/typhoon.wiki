@@ -1,6 +1,10 @@
 * Typhoon version 2.0.0 introduces API stability and backward compatibility. 
 * Typhoon version 3.0.0 begins a formal change log. 
 
+# Version 3.0.2
+
+Corrects bug where TyphoonConfig uses wrong bundle when Typhoon is linked as a Swift Framework. 
+
 # Version 3.0.1
 
 * Corrects .gitmodule url for OCLogTemplate dependency
