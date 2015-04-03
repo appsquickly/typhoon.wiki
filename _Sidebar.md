@@ -24,6 +24,9 @@ Become a Typhoon expert.
 * [[Infrastructure-Components]]
 * [[Integration Testing]]
 
-# Contributing
+# Under the Hood
 
+Any magic, sufficiently analyzed is indistinguishable from technology. 
+
+* [[TyphoonAssembly]]
 * [[Contribution Guide|Contribution-Guide]]
