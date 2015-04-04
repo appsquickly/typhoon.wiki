@@ -8,7 +8,7 @@ Clarke C. Arthur ;)
 
 Here will take a look at how Typhoon assemblies are instrumented at run-time to allow the following feature: 
 
-* Before [Activating-Assemblies](activation) your assemblies return an instance of `TyphoonDefinition`
+* Before [activation](Activating-Assemblies) your assemblies return an instance of `TyphoonDefinition`
 * After activation an instance built according to the rules in the definition is returned. 
 
 <br/>
