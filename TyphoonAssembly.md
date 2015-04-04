@@ -28,7 +28,11 @@ AOP defines the following kinds of method interceptions:
 |After Throwing | Additional behavior is added after an exception occurs. |
 |Around         | A flexible style that can be used to model any of the above. |
 
+<br/>
+
 `TyphoonAssembly` instrumentation uses the 'After' style - after a definition is returned it as allocated a unique key based on the method name that defined it. 
+
+<br/>
 
 #A Cat Dressed in a Duck Costume 
 
