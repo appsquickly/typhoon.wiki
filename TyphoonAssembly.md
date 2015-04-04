@@ -55,7 +55,7 @@ The following kinds of Swizzling are provided:
 NB: Other languages that use static dispatch can achieve 'late binding' by virtue of having a 'class loader' system, which provides an alternative hook point. 
 
 
-##A hack? 
+##A hack? Not at all
 
 Swizzling has sometimes been described in informal discussion groups as a hack. Like any powerful technique it can be easily misused, however it can be used for more than Aspect Oriented Programming, in fact it is the foundation of many of Cocoa's most powerful features, including: 
 
