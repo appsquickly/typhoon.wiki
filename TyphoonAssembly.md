@@ -14,7 +14,7 @@ AOP is used to encapsulate "cross-cutting" concerns. These are the kind of requi
 Whenever a new definition is created it should be assigned a unique key based on the method name that defined it. 
 ```
 
-![Typhoon AOP](http://www.typhoonframework.org/typhoon-aop.png)
+![Assembly AOP](http://www.typhoonframework.org/assembly-aop.png)
 
 AOP defines the following kinds of method interceptions: 
 
