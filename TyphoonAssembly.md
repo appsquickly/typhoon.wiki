@@ -4,7 +4,11 @@
 Clarke C. Arthur
 ```
 
-Here will take a look at how Typhoon assemblies are implemented. This information is not necessary for normal use of Typhoon, but may be useful for contributors or the just plain curious. 
+<br/>
+
+Here will take a look at how Typhoon assemblies are instrumented at run-time to allow the following feature: 
+
+
 
 #Assembly Instrumentation
 
@@ -63,14 +67,7 @@ Swizzling has sometimes been described in informal discussion groups as a hack. 
 * Core Data Managed Objects 
 * etc 
  
-#Why?
-
-Consider the following . . . 
-
-* Before [Activating-Assemblies](activation) your assemblies return an instance of `TyphoonDefinition`
-* After activation an instance built according to the rules in the definition is returned. 
-
-##What actually happens? 
+#A Cat, All Dressed Up as a Duck
  
 At runtime an instance of `TyphoonComponentFactory` actually poses as your assembly class. 
 
