@@ -70,11 +70,14 @@ Swizzling has sometimes been described in informal discussion groups as a hack. 
 * etc 
  
 #A Cat, All Dressed Up as a Duck
+
+* Before [activation](Activating-Assemblies) your assemblies return an instance of `TyphoonDefinition`
+* After activation an instance built according to the rules in the definition is returned. 
  
-At runtime an instance of `TyphoonComponentFactory` actually poses as your assembly class. 
+To achieve that latter requirement, at runtime an instance of `TyphoonComponentFactory` actually poses as your assembly class. 
 
 * When an Objective-C method is invoked for a given instance, a look-up table is consulted to resolve that method to a function pointer. 
-* When a method that does not exist for that class is invoked, before raising an error, the object is given the opportunity to forward the invocation to an alternative endpoint. 
+* When a method that does not exist for that class is invoked, before raising an error, the object is given the opportunity to forward the invocation to an alternative endpoint, again thanks to Objective-C's messaging system. 
 
 Invocations of `TyphoonComponentFactory` methods are redirected to the method 
 
