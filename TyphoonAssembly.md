@@ -67,8 +67,8 @@ Swizzling has sometimes been described in informal discussion groups as a hack. 
 
 Consider the following . . . 
 
-* Before [[Activation]] your assemblies return an instance of `TyphoonDefinition`
-* After [[Activation]] an instance built according to the rules in the definition is returned. 
+* Before [Activating-Assemblies](activation) your assemblies return an instance of `TyphoonDefinition`
+* After activation an instance built according to the rules in the definition is returned. 
 
 ##What actually happens? 
  
@@ -85,7 +85,7 @@ Invocations of `TyphoonComponentFactory` methods are redirected to the method
 
 . . using the unique key that was generated when instrumenting the assembly above. 
 
-###TODO: Add diagram
+(add diagram?)
 
 <br/>
 
