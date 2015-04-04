@@ -56,8 +56,8 @@ Swizzling comes in a few flavors:
 
 |Swizzle        | Effect|
 | ------------- | ---------- |
-|Method swizzling               | Forward invocations of a method for all instances of a given class, optionally calling the original.|
-|isa pointer swizzling          | Forward invocations of a method for a specific instance of a given class, optionally calling the original. |
+|Method swizzling               | Forward invocations of a method for ***all instances*** of a given class, optionally calling the original, at some point.|
+|isa pointer swizzling          | Forward invocations of a method for a ***specific instance*** of a given class, optionally calling the original, at some point. |
 
 NB: Other languages that use static dispatch can achieve 'late binding' by virtue of having a 'class loader' system, which provides an alternative hook point. 
 
