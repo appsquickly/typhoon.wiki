@@ -63,7 +63,7 @@ NB: Other languages that use static dispatch can achieve 'late binding' by virtu
 
 ##A hack? Not at all
 
-Swizzling has sometimes been described in informal discussion groups as a hack. Like any powerful technique it can be easily misused, however it can be used for more than Aspect Oriented Programming, in fact it is the foundation of many of Cocoa's most powerful features, including: 
+Swizzling has sometimes been described in informal discussion groups as a hack. Like any powerful technique it can be easily misused, however it in fact the foundation of many of Cocoa's most powerful features, including: 
 
 * Property Observers (KVO) : Property setter is intercepted to notify subscribers when a new value is supplied. 
 * Core Data Managed Objects 
