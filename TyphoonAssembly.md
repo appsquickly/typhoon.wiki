@@ -34,6 +34,13 @@ AOP defines the following kinds of method interceptions:
 
 <br/>
 
-#A Cat Dressed in a Duck Costume 
+#How is method interception achieved? 
+
+#Why? 
+
+
+#Benefits
+
+WIP (check back in an hour or so)
 
 (coming soon - check back in an hour or two)
