@@ -85,9 +85,7 @@ Invocations of `TyphoonComponentFactory` methods are redirected to the method
 -(id) componentForKey:(NSString*)key
 ```
 
-. . using the unique key that was generated when instrumenting the assembly above. 
-
-(add diagram?)
+. . using the unique key that was generated when instrumenting the assembly. 
 
 <br/>
 
