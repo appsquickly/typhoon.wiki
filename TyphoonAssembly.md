@@ -21,11 +21,11 @@ a unique key based on the method name that defined it.
 
 AOP defines the following kinds of method interceptions: 
 
-Interception   | Description
-Before         | Additional behavior is added before a method invocation.
-After          | Additional behavior is added after a method invocation. 
-After Throwing | Additional behavior is added after an exception occurs. 
-Around         | A flexible style that can be used to model any of the above. 
+|Interception   | Description|
+|Before         | Additional behavior is added before a method invocation.|
+|After          | Additional behavior is added after a method invocation. |
+|After Throwing | Additional behavior is added after an exception occurs. |
+|Around         | A flexible style that can be used to model any of the above. |
 
 `TyphoonAssembly` instrumentation uses the 'After' style - after a definition is returned it as allocated a unique key based on the method name that defined it. 
 
