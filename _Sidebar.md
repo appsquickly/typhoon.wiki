@@ -29,5 +29,5 @@ Become a Typhoon expert.
 Any magic, sufficiently analyzed is indistinguishable from technology. 
 
 * [[TyphoonAssembly]]
-* [[Plist Integration]]
+* [[Plist Integration, Under the Hood]]
 * [[Contribution Guide|Contribution-Guide]]
