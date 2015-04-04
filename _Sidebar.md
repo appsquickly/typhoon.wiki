@@ -26,7 +26,7 @@ Become a Typhoon expert.
 
 # Under the Hood
 
-Any magic, sufficiently analyzed is indistinguishable from technology. 
+For contributors or the just plain curious. 
 
 * [[TyphoonAssembly]]
 * [[Plist Integration, Under the Hood]]
