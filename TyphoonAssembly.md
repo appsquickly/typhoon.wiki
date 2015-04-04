@@ -10,6 +10,8 @@ Typhoon uses a programming paradigm called <a href="http://en.wikipedia.org/wiki
 
 AOP is used to encapsulate "cross-cutting" concerns. These are the kind of requirements that "cut across" many modules in your system. In our case the requirement is: 
 
+<br/>
+
 ```
 Whenever a new definition is created it should be assigned
 a unique key based on the method name that defined it. 
