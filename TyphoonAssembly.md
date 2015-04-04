@@ -22,6 +22,7 @@ a unique key based on the method name that defined it.
 AOP defines the following kinds of method interceptions: 
 
 |Interception   | Description|
+| ------------- | ---------- |
 |Before         | Additional behavior is added before a method invocation.|
 |After          | Additional behavior is added after a method invocation. |
 |After Throwing | Additional behavior is added after an exception occurs. |
