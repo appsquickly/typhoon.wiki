@@ -50,7 +50,7 @@ AOP defines the following kinds of method interceptions:
 
 #How is method interception achieved? 
 
-Method interception is achieved using the Objective-C run-time. Objective-C is a 'late binding' language or in other words it uses messaging or dynamic dispatch to achieve method invocation. This provides the ability to forward method invocations to an alternative implementation, optionally calling the original, and is known as <a href="http://nshipster.com/method-swizzling/">swizzling</a>.
+Method interception is achieved using the Objective-C run-time. Objective-C is a *late binding* language or in other words it uses messaging or dynamic dispatch to achieve method invocation. This provides the ability to forward method invocations to an alternative implementation, optionally calling the original, and is known as <a href="http://nshipster.com/method-swizzling/">swizzling</a>.
 
 Swizzling comes in a few flavors: 
 
