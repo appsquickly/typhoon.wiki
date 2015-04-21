@@ -48,8 +48,7 @@ Add the method names in the header. This will allow compile-time checking and ID
 
 ```objective-c
 
-MiddleAgesAssembly *assembly = [MiddleAgesAssembly assembly];
-[[TyphoonAssemblyActivator withAssemblies:@[assembly]] activate];
+MiddleAgesAssembly *assembly = [[MiddleAgesAssembly assembly] activate];
 Knight* knight = [assembly basicKnight]; 
 ```
 
