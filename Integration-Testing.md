@@ -93,8 +93,6 @@ TyphoonPatcher* patcher = [[TyphoonPatcher alloc] init];
     return mockKnight;
 
 }];
-    return mockKnight;
-}];
 
 [assembly attachPostProcessor:patcher];
 
