@@ -192,8 +192,8 @@ service.url=NSURL(http://my.backend.net/service-gateway)
 ####Or attach it at runtime . . . 
 
 ```objective-c
-TyphoonConfigPostProcessor* configurer = [TyphoonConfigPostProcessor new];
-[configurer useResourceWithName:@"Configuration.properties"]];
+TyphoonConfigPostProcessor* configurer = 
+    [TyphoonConfigPostProcessor forResourceNamed:@"Configuration.properties"];
 [assembly attachPostProcessor:configurer];
 ```
 
