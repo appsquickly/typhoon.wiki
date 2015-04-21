@@ -80,8 +80,7 @@ Whatever test framework you're using, we recommend that tests use their own Typh
 You can patch out a component as follows: 
 
 ```objective-c
-MiddleAgesAssembly* assembly = [MiddleAgesAssembly assembly];
-TyphoonComponentFactory* factory = [TyphoonBlockComponentFactory factoryWithAssembly:assembly];
+MiddleAgesAssembly* assembly = [[MiddleAgesAssembly assembly] activate];
 
 TyphoonPatcher* patcher = [[TyphoonPatcher alloc] init];
 [patcher patchDefinitionWithSelector:@selector(knight) withObject:^id{
@@ -97,7 +96,7 @@ TyphoonPatcher* patcher = [[TyphoonPatcher alloc] init];
     return mockKnight;
 }];
 
-[factory attachPostProcessor:patcher];
+[assembly attachPostProcessor:patcher];
 
 Knight* knight = [(MiddleAgesAssembly*) factory knight];
 ```
