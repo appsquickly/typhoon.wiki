@@ -82,20 +82,15 @@ Viola.
 
 ###Activating
 
-We can provide a different realization of the NetworkComponents or PersistenceComponents when [activating the assembly](Activating Assemblies) as long as the objects they build conform to the same class or protocol. This gives plenty of flexibility, for example, to patch out the network components for stubs in integration tests. 
+We can provide a different realization of the `NetworkComponents` or `PersistenceComponents` when [activating the assembly](Activating Assemblies) as long as the objects they build conform to the same class or protocol. This gives plenty of flexibility, for example, to patch out the network components for stubs in integration tests. 
 
-For each collaborating assembly that is declared, one that fulfills this role must be provided during activation, or Typhoon will fail to assemble the component. 
+If you declare your assemblies by concrete type, you can provide one that overrides that type (eg TestNetworkComponents for NetworkComponents). If you declare your collaborating assemblies as backed by a protocol you must instruct Typhoon what concrete realization to use on startup. 
 
 ```objective-c
 
-UIAssembly *uiAssembly = [UIAssembly assembly];
-NetworkComponents *networkComponents = [TestNetworkComponents assembly];
-PersistenceComponents *persistenceComponents = [PersistenceComponents assembly];
-
-[[TyphoonAssemblyActivator withAssemblies:@[
-    uiAssembly, 
-    networkComponents, 
-    persistenceComponents]] activate];
+UIAssembly *uiAssembly = [[UIAssembly assembly] activateWithCollaboratingAssemblies:@[
+    [TestNetworkComponents assembly], 
+    [PersistenceComponents assembly]];
   
 SignUpViewController* viewController = [uiAssembly signUpViewController];
 ```
