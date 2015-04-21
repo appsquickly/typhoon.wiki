@@ -88,9 +88,10 @@ If you declare your assemblies by concrete type, you can provide one that overri
 
 ```objective-c
 
-UIAssembly *uiAssembly = [[UIAssembly assembly] activateWithCollaboratingAssemblies:@[
-    [TestNetworkComponents assembly], 
-    [PersistenceComponents assembly]];
+UIAssembly *uiAssembly = [[UIAssembly assembly] 
+    activateWithCollaboratingAssemblies:@[
+        [TestNetworkComponents assembly], 
+        [PersistenceComponents assembly]];
   
 SignUpViewController* viewController = [uiAssembly signUpViewController];
 ```
