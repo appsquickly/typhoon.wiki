@@ -77,6 +77,8 @@ Initializer injections can also be mixed with the kinds that follow. . .
     }];
 }
 ```
+**NB:** Property injection can be done [by type)(What can be Injected#by-type) or with [Auto Injection](Auto Injection (Objective-C) macros. 
+
 <br/>
 
 
