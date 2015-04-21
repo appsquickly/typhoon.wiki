@@ -32,9 +32,8 @@ public class SwiftMiddleAgesAssembly : TyphoonAssembly {
 ###Obtain built instances from the assembly as follows: 
 
 ```swift
-let assembly = SwiftMiddleAgesAssembly()
-TyphoonAssemblyActivator.withAssemblies([assembly]).activate()
-let knight = assembly.basicKnight() as Knight 
+let assembly = SwiftMiddleAgesAssembly().activate()
+let knight = assembly.basicKnight() as! Knight 
 ```
 
 <br/>
