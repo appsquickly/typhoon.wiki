@@ -65,8 +65,8 @@ Typhoon assemblies can be injected. This is useful in order to proceed from one 
 ```objective-c
 - (RootViewController *)rootController
 {
-    return [TyphoonDefinition withClass:[RootViewController class] configuration:^(TyphoonDefinition* definition)
-    {
+    return [TyphoonDefinition withClass:[RootViewController class] 
+    configuration:^(TyphoonDefinition* definition) {
         [definition injectProperty:@selector(assembly)];
     }];
 }
