@@ -29,5 +29,4 @@ Become a Typhoon expert.
 For contributors or the just plain curious. 
 
 * [[TyphoonAssembly]]
-* [[Plist Integration, Under the Hood]]
 * [[Contribution Guide|Contribution-Guide]]
