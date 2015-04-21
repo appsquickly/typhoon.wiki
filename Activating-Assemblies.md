@@ -12,8 +12,7 @@
 Assemblies return instances built according to the relationships, configuration and scopes that the assembly describes. 
 
 ```objective-c
-MiddleAgesAssembly *assembly = [MiddleAgesAssembly assembly];
-[[TyphoonAssemblyActivator withAssemblies:@[assembly]] activate];
+MiddleAgesAssembly *assembly = [[MiddleAgesAssembly assembly] activate];
 Knight* knight = [assembly basicKnight]; 
 ```
  
