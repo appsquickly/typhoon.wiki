@@ -49,7 +49,9 @@ And we're done!
 
 <br/>
 
-Key Concept: Before [activation](Activating-Assemblies) each method returns in a TyphoonAssembly returns a TyphoonDefinition. After activation we'll use the same interface to return built instances. Since the type checker in Swift is strict, you can declare the return type as `AnyObject`. 
+###Key Concept 
+
+Before [activation](Activating-Assemblies) each method returns in a TyphoonAssembly returns a TyphoonDefinition. After activation we'll use the same interface to return built instances. Since the type checker in Swift is strict, you can declare the return type as `AnyObject`. 
 
 ##IMPORTANT
 
