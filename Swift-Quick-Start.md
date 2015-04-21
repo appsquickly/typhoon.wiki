@@ -55,7 +55,13 @@ Before [activation](Activating-Assemblies) each method returns in a TyphoonAssem
 
 ##IMPORTANT
 
-Swift doesn't (yet?) have native reflection so the Objective-C runtime is used. Every class you want to inject has to be a subclass of `NSObject` in some way (either by subclassing or adding `@objc` modifier). Also if you define a protocol property in your class (e.g. `var cityDao: CityDao?`), that protocol must also have the `@objc` modifier). Otherwise injection will not work. See the sample project for more information.
+Swift doesn't (yet?) have native reflection so the Objective-C runtime is used. 
+
+* Every class you want to inject has to be a subclass of `NSObject` in some way (either by subclassing or adding `@objc` modifier). 
+* TyphoonAssembly methods must be marked as dynamic. Similarly injected methods in your classes must also be dynamic. 
+* If you define a protocol property in your class (e.g. `var cityDao: CityDao?`), that protocol must also have the `@objc` modifier). Otherwise injection will not work. 
+
+See the sample project for more information.
 
 # Sample Application
 
