@@ -44,8 +44,7 @@ WelcomeViewController* welcomeViewController = [self.assembly
 The container allows injecting properties on a pre-allocated object, using pre-defined configurations in an assembly. This is useful when an object is created by external library, such as Core Data or your network client, giving "rich" domain objects. 
 
 ```objective-c
-MiddleAgesAssembly *assembly = [MiddleAgesAssembly assembly];
-[[TyphoonAssemblyActivator withAssemblies:@[assembly]] activate];
+MiddleAgesAssembly *assembly = [[MiddleAgesAssembly assembly] activate];
 
 Knight* knight = ... //Obtained from somewhere
 [assembly inject:knight]; //Matches by type
@@ -62,7 +61,7 @@ Its possible to set an instance of `TyphoonAssembly` into a static / global cont
 * Getting a hook to the instance of `TyphoonAssembly` that the app is using from test cases. 
 
 ```objc
-TyphoonAssembly *assembly;
+TyphoonAssembly *assembly; //Some active assembly
 [assembly makeDefault];
 ```
 
