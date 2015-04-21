@@ -16,7 +16,9 @@ For properties, the Objective-C run-time provides type-introspection. Therefore,
 ```objective-c
 - (Knight *)knight
 {
-    return [TyphoonDefinition withClass:[Knight class] configuration:^(TyphoonDefinition *definition) {
+    return [TyphoonDefinition withClass:[Knight class] 
+    configuration:^(TyphoonDefinition *definition) {
+
         [definition injectProperty:@selector(quest)];
     }];
 } 
@@ -37,6 +39,7 @@ Injection can be done by reference. This is useful in the common requirement you
 {
     return [TyphoonDefinition withClass:[Knight class] 
         configuration:^(TyphoonDefinition *definition) {
+
         [definition injectProperty:@selector(quest) with:[self quest]];
     }];
 }
