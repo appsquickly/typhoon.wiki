@@ -99,7 +99,7 @@ TyphoonPatcher* patcher = [[TyphoonPatcher alloc] init];
 Knight* knight = [(MiddleAgesAssembly*) factory knight];
 ```
 
-**see also:** [[Modules]]
+**see also:** [[Modularizing-Assemblies]]
 
 <br/><br/>
 
