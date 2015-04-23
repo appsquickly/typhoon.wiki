@@ -4,6 +4,7 @@ Typhoon allows you to group related components together under a TyphoonAssembly 
 * Expose an interface containing the public component(s) to be produced. The internal details need not be exposed. 
 * Allow plugging in different implementations of an assembly when [activating](Activating assemblies).
 
+<br/>
 
 ### How do I make one assembly use components from another?
 
@@ -79,6 +80,8 @@ And now to use a definition from another assembly . . .
 ```
 
 Viola.
+
+<br/>
 
 ###Activating
 
