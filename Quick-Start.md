@@ -20,7 +20,7 @@ Setting up a Dependency Injection container couldn't be more easy.
 
 ###Now simply define instances to be built
 
-* Let's perform an [Initializer Injection](Types-of-Injections#initializer--class-method-injection)
+* Let's perform an [Initializer Injection](Types-of-Injections#initializer--class-method-injection).
 
 ```objective-c
 
