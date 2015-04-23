@@ -50,8 +50,8 @@ Let's perform an [Initializer Injection](Types-of-Injections#initializer--class-
 
 ```objective-c
 
-MiddleAgesAssembly *assembly = [[MiddleAgesAssembly assembly] activate];
-Knight* knight = [assembly basicKnight]; 
+MiddleAgesAssembly *mas = [[MiddleAgesAssembly new] activate];
+Knight* knight = [mas basicKnight]; 
 ```
 
 <br/>
