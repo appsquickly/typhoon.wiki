@@ -1,6 +1,7 @@
 Setting up a Dependency Injection container couldn't be more easy. 
 
-First, create a sub-class of TyphoonAssembly:
+* First, create a sub-class of TyphoonAssembly. 
+* Add the method names in the header. This will allow compile-time checking and IDE code-completion.
 
 
 ```objective-c
@@ -15,7 +16,7 @@ First, create a sub-class of TyphoonAssembly:
 @end
 ```
 
-Add the method names in the header. This will allow compile-time checking and IDE code-completion. Now simply define instances to be built: 
+* Now simply define instances to be built
 
 <br/>
 
