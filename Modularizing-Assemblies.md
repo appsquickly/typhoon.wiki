@@ -113,6 +113,8 @@ Modules can really help to promote a neat, robust architecture. But without a li
 * Which concrete classes will fill these roles is decided later. This allows substituting one assembly for another compatible one. 
 * During start-up Typhoon will collect the base classes of collaborating assemblies. You can supply another that overrides this. If you back your assemblies with protocols, you must supply the concrete types (`[assembly activateWithCollaboratingAssemblies:@[a, b, c]]`) at start-up.  
 
+<br/>
+
 **See also:** The <a href="https://github.com/typhoon-framework/Typhoon-example">The Typhoon Sample Application</a> for an example showing the use of modularized assemblies. 
 
 **See also:** [TyphoonPatcher](Integration-Testing#patching-out-a-component), as described in [[Integration Testing]] is another approach to swapping out components for another implementation. 
