@@ -299,6 +299,7 @@ If you wish to encapsulate configuration that will be shared among a number of d
 {
     return [TyphoonDefinition withClass:[ClientBase class] 
     configuration:^(TyphoonDefinition* definition) {
+
         [definition injectProperty:@selector(serviceUrl) with:[
             NSURL URLWithString:@"https://zaps.com/serviceRequest"]];
         [definition injectProperty:@selector(networkMonitor) with:([self internetMonitor])];
