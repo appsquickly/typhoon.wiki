@@ -111,9 +111,9 @@ Typhoon allows you to specify a method to be called before and after injections.
 //Useful for 3rd party frameworks, otherwise just use init
 definition.performBeforeInjections = @selector(applyAppTheme)]; 
 
-//Intializer injection has the advantage that we can assert required state
-//before proceeding, while property injection doesn't. But we can work around
-//this with the following: 
+//Intializer injection has the advantage that we can assert required 
+//state before proceeding, while property injection doesn't. But we 
+//can work around this with the following: 
 definition.performAfterInjections = @selector(checkStateAfterBuilt)];
 
 //Call-back methods can also have arguments, eg:
