@@ -297,8 +297,8 @@ If you wish to encapsulate configuration that will be shared among a number of d
 ```objective-c
 - (ClientBase *)abstractClient
 {
-    return [TyphoonDefinition withClass:[ClientBase class] configuration:^(TyphoonDefinition* definition)
-    {
+    return [TyphoonDefinition withClass:[ClientBase class] 
+    configuration:^(TyphoonDefinition* definition) {
         [definition injectProperty:@selector(serviceUrl) with:[
             NSURL URLWithString:@"https://zaps.com/serviceRequest"]];
         [definition injectProperty:@selector(networkMonitor) with:([self internetMonitor])];
@@ -315,10 +315,10 @@ If you wish to encapsulate configuration that will be shared among a number of d
 
 - (StoreClient *)storeClient
 {
-    return [TyphoonDefinition withClass:[StoreClient class] configuration:^(TyphoonDefinition* definition)
-    {
+    return [TyphoonDefinition withParent:[self abstractClient] class:[StoreClient class]
+        configuration:^(TyphoonDefinition* definition) {
+
         definition.scope = TyphoonScopeWeakSingleton;
-        definition.parent = [self abstractClient];
 
         //More config specific to the sub-class. 
         [definition injectProperty:@selector(registered) with:@(NO)];
