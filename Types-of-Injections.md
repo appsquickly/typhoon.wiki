@@ -329,5 +329,5 @@ If you wish to encapsulate configuration that will be shared among a number of d
 
 ```
 
-* From its parent a definition will inherit the initializer, property injections, method injections and scope. Any of these can be overridden. 
+* From its parent, a definition will inherit the initializer, property injections, method injections and scope. Any of these can be overridden. 
 * Parents can be chained ad infinitum. 
