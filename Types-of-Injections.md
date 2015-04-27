@@ -122,6 +122,9 @@ definition.performAfterInjections = @selector(registerWithSubscriber:)
 
     [method injectParameterWith:[self eventSubscriber];
 }];
+//. . this behaves just like a method injection that is guaranteed
+//to be called last. Although, not that for ordinary method injections
+//that order is also followed. 
 
 ```
 <br/>
