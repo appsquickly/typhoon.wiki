@@ -188,7 +188,7 @@ UserDetailsViewController* detailsController =
 
 * Run-time arguments must always be an object. Primitives are not possible, however they can be [wrapped into NSValue](wrap primitive values into NSValue).
 * Run-time arguments must be passed in to your definitions exactly as-is. Its not possible to manipulate the argument by calling any methods on it. 
-* Reading about how [TyphoonAssembly](typhoon assemblies work "under the hood") should give some insights into these limitations. 
+* Reading about how [typhoon assemblies work "under the hood"](TyphoonAssembly) should give some insights into these limitations. 
 
 <br/>
 
