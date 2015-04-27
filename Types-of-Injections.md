@@ -290,7 +290,7 @@ Typhoon supports circular dependencies in properties and methods.
 
 #Abstract and Base Definitions
 
-If you wish to encapsulate configuration that will be shared among a number of derived definitions, you can do so as follows. 
+If you wish to encapsulate configuration that will be shared among a number of derived definitions, you can do so as follows. This will avoid unnecessary repetition and verbosity. 
 
 **Define the base definition:**
 
