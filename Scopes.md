@@ -31,7 +31,9 @@ Here we'll wire up a delegate:
 
 ```
 
-###Also applies with runtime arguments: 
+The view controller that gets injected into the view's delegate property as a circular dependency will be the same instance that is declared above. This also applies with complex object graphs, as well as . . . 
+
+###With runtime arguments: 
 
 ```objc
 - (JobExecutionViewController *)jobExecutionViewControllerWithJob:(Job *)job
