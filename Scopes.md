@@ -25,8 +25,9 @@ Indicates that a shared instance should be created as long as necessary. When yo
 ```objective-c
 - (RootViewController *)rootController
 {
-    return [TyphoonDefinition withClass:[RootViewController class] configuration:^(TyphoonDefinition* definition)
-    {
+    return [TyphoonDefinition withClass:[RootViewController class] 
+    configuration:^(TyphoonDefinition* definition) {
+
         definition.scope = TyphoonScopeSingleton;
     }];
 }
