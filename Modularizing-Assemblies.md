@@ -91,8 +91,7 @@ If you declare your assemblies by concrete type, you can provide one that overri
 
 ```objective-c
 
-UIAssembly *uiAssembly = [[UIAssembly new] 
-    activateWithCollaboratingAssemblies:@[
+UIAssembly *uiAssembly = [[UIAssembly new] activateWithCollaboratingAssemblies:@[
         [TestNetworkComponents new], 
         [PersistenceComponents new]];
   
