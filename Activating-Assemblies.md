@@ -12,7 +12,7 @@
 Assemblies return instances built according to the relationships, configuration and scopes that the assembly describes. 
 
 ```objective-c
-MiddleAgesAssembly *assembly = [[MiddleAgesAssembly assembly] activate];
+MiddleAgesAssembly *assembly = [[MiddleAgesAssembly new] activate];
 Knight* knight = [assembly basicKnight]; 
 ```
  
@@ -44,7 +44,7 @@ WelcomeViewController* welcomeViewController = [self.assembly
 The container allows injecting properties on a pre-allocated object, using pre-defined configurations in an assembly. This is useful when an object is created by external library, such as Core Data or your network client, giving "rich" domain objects. 
 
 ```objective-c
-MiddleAgesAssembly *assembly = [[MiddleAgesAssembly assembly] activate];
+MiddleAgesAssembly *assembly = [[MiddleAgesAssembly new] activate];
 
 Knight* knight = ... //Obtained from somewhere
 [assembly inject:knight]; //Matches by type
