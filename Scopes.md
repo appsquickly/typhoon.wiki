@@ -31,7 +31,7 @@ Here we'll wire up a delegate:
 
 ```
 
-The view controller that gets injected into the view's delegate property as a circular dependency will be the same instance that was declared above. This would not be the case if the view controller declared above had `TyphoonScopePrototype`.  `TyphoonScopeObjectGraph` rules continue to apply with complex object graphs, as well as . . . 
+The view controller that gets injected into the view's delegate property as a circular dependency will be the same instance that was declared above. This also applies with complex object graphs, as well as . . . 
 
 ###With runtime arguments: 
 
@@ -63,9 +63,11 @@ The view controller that gets injected into the view's delegate property as a ci
 }
 ```
 
+Again the view controller that is injected into the view's delegate property will be the same instance that was declared above. 
+
 ##TyphoonScopePrototype
 
-Indicates that a new instance should always be created by Typhoon, whenever specified as a dependency to another definition. 
+Unlike `TyphoonScopeObjectGraph`, indicates that a new instance should always be created by Typhoon, whenever specified as a dependency to another definition. 
 
 ##TyphoonScopeSingleton
 
