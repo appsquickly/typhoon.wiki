@@ -86,7 +86,7 @@ Override setup method:
 
 - (void)setUp
 {
-    [[[ApplicationAssembly assembly] activate] inject:self];
+    [[[ApplicationAssembly new] activate] inject:self];
 }
 ```
 
