@@ -92,7 +92,8 @@ We can provide a different realization of the `NetworkComponents` or `Persistenc
 
 ```objective-c
 
-UIAssembly *uiAssembly = [[UIAssembly new] activateWithCollaboratingAssemblies:@[
+UIAssembly *uiAssembly = [[UIAssembly new] 
+    activateWithCollaboratingAssemblies:@[
         [TestNetworkComponents new], 
         [PersistenceComponents new]];
   
