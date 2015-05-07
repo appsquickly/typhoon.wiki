@@ -60,8 +60,51 @@ Note that we do not include '*' character (ie HttpWebService *service). This is 
 
 * Wire infrastructure definitions explicitly to document application assembly.
 * Use auto-injection for top-level components, eg view controllers. 
+* Use auto-injection for test-cases (see below). 
 
 <br/>
 <br/>
+
+#Using Auto-injection with Test Frameworks
+
+Auto-injection can be used to perform integration testing with test frameworks. Here's an example with `XCTest`
+
+##Declare properties to be injected
+
+```objc
+@interface TestResultDaoTests : XCTestCase
+
+@property (nonatomic, strong) InjectedProtocol(TestResultDao)testResultDao;
+
+@end
+```
+
+Override setup method: 
+
+```objc
+@implementation TestResultDaoTests
+
+- (void)setUp
+{
+    [[[ApplicationAssembly assembly] activate] inject:self];
+}
+```
+
+And now perform tests: 
+
+```objc
+- (void)test_createOrUpdate
+{
+    //Do something with class under tests
+}
+```
+
+By [[Modularizing Assemblies]] you can override certain components to put your system int the required stage for integration testing. 
+
+**See also:** [[Integration Testing]]
+
+<br/>
+<br/>
+
 
 **NB:** If you wish you can mix auto-wiring and along with a definition in the assembly. All of the auto-wiring injections will be applied along with ones defined in the assembly definition. When duplication occurs the manual rules defined in the assembly win. 
