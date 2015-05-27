@@ -100,6 +100,10 @@ Methods with one or more parameters can be injected.
     }];
 }
 ```
+
+*NB:* You can declare method injections in the order that you'd like them to occur. 
+*See also:* [#Injection call-backs]
+
 <br/>
 
 #Injection call-backs: 
