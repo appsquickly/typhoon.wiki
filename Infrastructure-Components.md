@@ -8,9 +8,9 @@ The current infrastructure components recognised by Typhoon are:
 
 Use this if you want to process reconfigure or mutate definitions after they've been loaded, but before instantiation.  As shown in the documentation link above, Typhoon uses several of these post-processors internally. If required you may register one ore more of your own. 
 
-The <a href=http://www.typhoonframework.org/docs/latest/api/interface_typhoon_config_post_processor.html">TyphoonConfigPostProcessor</a> is an example of an implementation.
+The <a href="http://www.typhoonframework.org/docs/latest/api/interface_typhoon_config_post_processor.html">TyphoonConfigPostProcessor</a> is an example of an implementation.
 
-###TyphoonInstanceProcessor
+###TyphoonInstancePostProcessor
 
 Use this if you want to process a instance after it has been instantiated by the container, for example you could wrap in instance in a proxy that evaluates permissions before making network requests. 
 
