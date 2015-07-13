@@ -150,6 +150,8 @@ If you wish, configuration information can also be extracted into a properties, 
 	<dict>
 		<key>damsels.rescued</key>
 		<integer>12</integer>
+		<key>hasHorseWillTravel</key>
+		<false/>
 		<key>service.url</key>
 		<string>NSURL(http://my.backend.net/service-gateway)</string>
 	</dict>
@@ -171,10 +173,9 @@ service.url=NSURL(http://my.backend.net/service-gateway)
 
 ```json
 {
-    "config": {
-        "damsels.rescued": 12,
-        "service.url": "NSURL(http://my.backend.net/service-gateway)"
-    }
+    "damsels.rescued": 12,
+    "hasHorseWillTravel": false,
+    "service.url": "NSURL(http://my.backend.net/service-gateway)"
 }
 ```
 
@@ -237,4 +238,3 @@ Create a class that conforms to the following:
 
 <br/>
 <br/>
-
