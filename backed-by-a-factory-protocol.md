@@ -1,4 +1,4 @@
-If you wish, you can define a factory protocol along with run-time arguments. 
+If you wish, you can define a protocol to back your assemblies, for all assembly methods, with or without runtime arguments. 
 
 For example, instead of having a controller as follows:
 
@@ -21,7 +21,7 @@ We can instead define:
 
 @interface FriendListViewController
 
-@property (nonatomic, strong, readonly) id<UserDetailsControllerFactory> detailsControllerFactory;
+@property (nonatomic, strong, readonly) id<UserDetailsControllerProvider> provider;
 
 @end
 ```
@@ -30,7 +30,7 @@ We then have the MyAssembly interface conform to this protocol, so that we can i
 
 ```objective-c
 
-@interface MyAssembly : TyphoonAssembly<UserDetailsControllerFactory>
+@interface MyAssembly : TyphoonAssembly<UserDetailsControllerProvider>
 @end
 
 @implementation MyAssembly
@@ -40,7 +40,7 @@ We then have the MyAssembly interface conform to this protocol, so that we can i
  return [TyphoonDefinition withClass:[FriendListViewController class]
  configuration:^(TyphoonDefinition *definition) {
 
- [definition injectProperty:@selector(detailsControllerFactory) with:self];
+ [definition injectProperty:@selector(provider) with:self];
  }];
 }
 
