@@ -69,7 +69,7 @@ Swizzling has sometimes been described in informal discussion groups as a hack. 
 * Core Data Managed Objects 
 * etc 
  
-#A Cat, All Dressed Up as a Duck
+#Lifecycle
 
 * Before [activation](Activating-Assemblies) your assemblies return an instance of `TyphoonDefinition`
 * After activation an instance built according to the rules in the definition is returned. 
