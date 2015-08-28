@@ -5,6 +5,7 @@
 ##Activation is done by either . . .
 
 * [[Plist Integration]]
+* [[AppDelegate Integration]]
 * [[Manual Instantiation]]
 
 ##After activation . . . 
@@ -66,5 +67,4 @@ TyphoonAssembly *assembly; //Some active assembly
 ```
 
 **NB:** Activated assemblies are actually an instance of `TyphoonComponentFactory` posing as an assembly. This means if you instantiated Typhoon with three assemblies, then `defaultAssembly` can be cast to any of these assemblies. 
-
 
