@@ -99,6 +99,19 @@ TyphoonPatcher* patcher = [[TyphoonPatcher alloc] init];
 Knight* knight = [(MiddleAgesAssembly*) factory knight];
 ```
 
+And in Swift:
+
+```swift
+let assembly = MiddleAgesAssembly().activate()
+let patcher = TyphoonPatcher()
+patcher.patchDefinitionWithSelector("knight") {
+    let knight = FakeKnight()  // a manually mocked or fake class
+    // ... set up your expectations on knight
+    return knight;
+}
+assembly.attachPostProcessor(patcher)
+```
+
 **see also:** [[Modularizing Assemblies]]
 
 <br/><br/>
