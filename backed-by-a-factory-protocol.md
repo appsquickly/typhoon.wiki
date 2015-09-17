@@ -1,19 +1,24 @@
-If you wish, you can define a protocol to back your assemblies, for all assembly methods, with or without runtime arguments. 
-
-For example, instead of having a controller as follows:
+It's possible to define a protocol to back your assemblies, for all or some assembly methods, with or without runtime arguments.
+For example, instead of the following:
 
 ```objective-c
+// FriendListViewController.h
 @interface FriendListViewController
 
 @property (nonatomic, strong, readonly) MyAssembly* assembly;
 
 @end
+
+// MyAssembly.h
+@interface MyAssembly: TyphoonAssembly
+- (id)userDetailsControllerForUser:(User *)user;
+@end
 ```
 
-We can instead define:
+We can extract `MyAssembly`'s interface into a protocol and define this instead:
 
 ```objective-c
-@protcol UserDetailsControllerFactory
+@protcol UserDetailsControllerAssemblyProtocol
 
 - (id)userDetailsControllerForUser:(User *)user;
 
@@ -21,16 +26,17 @@ We can instead define:
 
 @interface FriendListViewController
 
-@property (nonatomic, strong, readonly) id<UserDetailsControllerProvider> provider;
+@property (nonatomic, strong, readonly) id<UserDetailsControllerAssemblyProtocol> assembly;
 
 @end
 ```
 
-We then have the MyAssembly interface conform to this protocol, so that we can inject it into the FriendListViewController as follows: 
+... then we make `MyAssembly` conform to this assembly protocol. It can then be injected into `FriendListViewController` as follows:
 
 ```objective-c
 
-@interface MyAssembly : TyphoonAssembly<UserDetailsControllerProvider>
+@interface MyAssembly : TyphoonAssembly <UserDetailsControllerAssemblyProtocol>
+// No declarations here necessary
 @end
 
 @implementation MyAssembly
@@ -46,10 +52,10 @@ We then have the MyAssembly interface conform to this protocol, so that we can i
 
 - (id)userDetailsControllerForUser:(User *)user
 {
-    return [TyphoonDefinition withClass:[UserDetailsViewController class]   
+    return [TyphoonDefinition withClass:[UserDetailsViewController class]
         configuration:^(TyphoonDefinition *definition) {
 
-        [definition useInitializer:@selector(initWithPhotoService:user) 
+        [definition useInitializer:@selector(initWithPhotoService:user)
             parameters:^(TyphoonMethod *initializer) {
 
             [initializer injectParameterWith:[self photoService];
@@ -61,5 +67,4 @@ We then have the MyAssembly interface conform to this protocol, so that we can i
 @end
 ```
 
-**Tip:** Backing your factory methods with a protocol means that, if you inject the assembly your classes do not have a direct dependency on Typhoon. This is considered to be good practice, and in the spirit of dependency injection. 
-
+**Tip:** Backing your factory methods with a protocol means that, if you inject the assembly your classes do not have a direct dependency on Typhoon. This is considered to be good practice, and in the spirit of dependency injection.
