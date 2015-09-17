@@ -18,16 +18,15 @@ For example, instead of the following:
 We can extract `MyAssembly`'s interface into a protocol and define this instead:
 
 ```objective-c
+
+// UserDetailsControllerAssemblyProtocol.h
 @protcol UserDetailsControllerAssemblyProtocol
-
 - (id)userDetailsControllerForUser:(User *)user;
-
 @end
 
+// FriendListViewController.h
 @interface FriendListViewController
-
 @property (nonatomic, strong, readonly) id<UserDetailsControllerAssemblyProtocol> assembly;
-
 @end
 ```
 
