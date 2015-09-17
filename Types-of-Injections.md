@@ -60,7 +60,7 @@ Injections can be specified as arguments to an initializer, eg 'initWithQuest:' 
 * Its possible to use an empty (no-args) creation method. Eg [Knight knight]
 * If no initializer is specified, then [[alloc] init] is implied. 
 
-Initializer injections can also be mixed with the kinds that follow. . . 
+**NB**: because the Objective-C runtime does not provide type information about the parameters of initializers, **Typhoon cannot inject initializer parameters by type** for you. If you want to inject by type then you must use property injection (see below).  When using initalizer injection you must supply as many injections as there are initailizer parameters explicitly by using `-injectParameterWith:`.
 
 <br/>
 
