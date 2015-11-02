@@ -1,4 +1,6 @@
-By using [[plist integration]], Typhoon will ensure that the storyboard (if any) defined with `UILaunchStoryboardName`  in your application's plist is an instance of `TyphoonStoryboard`. Use exactly as you would a normal Storyboard, with the added benefit that dependencies will  be injected according to the definitions in your TyphoonAssembly class(es). 
+Typhoon ensures that all storyboards used in the application are instances of `TyphoonStoryboard` under the hood. You don't have to worry about it - just work with `UIStoryboard` as you would normally do, with the added benefit that dependencies will be injected according to the definitions in your TyphoonAssembly class(es). 
+
+This approach also works with the new iOS feature - Storyboard References.
 
 The TyphoonComponentFactory will be retained by the storyboard, and so persists throughout the life-cycle of your application. 
 
@@ -14,8 +16,8 @@ If you wish to create additional storyboards programmatically, as some people do
 **On the fly:**
 
 ```Objective-C
-UIStoryboard *board = [TyphoonStoryboard storyboardWithName:@"AStoryBoardName" 
-    factory:factory bundle:[NSBundle mainBundle]];
+UIStoryboard *board = [UIStoryboard storyboardWithName:@"AStoryBoardName" 
+    bundle:[NSBundle mainBundle]];
 ```
 
 **In an assembly:**
@@ -23,18 +25,18 @@ UIStoryboard *board = [TyphoonStoryboard storyboardWithName:@"AStoryBoardName"
 ```Objective-C
 - (UIStoryboard *)storyboard
 {
-    return [TyphoonDefinition withClass:[TyphoonStoryboard class] configuration:^(TyphoonDefinition *definition) {
+    return [TyphoonDefinition withClass:[UIStoryboard class] configuration:^(TyphoonDefinition *definition) {
         [definition useInitializer:@selector(storyboardWithName:factory:bundle:)
             parameters:^(TyphoonMethod *initializer) {
                 [initializer injectParameterWith:@"StoryboardName"];
-                [initializer injectParameterWith:self];
                 [initializer injectParameterWith:[NSBundle mainBundle]];
             }];
     }];
 }
 ```
 
-where 'factory' is obtained using the the approach described in <a href="https://github.com/typhoon-framework/Typhoon/wiki/Obtaining-Built-Components#proceeding-from-one-object-graph-to-another">proceeding from one object graph to another</a>
+###Blacklisting Storyboards
+If you don't want a specific storyboard to be powered by Typhoon - use a [[plist integration]]. Add a special key `TyphoonCleanStoryboards` in your Info.plist file and list all the storyboards that don't need the activation.
 
 <br/>
 <br/>
