@@ -30,7 +30,7 @@ If you have a specific iPhone or iPad assembly, the following keys take preceden
 
 ##Storyboards
 
-If your application has Storyboards and your plist contains a `UILaunchStoryboardName` and `UIMainStoryboardFile` then Typhoon's [[Storyboards]] support will be available. 
+If your application has [[Storyboards]] - all of them are activated automatically. If you want to disable this feature for some of them - use `TyphoonCleanStoryboards` key.
 
 <br/>
 <br/>
