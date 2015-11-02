@@ -31,3 +31,16 @@ Its also possible to use a run-time argument to specify which instance is return
 
 Options can be of any type and the `isEqual` method will be used for matching. 
 
+## More simple approach
+
+If the argument of `TyphoonOptionMatcher` is a BOOL value, than you can use a simplified syntax:
+
+```objc
+- (LoggingService *)loggingService {
+    return [TyphoonDefinition withOption:@(DEBUG) 
+                                     yes:[self debugLoggingService]
+                                      no:[self releaseLoggingService]
+    ]; 
+}
+
+```
