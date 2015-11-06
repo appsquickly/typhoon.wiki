@@ -90,6 +90,13 @@ Injecting a collaborating assembly: (see [[Modularizing Assemblies]])
 
 . . similarly, the assembly can be injected into initializers, properties or methods. 
 
+We can then use this injected assembly to retrieve built instances from Typhoon 'on-demand', for example: 
+
+```objective-c
+NewViewController *vc = [self.assembly customerListController]
+```
+
+
 <br/>
 
 As an alternative, if you're not worried about your class having a direct dependency on Typhoon, you can also do the following:
