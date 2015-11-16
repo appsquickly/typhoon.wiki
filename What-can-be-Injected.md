@@ -192,8 +192,7 @@ service.url=NSURL(http://my.backend.net/service-gateway)
 ```objective-c
 - (id)configurer
 {
-    return [TyphoonDefinition 
-        configDefinitionWithName:@"Configuration.properties"];
+    return [TyphoonDefinition withConfigName:@"Configuration.properties"];
 }
 ```
 
@@ -212,6 +211,17 @@ TyphoonConfigPostProcessor* configurer =
     TyphoonConfig(@"service.url")
 ```
 
+####Configs can be of two types:
+- **Global level** (available from every assembly)
+- **Per-assembly level** (available only from one assembly)
+
+Global `TyphoonConfigs` can be registered in four ways:
+- By listing all of the global config filenames in the `Info.plist` under the key `TyphoonGlobalConfigFilenames`.
+- By implementing the method `-(NSArray *)globalConfigFilenames` in the `AppDelegate`.
+- By adding the file with name `config_BUNDLEID.plist`, where `BUNDLEID` is the main bundle ID.
+- By attaching `TyphoonConfigPostProcessor` manually.
+
+Scope of `TyphoonConfigs` created via the definition in an assembly is limited to `TyphoonDefinitions` from the same assembly.
 
 ###Registering Type Converters
 
