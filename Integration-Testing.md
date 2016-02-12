@@ -118,6 +118,8 @@ assembly.attachPostProcessor(patcher)
 
 #Asynchronous Integration Testing
 
+NB: In Xcode6 <a href="http://nshipster.com/xctestcase/">XCTestExpectation</a> is recommended. 
+
 It's very common for iOS & OSX applications to have components that collaborate with the main thread via background threads. One example is making a network request on a background thread, and then updating the user interface with new data when it completes. 
 
 Many test libraries now support asynchronous testing. Or, if you like,  you can use Typhoon's simple and easy approach as follows: 
