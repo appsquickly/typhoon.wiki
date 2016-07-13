@@ -37,5 +37,3 @@ In the last step you just need to add definitions in your some assembly:
     }];
 }
 ```
-
-Done!
