@@ -14,6 +14,7 @@ Get familiar with Typhoon.
 * [[Auto-injection (Objective-C)]]
 * [[Scopes]] 
 * [[Storyboards]]
+* [[TyphoonLoadedView]]
 * [[Activating Assemblies]]
 
 # Advanced Topics
