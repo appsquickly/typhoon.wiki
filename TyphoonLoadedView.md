@@ -1,5 +1,3 @@
-# TyphoonLoadedView 
-
 Imagine case when we have an ```UITableView``` with custom cell's with some dependencies like Presenter, Animator, Router, ViewModel, etc. How you will be passing this dependencies to your custom cell?
 
 For solving this problem was implemented ```TyphoonLoadedView```.
