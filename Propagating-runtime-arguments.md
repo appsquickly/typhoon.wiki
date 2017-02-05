@@ -3,7 +3,7 @@
 We can propagate a runtime argument through to a dependency as shown:
 
 ```objective-c
-- (id)loyaltyManagementControllerWithLoyaltyAccounts
+- (id)loyaltyManagementControllerWithLoyaltyAccounts:(NSArray *)loyaltyAccounts
 {
     return [TyphoonDefinition withClass:[LoyaltyManagementViewController class] 
         configuration:^(TyphoonDefinition* definition) {
