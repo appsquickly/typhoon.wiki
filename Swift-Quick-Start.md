@@ -1,6 +1,6 @@
 Setting up a Dependency Injection container couldn't be more easy. 
 
-###First, create a sub-class of TyphoonAssembly:
+### First, create a sub-class of TyphoonAssembly:
 
 Let's perform an initializer injection. 
 
@@ -30,7 +30,7 @@ public class SwiftMiddleAgesAssembly : TyphoonAssembly {
 ```
 
 
-###Obtain built instances from the assembly as follows: 
+### Obtain built instances from the assembly as follows: 
 
 ```swift
 let assembly = SwiftMiddleAgesAssembly().activate()
@@ -50,11 +50,11 @@ And we're done!
 
 <br/>
 
-###Key Concept 
+### Key Concept 
 
 Before [activation](Activating-Assemblies) each method in a TyphoonAssembly returns a TyphoonDefinition. After activation we'll use the same interface to return built instances. Since the type checker in Swift is strict, you can declare the return type as `AnyObject`. 
 
-##IMPORTANT
+## IMPORTANT
 
 Swift doesn't (yet?) have native reflection so the Objective-C runtime is used. 
 
