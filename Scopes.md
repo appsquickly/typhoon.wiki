@@ -1,10 +1,10 @@
 Typhoon provides the following scopes: 
 
-##TyphoonScopeObjectGraph (default)
+## TyphoonScopeObjectGraph (default)
 
 This scope means that when a `TyphoonDefinition` is assembled, any dependencies will be treated as shared instances ***during assembly***. Once resolution is complete they are not retained by Typhoon. This allows instantiating an entire object graph, for a use-case (say for a ViewController), and then discarding it when that use-case has completed. 
 
-###Example: Circular dependencies
+### Example: Circular dependencies
 
 Here we'll wire up a delegate: 
 
@@ -33,7 +33,7 @@ Here we'll wire up a delegate:
 
 The view controller that gets injected into the view's delegate property as a circular dependency will be the same instance that was declared above. This also applies with complex object graphs, as well as . . . 
 
-###With runtime arguments: 
+### With runtime arguments: 
 
 ```objc
 - (JobExecutionViewController *)jobExecutionViewControllerWithJob:(Job *)job
@@ -65,23 +65,23 @@ The view controller that gets injected into the view's delegate property as a ci
 
 Again the view controller that is injected into the view's delegate property will be the same instance that was declared above. 
 
-##TyphoonScopePrototype
+## TyphoonScopePrototype
 
 Unlike `TyphoonScopeObjectGraph`, indicates that a new instance should always be created by Typhoon, whenever specified as a dependency to another definition. 
 
-##TyphoonScopeSingleton
+## TyphoonScopeSingleton
 
 Indicates that Typhoon should retain the instance effectively creating a singleton, at least as long as the `TyphoonComponentFactory` that holds it remains.  
 
-##TyphoonScopeLazySingleton
+## TyphoonScopeLazySingleton
 
 This scope behaves the same as TyphoonScopeSingleton, but the object is not created unless or until it is needed. 
 
-##TyphoonScopeWeakSingleton
+## TyphoonScopeWeakSingleton
 
 Indicates that a shared instance should be created as long as necessary. When your application's classes stop referencing this component it will be deallocated until needed again. 
 
-#Setting Scope:
+# Setting Scope:
 
 ```objective-c
 - (RootViewController *)rootController
