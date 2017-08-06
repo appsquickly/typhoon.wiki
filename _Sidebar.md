@@ -28,7 +28,7 @@ Become a Typhoon expert.
 
 # Under the Hood
 
-For contributors or the just plain curious. 
+For contributors or curious folks. 
 
 * [[TyphoonAssembly]]
 * [[Contribution Guide|Contribution-Guide]]
