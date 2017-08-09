@@ -1,4 +1,4 @@
-##A definition can be injected with . . . 
+## A definition can be injected with . . . 
 
 * <a href="#injecting-other-components-from-the-assembly">Other Definitions</a>
 * <a href="#injecting-the-assembly-itself">The assembly itself</a> 
