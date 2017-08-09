@@ -1,6 +1,6 @@
 Setting up a Dependency Injection container couldn't be more easy. 
 
-###First, create a sub-class of TyphoonAssembly
+### First, create a sub-class of TyphoonAssembly
 
 Add the method names in the header. This will allow compile-time checking and IDE code-completion.
 
@@ -19,7 +19,7 @@ Add the method names in the header. This will allow compile-time checking and ID
 
 <br/>
 
-###Now simply define instances to be built
+### Now simply define instances to be built
 
 Let's perform an [Initializer Injection](Types-of-Injections#initializer--class-method-injection).
 
@@ -46,7 +46,7 @@ Let's perform an [Initializer Injection](Types-of-Injections#initializer--class-
 
 ```
 
-###Obtain built instances from the assembly as follows: 
+### Obtain built instances from the assembly as follows: 
 
 ```objective-c
 
@@ -67,6 +67,6 @@ And we're done!
 
 <br/>
 
-###Key Concept 
+### Key Concept 
 
 Before [activation](Activating-Assemblies) each method in a TyphoonAssembly returns a TyphoonDefinition. After activation we'll use the same interface to return built instances. Since the main use for your assembly interfaces will be emitting built components, you can declare the return type as the type being built.
