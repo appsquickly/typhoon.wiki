@@ -56,7 +56,7 @@ Injection can be done by reference. This is useful in the common requirement you
 
 <br/>
 
-#Injecting the assembly itself
+# Injecting the assembly itself
 
 Typhoon assemblies can be injected. This is useful in order to proceed from one object-graph to another, for example, loading a new view controller to proceed to from the existing one. 
 
@@ -121,14 +121,14 @@ As an alternative, if you're not worried about your class having a direct depend
 
 Besides injecting other Typhoon-built components, Typhoon can perform configuration by injecting simple objects and primitive values. 
 
-###Injecting a Simple Object
+### Injecting a Simple Object
 
 ```objective-c
 [definition injectProperty:@selector(serviceUrl) with:
     [NSURL URLWithString:@"http://www.myapp.com/service"]]; 
 ```
 
-###Using Auto-boxing / NSValue to inject primitives
+### Using Auto-boxing / NSValue to inject primitives
 
 Primitives can be injected using auto-boxing. C-style strings and structs can be injected as an NSValue, Typhoon will unpack the value onto the object instance. 
 
@@ -146,11 +146,11 @@ const char *cString = "Hello Typhoon";
 
 More examples of injecting primitives with NSValue: [[wrap-primitive-values-into-NSValue]]
 
-##Typhoon Config
+## Typhoon Config
 
 If you wish, configuration information can also be extracted into a properties, plist or json file that can be stored locally or resolved dynamically. 
 
-####Create a plist file with the values, as follows: 
+#### Create a plist file with the values, as follows: 
 
 ```plist
 <plist version="1.0">
@@ -165,7 +165,7 @@ If you wish, configuration information can also be extracted into a properties, 
 </plist>
 ```
 
-####Or properties format. . . 
+#### Or properties format. . . 
 
 ```properties
 #for primitive values just write the property value
@@ -176,7 +176,7 @@ hasHorseWillTravel=no
 service.url=NSURL(http://my.backend.net/service-gateway)
 ```
 
-####Or json format . . . 
+#### Or json format . . . 
 
 ```json
 {
@@ -187,7 +187,7 @@ service.url=NSURL(http://my.backend.net/service-gateway)
 ```
 
 
-####Attach your config to your assembly:
+#### Attach your config to your assembly:
 
 ```objective-c
 - (id)configurer
@@ -196,7 +196,7 @@ service.url=NSURL(http://my.backend.net/service-gateway)
 }
 ```
 
-####Or attach it at runtime . . . 
+#### Or attach it at runtime . . . 
 
 ```objective-c
 TyphoonConfigPostProcessor* configurer = 
@@ -211,7 +211,7 @@ TyphoonConfigPostProcessor* configurer =
     TyphoonConfig(@"service.url")
 ```
 
-####Configs can be of two types:
+#### Configs can be of two types:
 - **Global level** (available from every assembly)
 - **Per-assembly level** (available only from one assembly)
 
@@ -223,7 +223,7 @@ Global `TyphoonConfigs` can be registered in four ways:
 
 Scope of `TyphoonConfigs` created via the definition in an assembly is limited to `TyphoonDefinitions` from the same assembly.
 
-###Registering Type Converters
+### Registering Type Converters
 
 Notice in the example above how `service.url` is declared as `NSURL(http://my.backend.net/service-gateway)`, and Typhoon injects as `NSURL` for us. Typhoon contains pre-built type converters, or you can register your own, as follows: 
 
