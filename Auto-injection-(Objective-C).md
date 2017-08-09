@@ -1,22 +1,22 @@
-With a strong foundation, Typhoon is capable of performing [all kinds of injections](types of injections). This power and flexibility is invariably needed at some point. Often, however, all that's required is simple *property injection*. In these cases, auto-wiring can save time.  
+Typhoon is capable of performing [all kinds of injections](types of injections). This power and flexibility is invariably needed at some point. Often, however, all that's required is simple *property injection*. In these cases, auto-wiring can save time.  
 
 Use Typhoon auto-injection to: 
 
 * Quickly perform property injection of classes or protocols, matching by type. 
 * Avoid having to register a definition in an assembly (this is nice with [[Storyboards]])
 
-###Bootstrap
+### Bootstrap
 
 Bootstrap your Typhoon-powered application using [[plist integration]], refer to the <a href="https://github.com/appsquickly/Typhoon-example">Typhoon Sample Application</a> for an example. 
 
-###Import the TyphoonAutoInjection header (or Typhoon.h)
+### Import the TyphoonAutoInjection header (or Typhoon.h)
 
 ```Objective-C
 //This is also included in the umbrella Typhoon.h
 #import "TyphoonAutoInjection.h" 
 ```
 
-###Auto-injecting Protocols
+### Auto-injecting Protocols
 
 ```objective-c
 @interface CollectOffersController : UIViewController 
@@ -31,7 +31,7 @@ The `CollectOffersController` will be injected with an instance defined in the a
 Note that we do not include the id type or brackets, (ie `id <ImageProvider>`) in the protocol name. This is implied.
 
 
-###Auto-injecting Classes
+### Auto-injecting Classes
 
 ```objective-c
 @interface ChannelBrowserController : UIViewController 
@@ -46,17 +46,17 @@ The `ChannelBrowserController` above will be injected with an instance defined i
 Note that we do not include '*' character (ie HttpWebService *service). This is implied. 
 
 
-##Use Auto-injection . . .
+## Use Auto-injection . . .
 
 * When you'd like to save time.
 * When you'd like to document a classes dependency information in its header file. 
 
-##Don't use Auto-injection . . 
+## Don't use Auto-injection . . 
 
 * When you wish to avoid coupling your class to any Typhoon APIs. Define injections in a `TyphoonAssembly` instead. 
 * When you wish to document an applications assembly in a centralized fashion. 
 
-##Recommendation 
+## Recommendation 
 
 * Wire infrastructure definitions explicitly to document application assembly.
 * Use auto-injection for top-level components, eg view controllers. 
@@ -65,11 +65,11 @@ Note that we do not include '*' character (ie HttpWebService *service). This is 
 <br/>
 <br/>
 
-#Using Auto-injection with Test Frameworks
+# Using Auto-injection with Test Frameworks
 
 Auto-injection can be used to perform integration testing with test frameworks. Here's an example with `XCTest`
 
-##Declare properties to be injected
+## Declare properties to be injected
 
 ```objc
 @interface TestResultDaoTests : XCTestCase
