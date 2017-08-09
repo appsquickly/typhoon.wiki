@@ -5,7 +5,7 @@
 * <a href="#injecting-configuration">Configuration</a>
 
 
-#Other Definitions
+# Other Definitions
 
 The most common scenario is of course that a definition wishes to be injected with the built instance of another definition. 
 
