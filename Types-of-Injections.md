@@ -28,7 +28,7 @@ All injections are defined within one or more TyphoonAssembly sub-classes.
 
 **Key Concept:** Before [activation](Activating Assemblies) each method returns a `TyphoonDefinition`. After activation we'll use the same interface to return built instances. You can declare the return type as the type being built (Objective-C) or `AnyObject` (Swift).  
 
-#Initializer / Class Method Injection
+# Initializer / Class Method Injection
 
 *(John Reid of http://qualitycoding.org, and others sometimes call this 'constructor injection')*
 
@@ -64,7 +64,7 @@ Injections can be specified as arguments to an initializer, eg 'initWithQuest:' 
 
 <br/>
 
-#Property Injection
+# Property Injection
 
 ```objective-c
 - (Knight *)cavalryMan
@@ -82,7 +82,7 @@ Injections can be specified as arguments to an initializer, eg 'initWithQuest:' 
 <br/>
 
 
-#Method Injection
+# Method Injection
 
 Methods with one or more parameters can be injected. 
 
@@ -106,7 +106,7 @@ Methods with one or more parameters can be injected.
 
 <br/>
 
-#Injection call-backs: 
+# Injection call-backs: 
 
 Typhoon allows you to specify a method to be called before and after injections. 
 
@@ -152,7 +152,7 @@ As an alternative to declaring the property injection methods in the assembly, i
 
 
 
-#Injection with Run-time Arguments
+# Injection with Run-time Arguments
 
 Run-time arguments allow defining a factory on the assembly interface. Here is an example: 
 
