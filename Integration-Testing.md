@@ -43,7 +43,7 @@ The value of unit tests has been recognized in the software community for a long
 
 The Dependency Injection design pattern is not only useful for unit testing, it provides a very powerful way to perform integration testing. Because an application's configuration is encapsulated in the assembly, its possible to replace **just one or two** components in order to support an integration test - putting the system into a required state, in order for a test to run. This could be swapping out the user manager to provide a pre-configured test account, for example. 
 
-#Supported Test Frameworks
+# Supported Test Frameworks
 
 Typhoon works with whatever test runners, matching libraries, and mocking libraries you like to use. Here's an example of using Typhoon with OCUnit: 
 
@@ -68,14 +68,14 @@ Typhoon works with whatever test runners, matching libraries, and mocking librar
 @end
 ```
 
-####What component factory should my tests use? 
+#### What component factory should my tests use? 
 
 Whatever test framework you're using, we recommend that tests use their own TyphoonComponentFactory (in setUp, before block, etc) and not borrow the one from AppDelegate. This makes it easy to configure the assembly for testing. As most tests will use the same assembly, you can create a category or utility method to load the integration test assembly. 
 
 <br/>
 <br/>
 
-#Patching Out A Component
+# Patching Out A Component
 
 You can patch out a component as follows: 
 
@@ -116,7 +116,7 @@ assembly.attachPostProcessor(patcher)
 
 <br/><br/>
 
-#Asynchronous Integration Testing
+# Asynchronous Integration Testing
 
 **NB:** Starting with Xcode6, the standard tool-set provides for asynchronous integration testing with  <a href="http://nshipster.com/xctestcase/">XCTestExpectation</a>. 
 
@@ -145,7 +145,7 @@ If the condition does not occur before the time-out (default is seven seconds, c
 exception will be raised, and the test will fail. 
 
 <br/>
-####Performing additional asynchronous assertions: 
+#### Performing additional asynchronous assertions: 
 
 Once the initial condition has been set, you can perform extra assertions or logging as follows:
 
@@ -168,7 +168,7 @@ Once the initial condition has been set, you can perform extra assertions or log
 }
 ```
 <br/>
-####Overriding default time-out. 
+#### Overriding default time-out. 
 
 You can override the default time-out (of seven seconds) using the following: 
 
