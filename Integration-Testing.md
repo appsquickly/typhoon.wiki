@@ -4,7 +4,7 @@
 * <a href="#patching-out-a-component">Patching out components</a>
 * <a href="#asynchronous-integration-testing">Asynchronous testing</a>. 
 
-#First, a short discussion: 
+# First, a short discussion: 
 
 This section describes ***integration testing*** with Typhoon. 
 
