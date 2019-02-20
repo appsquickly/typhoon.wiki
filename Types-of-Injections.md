@@ -198,7 +198,7 @@ This is completely optional, but reading about how [typhoon assemblies work 'und
 <br/>
 
 
-#Injecting Collections
+# Injecting Collections
 
 Typhoon will inject collections - NSArray, NSSet, NSDictionary and their mutable counterparts using the following special treatment: 
 
@@ -231,7 +231,7 @@ Example:
 
 **See also:** [[What can be injected]]
 
-#Factory Definitions
+# Factory Definitions
 
 Sometimes its necessary to register a definition that produces other definitions. For example a legacy singleton that produces objects you'd like to inject into other classes in your app. 
 
@@ -255,7 +255,7 @@ Sometimes its necessary to register a definition that produces other definitions
 
 <br/>
 
-#Circular Dependencies
+# Circular Dependencies
 
 Sometimes you wish to define objects that depend on each other. For example a ViewController that is injected with a view, and a View that is injected with the ViewController as a delegate. 
 
@@ -292,7 +292,7 @@ Typhoon supports circular dependencies in properties and methods.
 
 <br/>
 
-#Abstract and Base Definitions
+# Abstract and Base Definitions
 
 If you wish to encapsulate configuration that will be shared among a number of derived definitions, you can do so as follows. This will avoid unnecessary repetition and verbosity. 
 
