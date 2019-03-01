@@ -9,7 +9,7 @@ By default Typhoon will inject by matching the type of the UIViewController to a
 ![TyphoonStoryBoard](http://www.typhoonframework.org/typhoon-storyboard.png) 
 
 
-###Creating a new Storyboard Programmatically
+### Creating a new Storyboard Programmatically
 
 If you wish to create additional storyboards programmatically, as some people do, for example, do provide one storyboard per use-case: 
 
@@ -35,7 +35,7 @@ UIStoryboard *board = [UIStoryboard storyboardWithName:@"AStoryBoardName"
 }
 ```
 
-###Blacklisting Storyboards
+### Blacklisting Storyboards
 If you don't want a specific storyboard to be powered by Typhoon - use a [[plist integration]]. Add a special key `TyphoonCleanStoryboards` in your Info.plist file and list all the storyboards that don't need the activation.
 
 <br/>
